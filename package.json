@@ -1,0 +1,12 @@
+{
+  "name": "cornhub",
+  "version": "1.0.0",
+  "description": "CornHub video platform by Saurabh Kumar",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup-admin": "node setup-admin.js"
+  },
+  "author": "Saurabh Kumar",
+  "license": "MIT"
+}

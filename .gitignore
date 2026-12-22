@@ -1,0 +1,6 @@
+node_modules/
+uploads/*.mp4
+uploads/*.webm
+uploads/*.ogg
+data/db.json
+.DS_Store

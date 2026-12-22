@@ -1,0 +1,32 @@
+{
+  "videos": [
+    {
+      "id": 1,
+      "title": "Accounting Concepts Video Studio",
+      "filename": "Accounting_Concepts_Video_Studio.mp4",
+      "category": "Featured",
+      "likes": 0,
+      "likedBy": [],
+      "unlikes": 0,
+      "dislikedBy": [],
+      "views": 0,
+      "comments": [],
+      "uploaded_at": "2026-12-22 16:18:57"
+    },
+    {
+      "id": 2,
+      "title": "Statistics Module 1 Draft 1",
+      "filename": "Market_Street_Statistics_Studio_1080p.mp4",
+      "category": "Featured",
+      "likes": 0,
+      "likedBy": [],
+      "unlikes": 0,
+      "dislikedBy": [],
+      "views": 0,
+      "comments": [],
+      "uploaded_at": "2026-12-22 16:18:57"
+    }
+  ],
+  "users": [],
+  "nextVideoId": 3
+}
