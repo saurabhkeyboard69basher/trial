@@ -48,15 +48,35 @@ function loadDb() {
   if (fs.existsSync(DB_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-      parsed.videos = (parsed.videos || []).map((v) => ({
-        ...v,
-        likedBy: Array.isArray(v.likedBy) ? v.likedBy : [],
-        dislikedBy: Array.isArray(v.dislikedBy) ? v.dislikedBy : [],
-        likes: Array.isArray(v.likedBy) ? v.likedBy.length : Number(v.likes || 0),
-        unlikes: Array.isArray(v.dislikedBy) ? v.dislikedBy.length : Number(v.unlikes || 0),
-        views: Number(v.views || 0),
-        comments: Array.isArray(v.comments) ? v.comments : [],
-      }));
+      let seedDescriptions = {};
+      if (fs.existsSync(seedDb)) {
+        try {
+          const seedParsed = JSON.parse(fs.readFileSync(seedDb, 'utf8'));
+          for (const sv of seedParsed.videos || []) {
+            if (sv.description) {
+              seedDescriptions[sv.filename] = sv.description;
+            }
+          }
+        } catch (_) {}
+      }
+      let backfilled = false;
+      parsed.videos = (parsed.videos || []).map((v) => {
+        const desc = v.description || seedDescriptions[v.filename] || '';
+        if (!v.description && desc) backfilled = true;
+        return {
+          ...v,
+          description: desc,
+          likedBy: Array.isArray(v.likedBy) ? v.likedBy : [],
+          dislikedBy: Array.isArray(v.dislikedBy) ? v.dislikedBy : [],
+          likes: Array.isArray(v.likedBy) ? v.likedBy.length : Number(v.likes || 0),
+          unlikes: Array.isArray(v.dislikedBy) ? v.dislikedBy.length : Number(v.unlikes || 0),
+          views: Number(v.views || 0),
+          comments: Array.isArray(v.comments) ? v.comments : [],
+        };
+      });
+      if (backfilled) {
+        fs.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2));
+      }
       if (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD && (!parsed.users || parsed.users.length === 0)) {
         parsed.users = [
           {
@@ -376,6 +396,7 @@ function renderVideoCard(v, uid, showWatchLink = true) {
           </svg>
           <span>Saurabh Kumar &bull; ${escapeHtml(v.category)}</span>
         </div>
+        ${v.description ? `<p class="video-desc">${escapeHtml(v.description)}</p>` : ''}
         <div class="stats-line">
           <span>${v.views || 0} views</span>
           <span>&bull;</span>
@@ -684,19 +705,21 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
         <select id="videoCategory" required>
           ${categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
         </select>
+        <textarea id="videoDescription" rows="2" placeholder="Video Description (optional)"></textarea>
         <input type="file" id="videoFile" accept="video/*" required>
         <button type="submit">Upload Video</button>
         <p id="uploadStatus" style="margin-top:10px; color:#ff9000; font-weight:bold;"></p>
       </form>
       <hr style="border:0; border-top:1px solid #2c2c2c; margin:16px 0;">
-      <h3 style="color:#ff9000; font-size:14px; margin-bottom:8px;">Or Add Video via Cloudflare R2 URL</h3>
+      <h3 style="color:#ff9000; font-size:14px; margin-bottom:8px;">Or Add Video via Cloudflare R2 / Release URL</h3>
       <form method="post" action="/manage">
         <input type="text" name="title" placeholder="Video Title" required>
         <select name="category" required>
           ${categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
         </select>
+        <textarea name="description" rows="2" placeholder="Video Description (optional)"></textarea>
         <input type="url" name="videoUrl" placeholder="https://pub-xxxx.r2.dev/my_video.mp4" required>
-        <button type="submit" name="addExternal" value="1">Add R2 Video</button>
+        <button type="submit" name="addExternal" value="1">Add External Video</button>
       </form>
     </div>
     <div class="panel" id="note-editor">
@@ -710,15 +733,24 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
 
   <table>
     <tr>
-      <th>ID</th><th>Video</th><th>Title</th><th>Category</th><th>Likes</th><th>Comments</th><th>Action</th>
+      <th>ID</th><th>Video</th><th>Details (Title / Category / Description)</th><th>Likes</th><th>Comments</th><th>Action</th>
     </tr>
     ${db.videos
       .map(
         (row) => `<tr>
           <td>${row.id}</td>
           <td><video controls preload="metadata"><source src="${escapeHtml(getVideoSrc(row))}" type="video/mp4"></video></td>
-          <td>${escapeHtml(row.title)}</td>
-          <td>${escapeHtml(row.category)}</td>
+          <td style="text-align:left; min-width:260px;">
+            <form method="post" action="/manage" style="display:flex; flex-direction:column; gap:6px;">
+              <input type="hidden" name="videoId" value="${row.id}">
+              <input type="text" name="title" value="${escapeHtml(row.title)}" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;" required>
+              <select name="category" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;">
+                ${categories.map((cat) => `<option value="${escapeHtml(cat)}" ${row.category === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
+              </select>
+              <textarea name="description" rows="2" placeholder="Description..." style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;">${escapeHtml(row.description || '')}</textarea>
+              <button type="submit" name="updateVideo" value="1" style="background:#ff9000; color:#000; border:none; padding:6px 10px; font-weight:bold; cursor:pointer; align-self:flex-start;">Save Details</button>
+            </form>
+          </td>
           <td>${(row.likedBy || []).length}</td>
           <td>${(row.comments || []).length}</td>
           <td><a href="/manage?delete=${row.id}" class="delete-btn" onclick="return confirm('Delete this video?')">Delete</a></td>
@@ -733,11 +765,12 @@ ${renderFooter()}
     e.preventDefault();
     const title = document.getElementById('videoTitle').value.trim();
     const category = document.getElementById('videoCategory').value.trim();
+    const description = document.getElementById('videoDescription').value.trim();
     const file = document.getElementById('videoFile').files[0];
     const status = document.getElementById('uploadStatus');
     if (!file) return;
     status.textContent = 'Uploading (streaming directly to disk)... please wait.';
-    const res = await fetch('/api/upload?title=' + encodeURIComponent(title) + '&category=' + encodeURIComponent(category) + '&filename=' + encodeURIComponent(file.name), {
+    const res = await fetch('/api/upload?title=' + encodeURIComponent(title) + '&category=' + encodeURIComponent(category) + '&description=' + encodeURIComponent(description) + '&filename=' + encodeURIComponent(file.name), {
       method: 'POST',
       body: file
     });
@@ -930,6 +963,7 @@ const server = http.createServer(async (req, res) => {
     }
     const title = query.title || 'Untitled Video';
     const category = query.category || 'Featured';
+    const description = (query.description || '').trim();
     const rawName = path.basename(query.filename || 'video.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
     const filename = `${Date.now()}_${rawName}`;
     const destPath = path.join(UPLOADS_DIR, filename);
@@ -940,6 +974,7 @@ const server = http.createServer(async (req, res) => {
       db.videos.push({
         id: db.nextVideoId++,
         title,
+        description,
         filename,
         category,
         likes: 0,
@@ -1061,11 +1096,13 @@ const server = http.createServer(async (req, res) => {
       if (params.get('addExternal')) {
         const title = (params.get('title') || '').trim();
         const category = (params.get('category') || 'Featured').trim();
+        const description = (params.get('description') || '').trim();
         const videoUrl = (params.get('videoUrl') || '').trim();
         if (title && videoUrl) {
           db.videos.push({
             id: db.nextVideoId++,
             title,
+            description,
             filename: path.basename(videoUrl.split('?')[0]) || 'video.mp4',
             url: videoUrl,
             category,
@@ -1078,7 +1115,18 @@ const server = http.createServer(async (req, res) => {
             uploaded_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
           });
           saveDb();
-          msg = 'Cloudflare R2 / External video added!';
+          msg = 'External video added!';
+        }
+      }
+      if (params.get('updateVideo')) {
+        const vidId = parseInt(params.get('videoId') || '0', 10);
+        const target = db.videos.find((v) => v.id === vidId);
+        if (target) {
+          target.title = (params.get('title') || target.title).trim();
+          target.category = (params.get('category') || target.category).trim();
+          target.description = (params.get('description') || '').trim();
+          saveDb();
+          msg = 'Video details updated!';
         }
       }
     }

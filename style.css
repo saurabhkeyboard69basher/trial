@@ -341,6 +341,13 @@ main {
   font-size: 12px;
 }
 
+.video-desc {
+  color: #d1d5db;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
 /* Like & Unlike Controls */
 .reaction-bar {
   display: grid;

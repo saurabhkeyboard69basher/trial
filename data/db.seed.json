@@ -3,6 +3,7 @@
     {
       "id": 1,
       "title": "Accounting Concepts Video Studio",
+      "description": "A quick 3-minute breakdown introducing accounting as the language of business — covering core accounting concepts and what counts vs. what does not.",
       "filename": "Accounting_Concepts_Video_Studio.mp4",
       "category": "Featured",
       "likes": 0,
@@ -16,6 +17,7 @@
     {
       "id": 2,
       "title": "Statistics Module 1 Draft 1",
+      "description": "Module 1 statistics study session (1080p trial draft). Watch at 2x speed and see how well the concepts align with what you have studied.",
       "filename": "Market_Street_Statistics_Studio_1080p.mp4",
       "category": "Featured",
       "likes": 0,
