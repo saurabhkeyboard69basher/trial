@@ -154,14 +154,14 @@ function saveDb() {
 
 function readNote() {
   if (!fs.existsSync(NOTE_FILE)) {
-    return 'Welcome to my CornHub channel by Saurabh Kumar!\nEdit this note in note.txt or from Manage Videos.';
+    return 'Welcome to CornHub!\nEdit this note in note.txt or from Manage Videos.';
   }
   return fs.readFileSync(NOTE_FILE, 'utf8');
 }
 
 function readLicense() {
   if (!fs.existsSync(LICENSE_FILE)) {
-    return 'MIT License\n\nCopyright (c) 2026 Saurabh Kumar';
+    return 'MIT License\n\nCopyright (c) 2026 CornHub';
   }
   return fs.readFileSync(LICENSE_FILE, 'utf8');
 }
@@ -308,7 +308,7 @@ function renderFooter() {
       </div>
     </div>
     <div class="footer-bottom">
-      &copy; 2026 Saurabh Kumar &mdash; CornHub. All rights reserved under the MIT License.
+      &copy; 2026 CornHub. All rights reserved under the MIT License.
     </div>
   </footer>`;
 }
@@ -329,8 +329,8 @@ function renderSidebar(loggedInUser) {
       <h3>License</h3>
       <span class="license-badge">MIT LICENSE</span>
       <p style="color:#e5e7eb; line-height:1.5; font-size:12px;">
-        Copyright &copy; 2026 <strong>Saurabh Kumar</strong>.<br>
-        All content, branding, and source code on this platform are published under Saurabh Kumar&apos;s MIT License.
+        Copyright &copy; 2026 <strong>CornHub</strong>.<br>
+        All content, branding, and source code on this platform are published under the MIT License.
       </p>
       <a class="sidebar-link" href="/license">Read Full License &rarr;</a>
     </div>
@@ -394,7 +394,7 @@ function renderVideoCard(v, uid, showWatchLink = true) {
             <circle cx="12" cy="12" r="10"/>
             <path d="M9 12.5l2 2 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Saurabh Kumar &bull; ${escapeHtml(v.category)}</span>
+          <span>CornHub &bull; ${escapeHtml(v.category)}</span>
         </div>
         ${v.description ? `<p class="video-desc">${escapeHtml(v.description)}</p>` : ''}
         <div class="stats-line">
@@ -432,7 +432,7 @@ function renderIndex(search, categoryFilter, uid, loggedInUser) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CornHub - Saurabh Kumar</title>
+  <title>CornHub</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -442,7 +442,7 @@ ${renderHeader('home', search, categoryFilter, categories, loggedInUser)}
     <section id="all-videos">
       <div class="section-heading">
         <span>All Videos</span>
-        <span class="section-sub">${filtered.length} video${filtered.length === 1 ? '' : 's'} by Saurabh Kumar</span>
+        <span class="section-sub">${filtered.length} video${filtered.length === 1 ? '' : 's'}</span>
       </div>
       <div class="grid">
         ${
@@ -495,7 +495,7 @@ function renderLicensePage(loggedInUser) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>License - CornHub by Saurabh Kumar</title>
+  <title>License - CornHub</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -504,7 +504,7 @@ ${renderHeader('license', '', '', categories, loggedInUser)}
   <div class="license-box">
     <span class="license-badge">MIT LICENSE</span>
     <h2 style="color:#fff; margin-bottom:6px;">CornHub &mdash; Official License</h2>
-    <p style="color:#94a3b8;">Owner &amp; Author: <strong style="color:#fff;">Saurabh Kumar</strong></p>
+    <p style="color:#94a3b8;">Platform: <strong style="color:#fff;">CornHub</strong></p>
     <pre>${escapeHtml(readLicense())}</pre>
     <p style="margin-top:16px;"><a href="/" style="color:#ff9000; font-weight:bold;">&larr; Back to All Videos</a></p>
   </div>
