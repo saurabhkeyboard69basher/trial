@@ -87,16 +87,22 @@ function loadDb() {
       }
       let backfilled = false;
       parsed.videos = (parsed.videos || []).map((v) => {
-        const desc = v.description || seedDescriptions[v.filename] || '';
+        let filename = v.filename;
+        if (v.id === 3 && filename === 'Module1_FullHD_HQ.mp4') {
+          filename = 'Module1_DirectorsCut_1080p.mp4';
+          backfilled = true;
+        }
+        const desc = v.description || seedDescriptions[filename] || '';
         const captions =
           Array.isArray(v.captions) && v.captions.length > 0
             ? v.captions
-            : seedCaptions[v.filename] || [];
+            : seedCaptions[filename] || [];
         if ((!v.description && desc) || ((!v.captions || v.captions.length === 0) && captions.length > 0)) {
           backfilled = true;
         }
         return {
           ...v,
+          filename,
           description: desc,
           captions,
           likedBy: Array.isArray(v.likedBy) ? v.likedBy : [],
