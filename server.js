@@ -438,6 +438,7 @@ function renderVideoCard(v, uid, showWatchLink = true) {
             .join('')}
         </select>
         <button type="button" class="transcript-toggle-btn ${defaultOpenTranscript ? 'active' : ''}">Transcript</button>
+        <button type="button" class="fullscreen-box-btn" title="Fullscreen with Captions">&#x26F6; Full</button>
       </div>
       <div class="transcript-panel" ${defaultOpenTranscript ? '' : 'hidden'}>
         <input type="text" class="transcript-search" placeholder="Search spoken transcript...">

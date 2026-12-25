@@ -67,10 +67,12 @@ async function loadVttCues(url) {
 }
 
 document.querySelectorAll(".video-card").forEach((card) => {
+  const mediaBox = card.querySelector(".video-media-box");
   const video = card.querySelector("video");
   const overlay = card.querySelector(".caption-overlay");
   const select = card.querySelector(".caption-select");
   const toggleBtn = card.querySelector(".transcript-toggle-btn");
+  const fullBtn = card.querySelector(".fullscreen-box-btn");
   const panel = card.querySelector(".transcript-panel");
   const searchInput = card.querySelector(".transcript-search");
   const listEl = card.querySelector(".transcript-list");
@@ -80,6 +82,7 @@ document.querySelectorAll(".video-card").forEach((card) => {
   let captionsEnabled = false;
   let transcriptCues = [];
   let activeIndex = -1;
+  let activeTrackIndex = -1;
 
   function renderTranscriptList(cues, filterText = "") {
     if (!listEl) return;
@@ -119,10 +122,26 @@ document.querySelectorAll(".video-card").forEach((card) => {
     listEl.appendChild(frag);
   }
 
+  function syncNativeTextTrack() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    const isNativeVideoFullscreen = fsEl === video;
+    if (!video.textTracks) return;
+
+    for (let i = 0; i < video.textTracks.length; i++) {
+      if (captionsEnabled && i === activeTrackIndex) {
+        video.textTracks[i].mode = isNativeVideoFullscreen ? "showing" : "hidden";
+      } else {
+        video.textTracks[i].mode = "disabled";
+      }
+    }
+  }
+
   async function selectTrack(url) {
     if (!url) {
       captionsEnabled = false;
       activeCues = [];
+      activeTrackIndex = -1;
+      syncNativeTextTrack();
       if (overlay) {
         overlay.textContent = "";
         overlay.hidden = true;
@@ -137,15 +156,11 @@ document.querySelectorAll(".video-card").forEach((card) => {
     }
 
     captionsEnabled = true;
-    // Prevent browser native track from doubling our overlay unless user explicitly opens it in fullscreen
-    if (video.textTracks) {
-      for (let i = 0; i < video.textTracks.length; i++) {
-        video.textTracks[i].mode = "disabled";
-      }
-    }
+    activeTrackIndex = select.selectedIndex - 1;
     const cues = await loadVttCues(url);
     activeCues = cues;
     transcriptCues = cues;
+    syncNativeTextTrack();
     renderTranscriptList(transcriptCues, searchInput ? searchInput.value : "");
     if (panel) {
       panel.hidden = false;
@@ -214,6 +229,17 @@ document.querySelectorAll(".video-card").forEach((card) => {
 
   video.addEventListener("timeupdate", syncPlaybackCue);
   video.addEventListener("seeked", syncPlaybackCue);
+  document.addEventListener("fullscreenchange", syncNativeTextTrack);
+
+  if (fullBtn && mediaBox) {
+    fullBtn.addEventListener("click", () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (mediaBox.requestFullscreen) {
+        mediaBox.requestFullscreen();
+      }
+    });
+  }
 
   // Initialize transcript immediately if panel starts visible (e.g., on /watch page)
   if (panel && !panel.hidden) {
