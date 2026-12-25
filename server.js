@@ -193,7 +193,7 @@ function readNote() {
 
 function readLicense() {
   if (!fs.existsSync(LICENSE_FILE)) {
-    return 'MIT License\n\nCopyright (c) 2026 CornHub';
+    return 'MIT License\n\nCopyright (c) 2026 Saurabh Kumar';
   }
   return fs.readFileSync(LICENSE_FILE, 'utf8');
 }
@@ -361,8 +361,8 @@ function renderSidebar(loggedInUser) {
       <h3>License</h3>
       <span class="license-badge">MIT LICENSE</span>
       <p style="color:#e5e7eb; line-height:1.5; font-size:12px;">
-        Copyright &copy; 2026 <strong>CornHub</strong>.<br>
-        All content, branding, and source code on this platform are published under the MIT License.
+        Copyright &copy; 2026 <strong>Saurabh Kumar</strong>.<br>
+        All content, branding, and source code on this platform are published under Saurabh Kumar&apos;s MIT License.
       </p>
       <a class="sidebar-link" href="/license">Read Full License &rarr;</a>
     </div>
@@ -456,7 +456,7 @@ function renderVideoCard(v, uid, showWatchLink = true) {
             <circle cx="12" cy="12" r="10"/>
             <path d="M9 12.5l2 2 4.5-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>CornHub &bull; ${escapeHtml(v.category)}</span>
+          <span>Saurabh Kumar &bull; ${escapeHtml(v.category)}</span>
         </div>
         ${v.description ? `<p class="video-desc">${escapeHtml(v.description)}</p>` : ''}
         <div class="stats-line">
@@ -566,7 +566,7 @@ ${renderHeader('license', '', '', categories, loggedInUser)}
   <div class="license-box">
     <span class="license-badge">MIT LICENSE</span>
     <h2 style="color:#fff; margin-bottom:6px;">CornHub &mdash; Official License</h2>
-    <p style="color:#94a3b8;">Platform: <strong style="color:#fff;">CornHub</strong></p>
+    <p style="color:#94a3b8;">Owner &amp; Author: <strong style="color:#fff;">Saurabh Kumar</strong></p>
     <pre>${escapeHtml(readLicense())}</pre>
     <p style="margin-top:16px;"><a href="/" style="color:#ff9000; font-weight:bold;">&larr; Back to All Videos</a></p>
   </div>
