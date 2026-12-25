@@ -85,6 +85,7 @@ function loadDb() {
           }
         } catch (_) {}
       }
+      const defaultOrderMap = { 3: 1, 2: 2, 1: 3 };
       let backfilled = false;
       parsed.videos = (parsed.videos || []).map((v) => {
         let filename = v.filename;
@@ -99,6 +100,11 @@ function loadDb() {
           }
           backfilled = true;
         }
+        let order = v.order;
+        if (order === undefined) {
+          order = defaultOrderMap[v.id] ?? v.id;
+          backfilled = true;
+        }
         const desc = v.description || seedDescriptions[filename] || '';
         const captions =
           Array.isArray(v.captions) && v.captions.length > 0
@@ -109,6 +115,7 @@ function loadDb() {
         }
         const updated = {
           ...v,
+          order,
           filename,
           description: desc,
           captions,
@@ -629,7 +636,7 @@ function renderIndex(search, categoryFilter, uid, loggedInUser) {
   const filtered = db.videos
     .filter((v) => !search || v.title.toLowerCase().includes(search.toLowerCase()))
     .filter((v) => !categoryFilter || v.category === categoryFilter)
-    .sort((a, b) => a.id - b.id);
+    .sort((a, b) => (a.order ?? a.id) - (b.order ?? b.id));
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -952,7 +959,8 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
     <tr>
       <th>ID</th><th>Video</th><th>Details (Title / Category / Description)</th><th>Likes</th><th>Comments</th><th>Action</th>
     </tr>
-    ${db.videos
+    ${[...db.videos]
+      .sort((a, b) => (a.order ?? a.id) - (b.order ?? b.id))
       .map(
         (row) => `<tr>
           <td>${row.id}</td>
