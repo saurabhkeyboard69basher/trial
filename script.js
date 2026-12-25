@@ -230,13 +230,18 @@ document.querySelectorAll(".video-card").forEach((card) => {
   video.addEventListener("timeupdate", syncPlaybackCue);
   video.addEventListener("seeked", syncPlaybackCue);
   document.addEventListener("fullscreenchange", syncNativeTextTrack);
+  document.addEventListener("webkitfullscreenchange", syncNativeTextTrack);
 
   if (fullBtn && mediaBox) {
     fullBtn.addEventListener("click", () => {
-      if (document.fullscreenElement) {
-        document.exitFullscreen();
+      const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (isFs) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
       } else if (mediaBox.requestFullscreen) {
         mediaBox.requestFullscreen();
+      } else if (mediaBox.webkitRequestFullscreen) {
+        mediaBox.webkitRequestFullscreen();
       }
     });
   }

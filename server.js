@@ -13,6 +13,7 @@ const SEED_DATA_DIR = path.join(ROOT_DIR, 'data');
 const DATA_DIR = process.env.DATA_DIR || SEED_DATA_DIR;
 const USER_CAPTIONS_DIR = path.join(DATA_DIR, 'captions');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
+const SECRET_FILE = path.join(DATA_DIR, '.secret');
 const SEED_NOTE_FILE = path.join(ROOT_DIR, 'note.txt');
 const NOTE_FILE = process.env.DATA_DIR ? path.join(DATA_DIR, 'note.txt') : SEED_NOTE_FILE;
 const LICENSE_FILE = path.join(ROOT_DIR, 'LICENSE');
@@ -115,6 +116,7 @@ function loadDb() {
             username: process.env.ADMIN_USERNAME.trim(),
             passwordHash: hashPassword(process.env.ADMIN_PASSWORD),
             role: 'owner',
+            tokenVersion: 0,
           },
         ];
         fs.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2));
@@ -152,9 +154,79 @@ function loadDb() {
 }
 
 let db = loadDb();
-const sessions = new Map();
+let cachedHmacSecret = null;
 const loginAttempts = new Map(); // ip -> { count, lockedUntil }
 const globalLoginThrottle = { count: 0, lockedUntil: 0 };
+const apiRateLimits = new Map(); // key -> { count, resetAt }
+
+function getHmacSecret() {
+  if (cachedHmacSecret) return cachedHmacSecret;
+  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16) {
+    cachedHmacSecret = process.env.SESSION_SECRET;
+    return cachedHmacSecret;
+  }
+  try {
+    if (fs.existsSync(SECRET_FILE)) {
+      const stored = fs.readFileSync(SECRET_FILE, 'utf8').trim();
+      if (stored.length >= 32) {
+        cachedHmacSecret = stored;
+        return cachedHmacSecret;
+      }
+    }
+  } catch (_) {}
+  const fresh = crypto.randomBytes(32).toString('hex');
+  try {
+    fs.writeFileSync(SECRET_FILE, fresh, { mode: 0o600 });
+  } catch (_) {}
+  cachedHmacSecret = fresh;
+  return cachedHmacSecret;
+}
+
+function hmacSign(value) {
+  return crypto.createHmac('sha256', getHmacSecret()).update(String(value)).digest('base64url');
+}
+
+function safeEqualStr(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function signValue(raw) {
+  const val = String(raw);
+  return `${val}.${hmacSign(val)}`;
+}
+
+function verifySignedValue(signed) {
+  if (typeof signed !== 'string') return null;
+  const dotIdx = signed.lastIndexOf('.');
+  if (dotIdx <= 0) return null;
+  const raw = signed.slice(0, dotIdx);
+  const sig = signed.slice(dotIdx + 1);
+  if (!safeEqualStr(sig, hmacSign(raw))) return null;
+  return raw;
+}
+
+function checkRateLimit(key, maxRequests, windowMs) {
+  const now = Date.now();
+  if (apiRateLimits.size > 5000) {
+    for (const [k, v] of apiRateLimits.entries()) {
+      if (now >= v.resetAt) apiRateLimits.delete(k);
+    }
+  }
+  const entry = apiRateLimits.get(key);
+  if (!entry || now >= entry.resetAt) {
+    apiRateLimits.set(key, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (entry.count >= maxRequests) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
 
 function getClientIp(req) {
   const realIp = req.headers['x-real-ip'];
@@ -187,7 +259,9 @@ function reloadUsersFromDisk() {
 }
 
 function saveDb() {
-  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
+  const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+  fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2));
+  fs.renameSync(tmpFile, DB_FILE);
 }
 
 function readNote() {
@@ -217,36 +291,72 @@ function parseCookies(req) {
   const header = req.headers.cookie || '';
   const cookies = {};
   header.split(';').forEach((part) => {
-    const [k, ...v] = part.trim().split('=');
-    if (k) cookies[k] = decodeURIComponent(v.join('='));
+    const trimmed = part.trim();
+    if (!trimmed) return;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx <= 0) return;
+    const k = trimmed.slice(0, eqIdx).trim();
+    const rawV = trimmed.slice(eqIdx + 1);
+    try {
+      cookies[k] = decodeURIComponent(rawV);
+    } catch (_) {
+      cookies[k] = rawV;
+    }
   });
   return cookies;
 }
 
 function ensureVisitorId(req, res) {
   const cookies = parseCookies(req);
-  if (cookies.cornhub_uid) {
-    return cookies.cornhub_uid;
+  const verifiedUid = cookies.cornhub_uid ? verifySignedValue(cookies.cornhub_uid) : null;
+  if (verifiedUid) {
+    return verifiedUid;
   }
   const uid = crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
+  const signedUid = signValue(uid);
   const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `cornhub_uid=${encodeURIComponent(uid)}; HttpOnly; Path=/; Max-Age=31536000; SameSite=Lax${secureFlag}`
+    `cornhub_uid=${encodeURIComponent(signedUid)}; HttpOnly; Path=/; Max-Age=31536000; SameSite=Lax${secureFlag}`
   );
   return uid;
 }
 
-function getSessionUser(req) {
+function createSessionToken(username, tokenVersion = 0) {
+  const payload = {
+    u: username,
+    v: Number(tokenVersion || 0),
+    exp: Date.now() + 24 * 60 * 60 * 1000,
+    csrf: crypto.randomBytes(24).toString('hex'),
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  return { token: signValue(payloadB64), csrf: payload.csrf };
+}
+
+function getSessionData(req) {
   const cookies = parseCookies(req);
   if (!cookies.sid) return null;
-  const session = sessions.get(cookies.sid);
-  if (!session) return null;
-  if (Date.now() > session.expiresAt) {
-    sessions.delete(cookies.sid);
+  const payloadB64 = verifySignedValue(cookies.sid);
+  if (!payloadB64) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    if (!data || typeof data.u !== 'string' || typeof data.csrf !== 'string' || Date.now() > Number(data.exp || 0)) {
+      return null;
+    }
+    reloadUsersFromDisk();
+    const user = (db.users || []).find((u) => u.username === data.u);
+    if (!user || Number(user.tokenVersion || 0) !== Number(data.v || 0)) {
+      return null;
+    }
+    return { username: user.username, csrf: data.csrf };
+  } catch (_) {
     return null;
   }
-  return session.username;
+}
+
+function getSessionUser(req) {
+  const session = getSessionData(req);
+  return session ? session.username : null;
 }
 
 function readBody(req, maxBytes = 1024 * 1024) {
@@ -746,7 +856,7 @@ ${renderFooter()}
 </html>`;
 }
 
-function renderManage(loggedInUser, message = '') {
+function renderManage(loggedInUser, message = '', csrfToken = '', isError = false) {
   const categories = getAllCategories();
   const noteText = readNote();
   return `<!DOCTYPE html>
@@ -768,6 +878,7 @@ function renderManage(loggedInUser, message = '') {
     th { background: #252525; color: #ff9000; }
     .delete-btn { background: #dc2626; color: #ffffff; padding: 5px 10px; font-weight: bold; display: inline-block; }
     .message { margin-bottom: 16px; color: #4ade80; font-weight: bold; }
+    .message.error { color: #f87171; }
     table video { max-width: 140px; background: #000; }
     @media (max-width: 768px) { .manage-grid { grid-template-columns: 1fr; } }
   </style>
@@ -775,7 +886,7 @@ function renderManage(loggedInUser, message = '') {
 <body>
 ${renderHeader('manage', '', '', categories, loggedInUser)}
 <main class="manage-main">
-  ${message ? `<p class="message">${escapeHtml(message)}</p>` : ''}
+  ${message ? `<p class="message${isError ? ' error' : ''}">${escapeHtml(message)}</p>` : ''}
   <div class="manage-grid">
     <div class="panel">
       <h2>Upload New Video</h2>
@@ -792,6 +903,7 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
       <hr style="border:0; border-top:1px solid #2c2c2c; margin:16px 0;">
       <h3 style="color:#ff9000; font-size:14px; margin-bottom:8px;">Or Add Video via Cloudflare R2 / Release URL</h3>
       <form method="post" action="/manage">
+        <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
         <input type="text" name="title" placeholder="Video Title" required>
         <select name="category" required>
           ${categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
@@ -804,8 +916,19 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
     <div class="panel" id="note-editor">
       <h2>Edit Sidebar Note</h2>
       <form method="post" action="/manage">
+        <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
         <textarea name="noteContent" rows="6" placeholder="Write your public sidebar note...">${escapeHtml(noteText)}</textarea>
         <button type="submit" name="saveNote" value="1">Save Note</button>
+      </form>
+      <hr style="border:0; border-top:1px solid #2c2c2c; margin:16px 0;">
+      <h2 style="font-size:16px; margin-bottom:8px;">Change Maalik Login ID &amp; Password</h2>
+      <form method="post" action="/manage">
+        <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
+        <input type="password" name="currentPassword" placeholder="Current Password" required autocomplete="current-password">
+        <input type="text" name="newUsername" value="${escapeHtml(loggedInUser)}" placeholder="New Login ID (min 3 chars)" required minlength="3" autocomplete="username">
+        <input type="password" name="newPassword" placeholder="New Password (min 10 chars)" required minlength="10" autocomplete="new-password">
+        <input type="password" name="confirmPassword" placeholder="Confirm New Password" required minlength="10" autocomplete="new-password">
+        <button type="submit" name="changeCredentials" value="1">Update Login</button>
       </form>
     </div>
   </div>
@@ -821,6 +944,7 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
           <td><video controls preload="metadata"><source src="${escapeHtml(getVideoSrc(row))}" type="video/mp4"></video></td>
           <td style="text-align:left; min-width:260px;">
             <form method="post" action="/manage" style="display:flex; flex-direction:column; gap:6px;">
+              <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
               <input type="hidden" name="videoId" value="${row.id}">
               <input type="text" name="title" value="${escapeHtml(row.title)}" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;" required>
               <select name="category" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;">
@@ -837,7 +961,7 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
                   : (row.captions || [])
                       .map(
                         (cap) =>
-                          `<span style="display:inline-flex; align-items:center; gap:6px; background:#252525; border:1px solid #363636; padding:2px 6px; margin:2px 4px 2px 0; font-size:11px;">${escapeHtml(cap.label)} <a href="/manage?delCaption=${encodeURIComponent(cap.id)}&videoId=${row.id}" style="color:#f87171; font-weight:bold;">&times;</a></span>`
+                          `<span style="display:inline-flex; align-items:center; gap:6px; background:#252525; border:1px solid #363636; padding:2px 6px; margin:2px 4px 2px 0; font-size:11px;">${escapeHtml(cap.label)} <form method="post" action="/manage" style="display:inline; margin:0;"><input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}"><input type="hidden" name="videoId" value="${row.id}"><input type="hidden" name="delCaption" value="${escapeHtml(cap.id)}"><button type="submit" style="background:none; border:none; padding:0; color:#f87171; font-weight:bold; cursor:pointer;" title="Remove caption">&times;</button></form></span>`
                       )
                       .join('')
               }
@@ -854,11 +978,17 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
             ${(row.comments || [])
               .map(
                 (c) =>
-                  `<div style="font-size:11px; background:#252525; padding:4px 6px; margin-bottom:4px; border:1px solid #363636; display:flex; justify-content:space-between; gap:6px;"><span><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</span><a href="/manage?delComment=${c.id}&videoId=${row.id}" style="color:#f87171; font-weight:bold;" title="Delete comment">&times;</a></div>`
+                  `<div style="font-size:11px; background:#252525; padding:4px 6px; margin-bottom:4px; border:1px solid #363636; display:flex; justify-content:space-between; gap:6px;"><span><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</span><form method="post" action="/manage" style="display:inline; margin:0;"><input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}"><input type="hidden" name="videoId" value="${row.id}"><input type="hidden" name="delComment" value="${c.id}"><button type="submit" style="background:none; border:none; padding:0; color:#f87171; font-weight:bold; cursor:pointer;" title="Delete comment">&times;</button></form></div>`
               )
               .join('')}
           </td>
-          <td><a href="/manage?delete=${row.id}" class="delete-btn" onclick="return confirm('Delete this video?')">Delete</a></td>
+          <td>
+            <form method="post" action="/manage" onsubmit="return confirm('Delete this video?')">
+              <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
+              <input type="hidden" name="deleteVideoId" value="${row.id}">
+              <button type="submit" class="delete-btn" style="border:none; cursor:pointer;">Delete</button>
+            </form>
+          </td>
         </tr>`
       )
       .join('')}
@@ -866,6 +996,7 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
 </main>
 ${renderFooter()}
 <script>
+  const CSRF_TOKEN = ${JSON.stringify(csrfToken)};
   document.getElementById('uploadForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const title = document.getElementById('videoTitle').value.trim();
@@ -877,6 +1008,7 @@ ${renderFooter()}
     status.textContent = 'Uploading (streaming directly to disk)... please wait.';
     const res = await fetch('/api/upload?title=' + encodeURIComponent(title) + '&category=' + encodeURIComponent(category) + '&description=' + encodeURIComponent(description) + '&filename=' + encodeURIComponent(file.name), {
       method: 'POST',
+      headers: { 'X-CSRF-Token': CSRF_TOKEN },
       body: file
     });
     const data = await res.json();
@@ -896,6 +1028,7 @@ ${renderFooter()}
       if (!file || !label) return;
       const res = await fetch('/api/caption-upload?videoId=' + encodeURIComponent(videoId) + '&label=' + encodeURIComponent(label) + '&filename=' + encodeURIComponent(file.name), {
         method: 'POST',
+        headers: { 'X-CSRF-Token': CSRF_TOKEN },
         body: file
       });
       const data = await res.json();
@@ -943,11 +1076,11 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  reloadUsersFromDisk();
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
   const query = Object.fromEntries(parsedUrl.searchParams.entries());
-  const loggedInUser = getSessionUser(req);
+  const sessionData = getSessionData(req);
+  const loggedInUser = sessionData ? sessionData.username : null;
 
   if (pathname === '/' || pathname === '/index.html') {
     const uid = ensureVisitorId(req, res);
@@ -1017,6 +1150,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/like' && req.method === 'POST') {
+    if (!checkRateLimit('react:' + getClientIp(req), 60, 60 * 1000)) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Too many requests' }));
+    }
     const uid = ensureVisitorId(req, res);
     const data = await readJsonBody(req);
     const vid = db.videos.find((v) => v.id === Number(data.id));
@@ -1044,6 +1181,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/unlike' && req.method === 'POST') {
+    if (!checkRateLimit('react:' + getClientIp(req), 60, 60 * 1000)) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Too many requests' }));
+    }
     const uid = ensureVisitorId(req, res);
     const data = await readJsonBody(req);
     const vid = db.videos.find((v) => v.id === Number(data.id));
@@ -1075,14 +1216,18 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/comments' && req.method === 'POST') {
+    if (!checkRateLimit('comment:' + getClientIp(req), 10, 60 * 1000)) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Too many comments. Please wait a minute.' }));
+    }
     ensureVisitorId(req, res);
     const data = await readJsonBody(req);
     const vid = db.videos.find((v) => v.id === Number(data.videoId));
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    if (vid && data.text && data.text.trim()) {
+    if (vid && typeof data.text === 'string' && data.text.trim()) {
       const comment = {
         id: Date.now(),
-        author: (data.author || 'Anonymous').trim().slice(0, 60),
+        author: String(data.author || '').trim().slice(0, 60) || 'Anonymous',
         text: data.text.trim().slice(0, 1000),
         created_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
       };
@@ -1095,9 +1240,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/caption-upload' && req.method === 'POST') {
-    if (!loggedInUser) {
+    if (!sessionData) {
       res.writeHead(401, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Unauthorized' }));
+    }
+    if (!safeEqualStr(String(req.headers['x-csrf-token'] || ''), sessionData.csrf)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Invalid CSRF token' }));
     }
     const videoId = parseInt(query.videoId || '0', 10);
     const label = (query.label || 'Captions').trim().slice(0, 40);
@@ -1120,9 +1269,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/upload' && req.method === 'POST') {
-    if (!loggedInUser) {
+    if (!sessionData) {
       res.writeHead(401, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Unauthorized' }));
+    }
+    if (!safeEqualStr(String(req.headers['x-csrf-token'] || ''), sessionData.csrf)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Invalid CSRF token' }));
     }
     const title = query.title || 'Untitled Video';
     const category = query.category || 'Featured';
@@ -1192,11 +1345,10 @@ const server = http.createServer(async (req, res) => {
 
       loginAttempts.delete(ip);
       globalLoginThrottle.count = 0;
-      const sid = crypto.randomBytes(32).toString('hex');
-      sessions.set(sid, { username, expiresAt: Date.now() + 24 * 60 * 60 * 1000 });
+      const { token } = createSessionToken(user.username, user.tokenVersion || 0);
       const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
       res.writeHead(302, {
-        'Set-Cookie': `sid=${sid}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${secureFlag}`,
+        'Set-Cookie': `sid=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${secureFlag}`,
         Location: '/manage',
       });
       return res.end();
@@ -1232,7 +1384,7 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         return res.end(renderRegister('Passwords do not match!'));
       }
-      db.users = [{ username, passwordHash: hashPassword(password), role: 'owner' }];
+      db.users = [{ username, passwordHash: hashPassword(password), role: 'owner', tokenVersion: 0 }];
       saveDb();
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       return res.end(
@@ -1244,23 +1396,69 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/logout') {
-    const cookies = parseCookies(req);
-    if (cookies.sid) sessions.delete(cookies.sid);
-    res.writeHead(302, { 'Set-Cookie': 'sid=; Max-Age=0; Path=/', Location: '/login' });
+    if (sessionData) {
+      const user = (db.users || []).find((u) => u.username === sessionData.username);
+      if (user) {
+        user.tokenVersion = Number(user.tokenVersion || 0) + 1;
+        saveDb();
+      }
+    }
+    const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+    res.writeHead(302, { 'Set-Cookie': `sid=; HttpOnly; SameSite=Strict; Max-Age=0; Path=/${secureFlag}`, Location: '/login' });
     return res.end();
   }
 
   if (pathname === '/manage') {
-    if (!loggedInUser) {
+    if (!sessionData) {
       res.writeHead(302, { Location: '/login' });
       return res.end();
     }
+    let activeUser = sessionData.username;
+    let activeCsrf = sessionData.csrf;
+    let newSetCookie = null;
     let msg = '';
+    let isError = false;
     if (req.method === 'POST') {
       const params = new URLSearchParams((await readBody(req)).toString());
+      if (!safeEqualStr(params.get('csrf') || '', sessionData.csrf)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Forbidden: Invalid CSRF token');
+      }
       if (params.get('saveNote')) {
         fs.writeFileSync(NOTE_FILE, params.get('noteContent') || '', 'utf8');
         msg = 'Sidebar note updated!';
+      }
+      if (params.get('changeCredentials')) {
+        reloadUsersFromDisk();
+        const user = (db.users || []).find((u) => u.username === sessionData.username);
+        const currentPassword = params.get('currentPassword') || '';
+        const newUsername = (params.get('newUsername') || '').trim();
+        const newPassword = params.get('newPassword') || '';
+        const confirmPassword = params.get('confirmPassword') || '';
+        if (!user || !verifyPassword(currentPassword, user.passwordHash)) {
+          msg = 'Current password is incorrect.';
+          isError = true;
+        } else if (newUsername.length < 3) {
+          msg = 'New Login ID must be at least 3 characters.';
+          isError = true;
+        } else if (newPassword.length < 10) {
+          msg = 'New password must be at least 10 characters.';
+          isError = true;
+        } else if (newPassword !== confirmPassword) {
+          msg = 'New passwords do not match.';
+          isError = true;
+        } else {
+          user.username = newUsername;
+          user.passwordHash = hashPassword(newPassword);
+          user.tokenVersion = Number(user.tokenVersion || 0) + 1;
+          saveDb();
+          const refreshed = createSessionToken(user.username, user.tokenVersion);
+          const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+          newSetCookie = `sid=${encodeURIComponent(refreshed.token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${secureFlag}`;
+          activeUser = user.username;
+          activeCsrf = refreshed.csrf;
+          msg = 'Login ID & password updated! Other sessions signed out.';
+        }
       }
       if (params.get('addExternal')) {
         const title = (params.get('title') || '').trim();
@@ -1298,39 +1496,53 @@ const server = http.createServer(async (req, res) => {
           msg = 'Video details updated!';
         }
       }
-    }
-    if (query.delComment && query.videoId) {
-      const vidId = parseInt(query.videoId, 10);
-      const cmtId = parseInt(query.delComment, 10);
-      const target = db.videos.find((v) => v.id === vidId);
-      if (target) {
-        target.comments = (target.comments || []).filter((c) => c.id !== cmtId);
-        saveDb();
-        msg = 'Comment deleted!';
+      if (params.get('delComment') && params.get('videoId')) {
+        const vidId = parseInt(params.get('videoId'), 10);
+        const cmtId = parseInt(params.get('delComment'), 10);
+        const target = db.videos.find((v) => v.id === vidId);
+        if (target) {
+          target.comments = (target.comments || []).filter((c) => c.id !== cmtId);
+          saveDb();
+          msg = 'Comment deleted!';
+        }
+      }
+      if (params.get('delCaption') && params.get('videoId')) {
+        const vidId = parseInt(params.get('videoId'), 10);
+        const delCapId = params.get('delCaption');
+        const target = db.videos.find((v) => v.id === vidId);
+        if (target) {
+          const cap = (target.captions || []).find((c) => c.id === delCapId);
+          if (cap && cap.file) {
+            const capFilePath = path.join(USER_CAPTIONS_DIR, path.basename(cap.file));
+            if (fs.existsSync(capFilePath)) fs.unlinkSync(capFilePath);
+          }
+          target.captions = (target.captions || []).filter((c) => c.id !== delCapId);
+          saveDb();
+          msg = 'Caption track removed!';
+        }
+      }
+      if (params.get('deleteVideoId')) {
+        const delId = parseInt(params.get('deleteVideoId'), 10);
+        const target = db.videos.find((v) => v.id === delId);
+        if (target) {
+          const filePath = path.join(UPLOADS_DIR, path.basename(target.filename));
+          if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+          for (const cap of target.captions || []) {
+            if (cap && cap.file) {
+              const capFilePath = path.join(USER_CAPTIONS_DIR, path.basename(cap.file));
+              if (fs.existsSync(capFilePath)) fs.unlinkSync(capFilePath);
+            }
+          }
+          db.videos = db.videos.filter((v) => v.id !== delId);
+          saveDb();
+          msg = 'Video deleted successfully!';
+        }
       }
     }
-    if (query.delCaption && query.videoId) {
-      const vidId = parseInt(query.videoId, 10);
-      const target = db.videos.find((v) => v.id === vidId);
-      if (target) {
-        target.captions = (target.captions || []).filter((c) => c.id !== query.delCaption);
-        saveDb();
-        msg = 'Caption track removed!';
-      }
-    }
-    if (query.delete) {
-      const delId = parseInt(query.delete, 10);
-      const target = db.videos.find((v) => v.id === delId);
-      if (target) {
-        const filePath = path.join(UPLOADS_DIR, target.filename);
-        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-        db.videos = db.videos.filter((v) => v.id !== delId);
-        saveDb();
-        msg = 'Video deleted successfully!';
-      }
-    }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(renderManage(loggedInUser, msg));
+    const manageHeaders = { 'Content-Type': 'text/html; charset=utf-8' };
+    if (newSetCookie) manageHeaders['Set-Cookie'] = newSetCookie;
+    res.writeHead(200, manageHeaders);
+    return res.end(renderManage(activeUser, msg, activeCsrf, isError));
   }
 
   res.writeHead(404);
