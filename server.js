@@ -331,7 +331,7 @@ function renderFooter() {
       </div>
       <div class="footer-col">
         <h4>Creator</h4>
-        <p>Naam Jaante Kya Karoge</p>
+        <p>Naam Jaanke Kya Karoge</p>
       </div>
       <div class="footer-col">
         <h4>Studio</h4>
