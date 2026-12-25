@@ -866,6 +866,8 @@ function renderIndex(search, categoryFilter, uid, loggedInUser) {
   <title>CornHub</title>
   <link rel="preconnect" href="https://github.com" crossorigin>
   <link rel="preconnect" href="https://objects.githubusercontent.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -904,6 +906,8 @@ function renderWatch(v, uid, loggedInUser) {
   <title>${escapeHtml(v.title)} - CornHub</title>
   <link rel="preconnect" href="https://github.com" crossorigin>
   <link rel="preconnect" href="https://objects.githubusercontent.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -931,6 +935,8 @@ function renderLicensePage(loggedInUser) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>License - CornHub</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -957,6 +963,8 @@ function renderAccessDenied() {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Access Denied - CornHub</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <style>
   .denied-wrap {
@@ -1028,6 +1036,8 @@ function renderLogin(message = '') {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maalik Ji Ka Login - CornHub</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <style>
   .auth-wrap { max-width: 380px; margin: 70px auto; background: #1b1b1b; border: 1px solid #2c2c2c; border-top: 3px solid #ff9000; padding: 30px; text-align: center; }
@@ -1069,6 +1079,8 @@ function renderRegister(message = '', closed = false) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Owner Setup - CornHub</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <style>
   .auth-wrap { max-width: 400px; margin: 70px auto; background: #1b1b1b; border: 1px solid #2c2c2c; border-top: 3px solid #ff9000; padding: 30px; text-align: center; }
@@ -1114,6 +1126,8 @@ function renderManage(loggedInUser, message = '', csrfToken = '', isError = fals
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="${escapeHtml(csrfToken)}">
   <title>Manage Videos - CornHub</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
   <style>
     .manage-main { max-width: 1200px; margin: 24px auto; padding: 0 16px 40px; }
@@ -1400,6 +1414,16 @@ const server = http.createServer(async (req, res) => {
       { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
       renderAccessDenied()
     );
+  }
+
+  if (pathname === '/favicon.svg' || pathname === '/favicon.ico') {
+    const iconPath = path.join(ASSETS_DIR, 'favicon.svg');
+    if (!fs.existsSync(iconPath)) {
+      res.writeHead(404);
+      return res.end('Not found');
+    }
+    res.writeHead(200, { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400' });
+    return fs.createReadStream(iconPath).pipe(res);
   }
 
   if (pathname === '/assets/denied.jpg') {
