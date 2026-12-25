@@ -154,11 +154,17 @@ function loadDb() {
 let db = loadDb();
 const sessions = new Map();
 const loginAttempts = new Map(); // ip -> { count, lockedUntil }
+const globalLoginThrottle = { count: 0, lockedUntil: 0 };
 
 function getClientIp(req) {
+  const realIp = req.headers['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.trim();
+  }
   const fwd = req.headers['x-forwarded-for'];
   if (typeof fwd === 'string' && fwd.trim()) {
-    return fwd.split(',')[0].trim();
+    const parts = fwd.split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
   }
   return req.socket.remoteAddress || 'unknown';
 }
@@ -223,9 +229,10 @@ function ensureVisitorId(req, res) {
     return cookies.cornhub_uid;
   }
   const uid = crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
+  const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
-    `cornhub_uid=${encodeURIComponent(uid)}; Path=/; Max-Age=31536000; SameSite=Lax`
+    `cornhub_uid=${encodeURIComponent(uid)}; HttpOnly; Path=/; Max-Age=31536000; SameSite=Lax${secureFlag}`
   );
   return uid;
 }
@@ -242,11 +249,21 @@ function getSessionUser(req) {
   return session.username;
 }
 
-function readBody(req) {
-  return new Promise((resolve) => {
+function readBody(req, maxBytes = 1024 * 1024) {
+  return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on('data', (c) => chunks.push(c));
+    let total = 0;
+    req.on('data', (c) => {
+      total += c.length;
+      if (total > maxBytes) {
+        req.destroy();
+        reject(new Error('Payload too large'));
+        return;
+      }
+      chunks.push(c);
+    });
     req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
   });
 }
 
@@ -832,7 +849,15 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
             </div>
           </td>
           <td>${(row.likedBy || []).length}</td>
-          <td>${(row.comments || []).length}</td>
+          <td style="text-align:left; max-width:260px;">
+            <div style="font-weight:bold; margin-bottom:4px;">${(row.comments || []).length} total</div>
+            ${(row.comments || [])
+              .map(
+                (c) =>
+                  `<div style="font-size:11px; background:#252525; padding:4px 6px; margin-bottom:4px; border:1px solid #363636; display:flex; justify-content:space-between; gap:6px;"><span><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</span><a href="/manage?delComment=${c.id}&videoId=${row.id}" style="color:#f87171; font-weight:bold;" title="Delete comment">&times;</a></div>`
+              )
+              .join('')}
+          </td>
           <td><a href="/manage?delete=${row.id}" class="delete-btn" onclick="return confirm('Delete this video?')">Delete</a></td>
         </tr>`
       )
@@ -914,6 +939,10 @@ function serveStaticVideo(req, res, filePath) {
 }
 
 const server = http.createServer(async (req, res) => {
+  try {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   reloadUsersFromDisk();
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
@@ -1077,7 +1106,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(404, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Video not found' }));
     }
-    const rawText = (await readBody(req)).toString('utf8');
+    const rawText = (await readBody(req, 5 * 1024 * 1024)).toString('utf8');
     const vttText = srtToVtt(rawText);
     const safeSlug = label.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'track';
     const capId = `${safeSlug}_${Date.now()}`;
@@ -1135,7 +1164,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST') {
       const ip = getClientIp(req);
       const record = loginAttempts.get(ip) || { count: 0, lockedUntil: 0 };
-      if (Date.now() < record.lockedUntil) {
+      if (Date.now() < record.lockedUntil || Date.now() < globalLoginThrottle.lockedUntil) {
         res.writeHead(302, { Location: '/access-denied' });
         return res.end();
       }
@@ -1152,11 +1181,17 @@ const server = http.createServer(async (req, res) => {
           record.count = 0;
         }
         loginAttempts.set(ip, record);
+        globalLoginThrottle.count += 1;
+        if (globalLoginThrottle.count >= 15) {
+          globalLoginThrottle.lockedUntil = Date.now() + 15 * 60 * 1000;
+          globalLoginThrottle.count = 0;
+        }
         res.writeHead(302, { Location: '/access-denied' });
         return res.end();
       }
 
       loginAttempts.delete(ip);
+      globalLoginThrottle.count = 0;
       const sid = crypto.randomBytes(32).toString('hex');
       sessions.set(sid, { username, expiresAt: Date.now() + 24 * 60 * 60 * 1000 });
       const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
@@ -1232,7 +1267,7 @@ const server = http.createServer(async (req, res) => {
         const category = (params.get('category') || 'Featured').trim();
         const description = (params.get('description') || '').trim();
         const videoUrl = (params.get('videoUrl') || '').trim();
-        if (title && videoUrl) {
+        if (title && /^https?:\/\/.+/i.test(videoUrl)) {
           db.videos.push({
             id: db.nextVideoId++,
             title,
@@ -1264,6 +1299,16 @@ const server = http.createServer(async (req, res) => {
         }
       }
     }
+    if (query.delComment && query.videoId) {
+      const vidId = parseInt(query.videoId, 10);
+      const cmtId = parseInt(query.delComment, 10);
+      const target = db.videos.find((v) => v.id === vidId);
+      if (target) {
+        target.comments = (target.comments || []).filter((c) => c.id !== cmtId);
+        saveDb();
+        msg = 'Comment deleted!';
+      }
+    }
     if (query.delCaption && query.videoId) {
       const vidId = parseInt(query.videoId, 10);
       const target = db.videos.find((v) => v.id === vidId);
@@ -1290,6 +1335,12 @@ const server = http.createServer(async (req, res) => {
 
   res.writeHead(404);
   res.end('Not found');
+  } catch (err) {
+    if (!res.headersSent) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad request');
+    }
+  }
 });
 
 server.listen(PORT, HOST, () => {
