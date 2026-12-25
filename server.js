@@ -88,8 +88,15 @@ function loadDb() {
       let backfilled = false;
       parsed.videos = (parsed.videos || []).map((v) => {
         let filename = v.filename;
-        if (v.id === 3 && filename === 'Module1_FullHD_HQ.mp4') {
+        let url = v.url;
+        if (
+          v.id === 3 &&
+          (filename === 'Module1_FullHD_HQ.mp4' || (typeof url === 'string' && url.includes('Module1_FullHD_HQ.mp4')))
+        ) {
           filename = 'Module1_DirectorsCut_1080p.mp4';
+          if (typeof url === 'string') {
+            url = url.replace('Module1_FullHD_HQ.mp4', 'Module1_DirectorsCut_1080p.mp4');
+          }
           backfilled = true;
         }
         const desc = v.description || seedDescriptions[filename] || '';
@@ -100,7 +107,7 @@ function loadDb() {
         if ((!v.description && desc) || ((!v.captions || v.captions.length === 0) && captions.length > 0)) {
           backfilled = true;
         }
-        return {
+        const updated = {
           ...v,
           filename,
           description: desc,
@@ -112,6 +119,8 @@ function loadDb() {
           views: Number(v.views || 0),
           comments: Array.isArray(v.comments) ? v.comments : [],
         };
+        if (url) updated.url = url;
+        return updated;
       });
       if (backfilled) {
         fs.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2));
