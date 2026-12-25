@@ -1,4818 +1,4818 @@
 WEBVTT
 
-. --> .
+00:00:00.167 --> 00:00:03.000
 A lunch stall needs one
 number before the first
 
-. --> .
+00:00:03.000 --> 00:00:06.375
 customer arrives. How many
 meals should it prepare?
 
-. --> .
+00:00:07.167 --> 00:00:10.333
 Two shopkeepers have the same average.
 
-. --> .
+00:00:10.333 --> 00:00:13.417
 One can still lose far
 more sales than the other.
 
-. --> .
+00:00:14.167 --> 00:00:19.625
 A city wakes up. Two shopkeepers have
 to decide how many lunches to make.
 
-. --> .
+00:00:21.167 --> 00:00:26.333
 Both expect ten orders. Should they
 prepare exactly the same amount?
 
-. --> .
+00:00:28.167 --> 00:00:34.417
 Watch how much the daily demand moves
 around ten. That will change the decision.
 
-. --> .
+00:00:35.167 --> 00:00:41.292
 Before opening, Mira and Dev each pack
 ten lunches. Who will run out first?
 
-. --> .
+00:00:42.167 --> 00:00:47.500
 On a busy day Mira needs eleven
 lunches. Dev might need eighteen.
 
-. --> .
+00:00:49.167 --> 00:00:55.417
 One extra lunch covers Mira’s peak. Dev
 would still be seven short with eleven.
 
-. --> .
+00:00:56.500 --> 00:00:59.583
 Imagine two shops with
 the same average sales.
 
-. --> .
+00:00:59.583 --> 00:01:02.042
 One sells nearly the same amount each week,
 
-. --> .
+00:01:02.042 --> 00:01:05.292
 the other swings from
 quiet weeks to huge spikes.
 
-. --> .
+00:01:05.292 --> 00:01:10.292
 Same average, very different businesses.
 Descriptive statistics turns raw numbers
 
-. --> .
+00:01:10.292 --> 00:01:15.125
 into visual and numerical stories.
 Our job is to analyse data honestly,
 
-. --> .
+00:01:15.125 --> 00:01:16.250
 not manipulate it.
 
-. --> .
+00:01:19.167 --> 00:01:23.708
 At the first shop, nine to
 eleven orders come in each day.
 
-. --> .
+00:01:26.167 --> 00:01:32.375
 At the second, demand jumps from two
 lunches to eighteen. Both average ten.
 
-. --> .
+00:01:33.167 --> 00:01:36.042
 Flexible stock helps the
 second shop respond to
 
-. --> .
+00:01:36.042 --> 00:01:39.417
 busy days without wasting
 as much on slow ones.
 
-. --> .
+00:01:40.500 --> 00:01:44.250
 Statistics can mean a numerical fact,
 such as an average or percentage,
 
-. --> .
+00:01:44.250 --> 00:01:48.458
 or the process of collecting, analysing,
 presenting and interpreting data.
 
-. --> .
+00:01:48.458 --> 00:01:53.958
 It is a science because principles
 matter, and an art because the
 
-. --> .
+00:01:53.958 --> 00:01:55.083
 analyst chooses how to communicate.
 Finance tracks performance,
 
-. --> .
+00:01:55.083 --> 00:01:59.708
 economics informs policy. Marketing
 and production improve sales, cost and
 
-. --> .
+00:01:59.708 --> 00:02:03.042
 efficiency. Information
 systems monitor reliability.
 
-. --> .
+00:02:06.333 --> 00:02:13.042
 Methods of organising, summarising and
 presenting data in an informative way.
 
-. --> .
+00:02:13.042 --> 00:02:18.500
 Start with a question. A statistic only
 helps if it answers that question.
 
-. --> .
+00:02:21.500 --> 00:02:24.958
 Data are facts and figures. A
 dataset is the full collection for
 
-. --> .
+00:02:24.958 --> 00:02:29.500
 a study. In Manjula Nayak’s Bengaluru
 household survey, each household is an
 
-. --> .
+00:02:29.500 --> 00:02:35.333
 element. Family size, location, ownership,
 annual incomes, monthly housing payments,
 
-. --> .
+00:02:35.333 --> 00:02:38.667
 utilities, other debt and
 satisfaction are variables.
 
-. --> .
+00:02:38.667 --> 00:02:41.750
 All measurements for one
 household form an observation.
 
-. --> .
+00:02:41.750 --> 00:02:44.542
 Household one's first
 income is seventeen lakhs,
 
-. --> .
+00:02:44.542 --> 00:02:46.875
 that cell alone is not
 the full observation.
 
-. --> .
+00:02:50.333 --> 00:02:56.417
 A variable is a characteristic of
 interest. An observation records its value
 
-. --> .
+00:02:56.417 --> 00:03:03.000
 for one element. A row can hold several
 measurements for the same person or order.
 
-. --> .
+00:03:05.167 --> 00:03:08.333
 A receipt records a single
 order. Its columns describe
 
-. --> .
+00:03:08.333 --> 00:03:11.417
 that order, including a
 code, time and amount.
 
-. --> .
+00:03:12.167 --> 00:03:15.750
 A code like 104 identifies something.
 
-. --> .
+00:03:15.750 --> 00:03:18.417
 Doubling the code tells us
 nothing about the order.
 
-. --> .
+00:03:19.167 --> 00:03:22.667
 Keep each row intact.
 Sorting just the amount
 
-. --> .
+00:03:22.667 --> 00:03:25.417
 column could attach a
 price to the wrong shop.
 
-. --> .
+00:03:26.167 --> 00:03:32.417
 Mira hands over receipt 104. Which
 number should go into the sales total?
 
-. --> .
+00:03:33.167 --> 00:03:38.833
 The receipt number identifies the order.
 The clock records when it happened.
 
-. --> .
+00:03:40.167 --> 00:03:46.500
 Only the ₹120 payment belongs in
 revenue. One order becomes one row.
 
-. --> .
+00:03:47.167 --> 00:03:53.417
 A receipt has several fields. Track its
 time and amount onto one set of axes.
 
-. --> .
+00:03:54.167 --> 00:04:00.417
 The first point records ₹120 at 09:30.
 Watch the two guides follow the next sale.
 
-. --> .
+00:04:01.167 --> 00:04:07.417
 These extra orders are illustrative. A dot
 represents a payment, not a running total.
 
-. --> .
+00:04:08.500 --> 00:04:12.625
 Here is the Tumkur rent example.
 Seven rows and ten columns display
 
-. --> .
+00:04:12.625 --> 00:04:17.042
 seventy monthly rents. Are there ten
 variables and seven observations?
 
-. --> .
+00:04:17.042 --> 00:04:20.583
 No! Every cell is one
 household’s monthly rent.
 
-. --> .
+00:04:20.583 --> 00:04:24.792
 There are seventy elements, seventy
 observations and just one variable.
 
-. --> .
+00:04:24.792 --> 00:04:29.167
 Always ask what each value represents
 instead of relying on spreadsheet layout.
 
-. --> .
+00:04:32.333 --> 00:04:37.792
 A population is the group of all items of
 interest to a statistics practitioner. A
 
-. --> .
+00:04:37.792 --> 00:04:43.542
 sample is a subset of that group. State
 the place and time. A survey of shoppers
 
-. --> .
+00:04:43.542 --> 00:04:45.792
 today cannot speak for every year.
 
-. --> .
+00:04:47.333 --> 00:04:52.667
 We use data from a sample to draw
 conclusions about the population it came
 
-. --> .
+00:04:52.667 --> 00:04:59.500
 from. The statistic can vary from sample
 to sample. The parameter is fixed for this
 
-. --> .
+00:04:59.500 --> 00:05:00.792
 population.
 
-. --> .
+00:05:02.375 --> 00:05:04.958
 Imagine a street with a hundred shops.
 
-. --> .
+00:05:04.958 --> 00:05:07.917
 We want the average sales of all one
 hundred.
 
-. --> .
+00:05:07.917 --> 00:05:12.042
 That fixed, usually unknown number is a
 population parameter.
 
-. --> .
+00:05:13.000 --> 00:05:17.333
 We survey ten shops. Their average, twelve
 thousand rupees, is a
 
-. --> .
+00:05:17.333 --> 00:05:20.792
 sample statistic. Choose ten different
 shops, and
 
-. --> .
+00:05:20.792 --> 00:05:22.250
 the estimate may change.
 
-. --> .
+00:05:23.375 --> 00:05:27.833
 Qualitative data classify attributes.
 Their labels can be words or numeric
 
-. --> .
+00:05:27.833 --> 00:05:30.750
 codes, and can be nominal or ordinal.
 
-. --> .
+00:05:30.750 --> 00:05:35.625
 Quantitative data measure numerical
 magnitudes. They are interval or ratio.
 
-. --> .
+00:05:35.625 --> 00:05:39.042
 The scale guides which charts
 and computations make sense.
 
-. --> .
+00:05:39.042 --> 00:05:42.167
 A number printed in a table is
 not automatically quantitative.
 
-. --> .
+00:05:45.208 --> 00:05:50.750
 Categories identify kinds of things.
 Quantitative values measure amounts or
 
-. --> .
+00:05:50.750 --> 00:05:57.417
 count items. A numeric identifier is still
 a label. Averaging postal codes has no
 
-. --> .
+00:05:57.417 --> 00:05:58.667
 useful meaning.
 
-. --> .
+00:06:00.250 --> 00:06:03.458
 Eight and nine gigabytes are measured
 capacities.
 
-. --> .
+00:06:03.458 --> 00:06:06.208
 The extra gigabyte is a real difference.
 
-. --> .
+00:06:06.208 --> 00:06:08.625
 Sixteen gigabytes is twice eight.
 
-. --> .
+00:06:08.625 --> 00:06:11.792
 Capacity is quantitative, on a ratio
 scale.
 
-. --> .
+00:06:12.792 --> 00:06:17.208
 If a survey records only basic, standard
 and premium tiers, the
 
-. --> .
+00:06:17.208 --> 00:06:21.000
 categories are ordinal. Brand names have
 no ranking,
 
-. --> .
+00:06:21.000 --> 00:06:22.375
 so they are nominal.
 
-. --> .
+00:06:23.167 --> 00:06:29.417
 Customer type is a label. A satisfaction
 rating adds an order to those labels.
 
-. --> .
+00:06:30.167 --> 00:06:33.542
 A daily order count
 changes by whole numbers.
 
-. --> .
+00:06:33.542 --> 00:06:36.417
 An elapsed time can take
 any value in a range.
 
-. --> .
+00:06:37.167 --> 00:06:40.708
 Rounding the timer to the
 nearest minute changes precision.
 
-. --> .
+00:06:40.708 --> 00:06:43.417
 The underlying duration
 is still continuous.
 
-. --> .
+00:06:44.500 --> 00:06:49.458
 For Manjula’s survey, southwest,
 northwest, northeast and southeast may be
 
-. --> .
+00:06:49.458 --> 00:06:54.958
 coded one, two, three and four. These
 are equivalent labels, not ranks.
 
-. --> .
+00:06:54.958 --> 00:06:59.708
 Ownership is also nominal, with
 zero for renting and one for owning.
 
-. --> .
+00:06:59.708 --> 00:07:03.583
 We cannot say one neighbourhood is
 four times another, or ownership is
 
-. --> .
+00:07:03.583 --> 00:07:06.125
 inherently better because its code is one.
 
-. --> .
+00:07:09.500 --> 00:07:14.208
 Satisfaction is different. Extremely
 dissatisfied, dissatisfied, neutral,
 
-. --> .
+00:07:14.208 --> 00:07:17.625
 satisfied and extremely
 satisfied have a natural order.
 
-. --> .
+00:07:17.625 --> 00:07:20.375
 The same levels can be
 coded from one through five.
 
-. --> .
+00:07:20.375 --> 00:07:24.500
 Both forms are qualitative ordinal.
 Five is higher than one, but it
 
-. --> .
+00:07:24.500 --> 00:07:27.333
 need not represent five
 times as much satisfaction.
 
-. --> .
+00:07:30.333 --> 00:07:35.958
 Nominal categories have no inherent order.
 Ordinal categories can be ranked, but the
 
-. --> .
+00:07:35.958 --> 00:07:41.958
 gaps need not be equal. For ranks, compare
 positions. A rating of four need not be
 
-. --> .
+00:07:41.958 --> 00:07:43.792
 twice as positive as two.
 
-. --> .
+00:07:45.500 --> 00:07:50.417
 On an interval scale, differences are
 meaningful but the zero is arbitrary.
 
-. --> .
+00:07:50.417 --> 00:07:53.333
 Two AM to four AM is two hours,
 
-. --> .
+00:07:53.333 --> 00:07:56.250
 four AM is not twice two AM.
 
-. --> .
+00:07:56.250 --> 00:08:00.625
 Thirty Celsius is twenty degrees
 above ten Celsius, not three times as
 
-. --> .
+00:08:00.625 --> 00:08:06.083
 hot. On a ratio scale, zero has
 meaning and ratios make sense:
 
-. --> .
+00:08:06.083 --> 00:08:10.792
 two lakh profit is twice one lakh,
 zero profit is break-even, and
 
-. --> .
+00:08:10.792 --> 00:08:12.750
 forty years is twice twenty.
 
-. --> .
+00:08:16.167 --> 00:08:19.250
 Both scales rank values,
 and equal steps represent
 
-. --> .
+00:08:19.250 --> 00:08:22.417
 equal changes. Celsius can go below zero.
 
-. --> .
+00:08:23.167 --> 00:08:25.917
 Zero Celsius is a reference point.
 
-. --> .
+00:08:25.917 --> 00:08:29.417
 Twenty degrees Celsius is
 ten degrees warmer than ten.
 
-. --> .
+00:08:30.167 --> 00:08:34.167
 An empty jug has zero litres.
 Four litres is twice two.
 
-. --> .
+00:08:34.167 --> 00:08:36.417
 Ratios of volume have a physical meaning.
 
-. --> .
+00:08:37.333 --> 00:08:43.875
 Both have equal units. An interval scale
 has an arbitrary origin. A ratio scale has
 
-. --> .
+00:08:43.875 --> 00:08:49.667
 a meaningful zero. Zero Celsius is a
 reference temperature. Zero litres means
 
-. --> .
+00:08:49.667 --> 00:08:50.750
 no volume.
 
-. --> .
+00:08:52.375 --> 00:08:57.167
 At zero degrees Celsius, pure water
 freezes at ordinary pressure.
 
-. --> .
+00:08:57.167 --> 00:08:59.750
 The thermometer still measures
 temperature.
 
-. --> .
+00:08:59.750 --> 00:09:03.375
 Shift to Fahrenheit and the same point
 reads thirty two.
 
-. --> .
+00:09:04.375 --> 00:09:08.208
 An empty measuring jug holds zero litres
 of water.
 
-. --> .
+00:09:08.208 --> 00:09:11.917
 Now pour two litres, then double that
 amount to four.
 
-. --> .
+00:09:11.917 --> 00:09:14.250
 Twice as much has a physical meaning here.
 
-. --> .
+00:09:15.250 --> 00:09:18.333
 On an interval scale, subtract readings.
 
-. --> .
+00:09:18.333 --> 00:09:21.875
 Twenty degrees Celsius is ten degrees
 warmer than ten.
 
-. --> .
+00:09:21.875 --> 00:09:23.667
 It does not mean twice as hot.
 
-. --> .
+00:09:24.625 --> 00:09:29.042
 On a ratio scale, both differences and
 ratios make sense.
 
-. --> .
+00:09:29.042 --> 00:09:33.708
 Four litres is two litres more than two,
 and exactly twice the volume.
 
-. --> .
+00:09:34.708 --> 00:09:38.125
 Our first case begins at the Indian
 Institute of Information
 
-. --> .
+00:09:38.125 --> 00:09:41.542
 Technology in Dharwad, Karnataka.
 
-. --> .
+00:09:41.542 --> 00:09:44.333
 Picture the graduating class leaving
 campus.
 
-. --> .
+00:09:45.333 --> 00:09:47.583
 Which starting salary is typical?
 
-. --> .
+00:09:47.583 --> 00:09:50.458
 Which students report greater
 satisfaction?
 
-. --> .
+00:09:50.458 --> 00:09:54.708
 For each graduate, keep pay and
 satisfaction together in one row.
 
-. --> .
+00:09:55.833 --> 00:09:59.708
 Jyothi Hegde surveys over one hundred
 alumni to study starting salary and
 
-. --> .
+00:09:59.708 --> 00:10:04.958
 satisfaction. Gender is text
 nominal. Domicile is numeric nominal.
 
-. --> .
+00:10:04.958 --> 00:10:08.917
 Ratings are numeric ordinal,
 satisfaction labels text ordinal.
 
-. --> .
+00:10:08.917 --> 00:10:12.125
 Age, work experience and salary are ratio.
 
-. --> .
+00:10:12.125 --> 00:10:15.625
 The course treats overall
 zero-to-one-hundred test score as ratio
 
-. --> .
+00:10:15.625 --> 00:10:19.333
 here, while adjusted core and
 elective GPA from two to ten are
 
-. --> .
+00:10:19.333 --> 00:10:23.083
 interval. Check the meaning of
 the score, not merely its minimum.
 
-. --> .
+00:10:26.708 --> 00:10:31.208
 On our illustrated street, the bank
 records one customer per row.
 
-. --> .
+00:10:31.208 --> 00:10:33.958
 It wants to understand monthly card
 spending.
 
-. --> .
+00:10:34.958 --> 00:10:39.208
 Across the road, a sweet shop tracks sales
 by store and week.
 
-. --> .
+00:10:39.208 --> 00:10:43.375
 The unit has changed. Counting customers
 and counting store weeks
 
-. --> .
+00:10:43.375 --> 00:10:44.958
 answer different questions.
 
-. --> .
+00:10:46.083 --> 00:10:51.333
 Hanumanthappa has fifty-five customers in
 Mangaluru. Annual income in lakhs, number
 
-. --> .
+00:10:51.333 --> 00:10:54.792
 of people in a household, and
 monthly card charges in rupees are
 
-. --> .
+00:10:54.792 --> 00:11:00.000
 all numeric quantitative ratio variables:
 zero is meaningful and comparing multiples
 
-. --> .
+00:11:00.000 --> 00:11:03.875
 is sensible. This lets the analyst
 describe spending and later study
 
-. --> .
+00:11:03.875 --> 00:11:04.875
 relationships.
 
-. --> .
+00:11:07.750 --> 00:11:14.000
 A bank checks 300 past loans. A
 score of 650 is the proposed cutoff.
 
-. --> .
+00:11:14.750 --> 00:11:21.000
 Of those borrowers, 220 repaid and 80
 defaulted. Is that enough to test the rule?
 
-. --> .
+00:11:21.750 --> 00:11:27.958
 We also need their scores. Count defaults
 above the cutoff and repayments below it.
 
-. --> .
+00:11:28.958 --> 00:11:33.000
 The score is the predictor. Repayment or
 default is the observed
 
-. --> .
+00:11:33.000 --> 00:11:37.917
 outcome. Suppose the rule accepts scores
 of six fifty or higher.
 
-. --> .
+00:11:37.917 --> 00:11:40.333
 An accepted borrower can still default.
 
-. --> .
+00:11:41.333 --> 00:11:44.083
 A borrower below the cutoff might have
 repaid.
 
-. --> .
+00:11:44.083 --> 00:11:47.625
 We need the four joint counts to measure
 both errors.
 
-. --> .
+00:11:47.625 --> 00:11:50.625
 The totals, two hundred twenty and eighty,
 cannot
 
-. --> .
+00:11:50.625 --> 00:11:52.042
 tell us those counts.
 
-. --> .
+00:11:53.167 --> 00:11:56.750
 Basavaraja collects thirty-six
 shopping responses in Ballari.
 
-. --> .
+00:11:56.750 --> 00:11:59.625
 Brand and operating system
 are nominal text labels,
 
-. --> .
+00:11:59.625 --> 00:12:02.292
 a later Windows version
 is not necessarily better.
 
-. --> .
+00:12:02.292 --> 00:12:06.167
 Price and the zero-to-one-hundred
 satisfaction score are treated as ratio in
 
-. --> .
+00:12:06.167 --> 00:12:10.333
 the course. RAM and disk capacity
 are treated here as ordered product
 
-. --> .
+00:12:10.333 --> 00:12:15.000
 tiers, hence numeric ordinal. Actual
 storage quantity measured numerically is
 
-. --> .
+00:12:15.000 --> 00:12:15.708
 ratio.
 
-. --> .
+00:12:19.042 --> 00:12:22.792
 A specification sheet records actual
 gigabytes.
 
-. --> .
+00:12:22.792 --> 00:12:26.667
 A customer survey may turn those numbers
 into product tiers.
 
-. --> .
+00:12:26.667 --> 00:12:28.833
 Check how the variable was recorded.
 
-. --> .
+00:12:29.833 --> 00:12:33.583
 Capacity in gigabytes is quantitative and
 ratio.
 
-. --> .
+00:12:33.583 --> 00:12:36.542
 A rank is ordinal. A model number used
 only
 
-. --> .
+00:12:36.542 --> 00:12:38.750
 for identification is nominal.
 
-. --> .
+00:12:39.875 --> 00:12:44.333
 Umesh Kamath studies weekly Nandini
 sweet sales at South Indian stores.
 
-. --> .
+00:12:44.333 --> 00:12:48.042
 Date is interval. Units sold
 and retail price are ratio,
 
-. --> .
+00:12:48.042 --> 00:12:53.125
 store name is text nominal. Coupons,
 special displays and in-store sampling are
 
-. --> .
+00:12:53.125 --> 00:12:57.792
 numeric nominal zero-one codes,
 indicating whether a promotion was used.
 
-. --> .
+00:12:57.792 --> 00:13:01.500
 The aim is to learn which strategy
 is associated with stronger sales.
 
-. --> .
+00:13:04.875 --> 00:13:09.083
 Vijay Gowda analyses thirty apartments
 in Jayalakshmipuram, Mysuru.
 
-. --> .
+00:13:09.083 --> 00:13:13.500
 Bathrooms, bedrooms, square footage
 and selling price are ratio variables.
 
-. --> .
+00:13:13.500 --> 00:13:17.333
 Premium locality near schools or
 transport, gated complex and amenities
 
-. --> .
+00:13:17.333 --> 00:13:21.292
 such as parks or backup power
 are numeric nominal yes-no flags.
 
-. --> .
+00:13:21.292 --> 00:13:23.667
 These variables may help
 compare similar properties.
 
-. --> .
+00:13:26.875 --> 00:13:30.208
 Cross-sectional data are collected
 at approximately one point in time:
 
-. --> .
+00:13:30.208 --> 00:13:33.667
 for example, Karnataka districts’
 housing permits in November.
 
-. --> .
+00:13:33.667 --> 00:13:37.250
 Time-series data follow measurements
 through time, such as permits each month
 
-. --> .
+00:13:37.250 --> 00:13:41.583
 for thirty-six months. The Bengaluru
 households, alumni even if they graduated
 
-. --> .
+00:13:41.583 --> 00:13:45.958
 in different years, credit-card customers,
 Croma respondents and Mysuru apartments
 
-. --> .
+00:13:45.958 --> 00:13:50.375
 are cross-sectional. Nandini’s repeated
 weekly store records are time-series data.
 
-. --> .
+00:13:53.542 --> 00:13:58.500
 A comparison across five outlets
 in March gives a cross section.
 
-. --> .
+00:14:00.542 --> 00:14:04.083
 Follow one outlet month by month instead.
 
-. --> .
+00:14:04.083 --> 00:14:06.875
 Now the order of the
 dates carries information.
 
-. --> .
+00:14:07.542 --> 00:14:09.958
 Following every outlet through each month
 
-. --> .
+00:14:09.958 --> 00:14:13.833
 creates panel data.
 Preserve both identifiers.
 
-. --> .
+00:14:14.708 --> 00:14:20.125
 A cross section compares units at one
 point in time. A time series follows a
 
-. --> .
+00:14:20.125 --> 00:14:26.208
 quantity across ordered dates. Sorting by
 sales would destroy the pattern over time.
 
-. --> .
+00:14:26.208 --> 00:14:27.833
 Keep the dates attached.
 
-. --> .
+00:14:29.542 --> 00:14:32.333
 Freeze the clock and check three shops.
 
-. --> .
+00:14:32.333 --> 00:14:35.833
 Each shop contributes one
 observation to a cross section.
 
-. --> .
+00:14:36.542 --> 00:14:40.292
 Now keep one shop in view
 and return over three days.
 
-. --> .
+00:14:40.292 --> 00:14:42.833
 Those observations form a time series.
 
-. --> .
+00:14:43.542 --> 00:14:46.250
 A basket costs one thousand dollars in the
 
-. --> .
+00:14:46.250 --> 00:14:49.792
 base period. Set the index to one hundred.
 
-. --> .
+00:14:50.542 --> 00:14:54.167
 The same basket now costs one
 thousand ten, then one thousand fifty.
 
-. --> .
+00:14:54.167 --> 00:14:56.792
 The indices are one hundred
 one and one hundred five.
 
-. --> .
+00:14:57.542 --> 00:15:00.542
 That last rise is four index
 points. Divide by the earlier
 
-. --> .
+00:15:00.542 --> 00:15:03.792
 index to find the percentage
 rise, about three point nine six.
 
-. --> .
+00:15:04.750 --> 00:15:07.208
 Keep the goods and quantities fixed.
 
-. --> .
+00:15:07.208 --> 00:15:10.167
 The base basket costs a thousand dollars.
 
-. --> .
+00:15:10.167 --> 00:15:14.708
 Divide each new cost by that base and
 multiply by one hundred.
 
-. --> .
+00:15:14.708 --> 00:15:16.917
 January gives one hundred one.
 
-. --> .
+00:15:16.917 --> 00:15:19.042
 February gives one hundred five.
 
-. --> .
+00:15:20.042 --> 00:15:22.667
 Now compare February with January.
 
-. --> .
+00:15:22.667 --> 00:15:27.250
 Four index points, divided by January's
 one hundred one, gives about
 
-. --> .
+00:15:27.250 --> 00:15:29.625
 three point nine six percent.
 
-. --> .
+00:15:29.625 --> 00:15:33.042
 From the original base, the increase was
 five percent.
 
-. --> .
+00:15:33.833 --> 00:15:40.208
 Tara prices the same basket each year.
 The first bill is exactly $1,000.
 
-. --> .
+00:15:40.833 --> 00:15:47.083
 Next it costs $1,010, then $1,050. Divide
 by the base price and multiply by 100.
 
-. --> .
+00:15:47.833 --> 00:15:54.083
 The index rose four points from 101. The
 percentage change uses 101 as its base.
 
-. --> .
+00:15:55.167 --> 00:15:59.375
 First use existing sources, such as
 company operating, personnel and finance
 
-. --> .
+00:15:59.375 --> 00:16:03.792
 records, census data or specialised
 providers like Bloomberg and Nielsen.
 
-. --> .
+00:16:03.792 --> 00:16:07.375
 If the required data are missing, an
 observational study records naturally
 
-. --> .
+00:16:07.375 --> 00:16:10.667
 occurring events, like store
 choices or staff attrition.
 
-. --> .
+00:16:10.667 --> 00:16:14.375
 An experiment controls conditions and
 predefined measurements, as in a clinical
 
-. --> .
+00:16:14.375 --> 00:16:18.417
 trial. Controlled assignment helps
 investigate cause and effect,
 
-. --> .
+00:16:18.417 --> 00:16:20.542
 observation alone cannot establish it.
 
-. --> .
+00:16:23.833 --> 00:16:26.667
 Interviewing people who
 walk past the first shop
 
-. --> .
+00:16:26.667 --> 00:16:30.083
 is convenient. It leaves
 some customers out.
 
-. --> .
+00:16:30.833 --> 00:16:34.125
 Choose from the full
 customer list at random.
 
-. --> .
+00:16:34.125 --> 00:16:37.083
 Contact selected people at different times.
 
-. --> .
+00:16:37.833 --> 00:16:41.208
 Suppose we ask only customers
 who visit before noon.
 
-. --> .
+00:16:41.208 --> 00:16:44.083
 The afternoon crowd has
 no chance to respond.
 
-. --> .
+00:16:44.833 --> 00:16:47.417
 Randomly sample within each shift.
 
-. --> .
+00:16:47.417 --> 00:16:51.125
 Use each shift’s share of all
 visits when combining results.
 
-. --> .
+00:16:51.833 --> 00:16:58.083
 Coverage, nonresponse and how a question
 is worded can all distort the estimate.
 
-. --> .
+00:16:59.000 --> 00:17:04.417
 An observational study records what
 happens. In an experiment the investigator
 
-. --> .
+00:17:04.417 --> 00:17:11.083
 assigns treatments. Random selection helps
 representation. Random assignment helps
 
-. --> .
+00:17:11.083 --> 00:17:12.458
 compare treatments.
 
-. --> .
+00:17:13.833 --> 00:17:19.833
 Dev interviews morning customers about
 a later closing time. Who is missing?
 
-. --> .
+00:17:20.833 --> 00:17:26.958
 Sixty people came in the morning and forty
 later. Sample one in ten from each shift.
 
-. --> .
+00:17:27.833 --> 00:17:33.958
 Choose six and four at random. Even a long
 morning survey would miss the later crowd.
 
-. --> .
+00:17:35.167 --> 00:17:38.292
 Now visualise Jyothi’s satisfaction
 ratings for one hundred and three
 
-. --> .
+00:17:38.292 --> 00:17:42.375
 respondents: seventy-two men and
 thirty-one women. Five non-overlapping
 
-. --> .
+00:17:42.375 --> 00:17:46.125
 categories make a frequency distribution.
 Men, from very satisfied to not at
 
-. --> .
+00:17:46.125 --> 00:17:49.917
 all satisfied, count seventeen,
 twenty-two, twenty-two, nine, two.
 
-. --> .
+00:17:49.917 --> 00:17:52.750
 Women count nine, four, six, seven, five.
 
-. --> .
+00:17:52.750 --> 00:17:56.042
 The combined counts are twenty-six,
 twenty-six, twenty-eight, sixteen and
 
-. --> .
+00:17:56.042 --> 00:17:56.792
 seven.
 
-. --> .
+00:18:00.000 --> 00:18:05.125
 A frequency distribution lists the
 categories or classes and the number of
 
-. --> .
+00:18:05.125 --> 00:18:11.583
 observations in each. Use categories that
 cover the data without overlap. Each case
 
-. --> .
+00:18:11.583 --> 00:18:13.458
 should enter exactly once.
 
-. --> .
+00:18:14.833 --> 00:18:18.042
 For one rating, seventeen
 of seventy-two men
 
-. --> .
+00:18:18.042 --> 00:18:21.083
 and nine of thirty-one
 women say very satisfied.
 
-. --> .
+00:18:21.833 --> 00:18:25.333
 The counts favour men.
 Within each group the shares
 
-. --> .
+00:18:25.333 --> 00:18:28.083
 are about twenty-four
 and twenty-nine percent.
 
-. --> .
+00:18:28.833 --> 00:18:32.250
 Multiply each share by
 one hundred. Each group's
 
-. --> .
+00:18:32.250 --> 00:18:35.083
 percentages add to one
 hundred before rounding.
 
-. --> .
+00:18:36.000 --> 00:18:42.500
 A class’s share of all observations in the
 chosen group is its relative frequency. In
 
-. --> .
+00:18:42.500 --> 00:18:48.708
 a two-way table specify the denominator. A
 row percentage and a column percentage can
 
-. --> .
+00:18:48.708 --> 00:18:49.458
 differ.
 
-. --> .
+00:18:51.167 --> 00:18:55.708
 Place the five satisfaction categories
 on the horizontal axis, and the number
 
-. --> .
+00:18:55.708 --> 00:19:01.167
 of respondents vertically. Each rectangle
 grows in proportion to its count.
 
-. --> .
+00:19:01.167 --> 00:19:04.583
 Neutral has the largest
 pooled count, twenty-eight,
 
-. --> .
+00:19:04.583 --> 00:19:08.042
 not at all satisfied
 has the smallest, seven.
 
-. --> .
+00:19:08.042 --> 00:19:11.208
 We can also make separate
 charts for men and women.
 
-. --> .
+00:19:11.208 --> 00:19:15.042
 The gaps between bars show that
 these are discrete categories.
 
-. --> .
+00:19:18.167 --> 00:19:21.500
 Counts alone can mislead when
 groups have different sizes.
 
-. --> .
+00:19:21.500 --> 00:19:24.208
 Divide the class count by
 the total for that group.
 
-. --> .
+00:19:24.208 --> 00:19:28.875
 For very satisfied men, seventeen
 divided by seventy-two is zero point two
 
-. --> .
+00:19:28.875 --> 00:19:33.792
 three six, about twenty-four percent.
 For women, nine divided by thirty-one is
 
-. --> .
+00:19:33.792 --> 00:19:37.583
 zero point two nine zero,
 about twenty-nine percent.
 
-. --> .
+00:19:37.583 --> 00:19:41.792
 Multiply relative frequency by one
 hundred to get percent frequency.
 
-. --> .
+00:19:41.792 --> 00:19:45.417
 Each complete distribution totals
 one, or one hundred percent.
 
-. --> .
+00:19:49.167 --> 00:19:51.917
 A full circle is three
 hundred and sixty degrees.
 
-. --> .
+00:19:51.917 --> 00:19:55.583
 The very satisfied men's rounded
 twenty-four percent corresponds to about
 
-. --> .
+00:19:55.583 --> 00:20:00.083
 eighty-six point four degrees. Using the
 unrounded seventeen over seventy-two gives
 
-. --> .
+00:20:00.083 --> 00:20:04.167
 eighty-five degrees. Each other
 sector is proportional to its count.
 
-. --> .
+00:20:04.167 --> 00:20:08.542
 Pie labels can show counts, proportions
 or percentages, but bars usually make
 
-. --> .
+00:20:08.542 --> 00:20:12.667
 comparisons easier. Use clear,
 restrained colours and legends.
 
-. --> .
+00:20:15.833 --> 00:20:19.750
 Two categories have counts
 twenty-six and twenty-eight.
 
-. --> .
+00:20:19.750 --> 00:20:22.083
 Try to see that difference
 in these sectors.
 
-. --> .
+00:20:22.833 --> 00:20:25.500
 Keep the numbers fixed
 and straighten the sectors
 
-. --> .
+00:20:25.500 --> 00:20:29.083
 into bars. Their tops
 are now easy to compare.
 
-. --> .
+00:20:29.833 --> 00:20:32.917
 Use a pie for a simple
 breakdown of one whole.
 
-. --> .
+00:20:32.917 --> 00:20:36.083
 Prefer bars for a close
 comparison or a ranking.
 
-. --> .
+00:20:37.167 --> 00:20:42.333
 Now compare gender and satisfaction
 together. A side-by-side bar chart groups
 
-. --> .
+00:20:42.333 --> 00:20:46.417
 two bars by satisfaction level. We
 can reverse the grouping and place
 
-. --> .
+00:20:46.417 --> 00:20:50.875
 men and women on the horizontal
 axis with five bars each.
 
-. --> .
+00:20:50.875 --> 00:20:54.667
 Neither is universally better: choose
 based on whether you want to compare
 
-. --> .
+00:20:54.667 --> 00:20:58.792
 genders within each category, or
 satisfaction within each gender.
 
-. --> .
+00:21:01.833 --> 00:21:04.792
 Place the five ratings side by side.
 
-. --> .
+00:21:04.792 --> 00:21:08.083
 Within each pair, compare
 counts for men and women.
 
-. --> .
+00:21:08.833 --> 00:21:11.917
 Now stack the colours by
 group. The heights show
 
-. --> .
+00:21:11.917 --> 00:21:15.083
 different totals,
 seventy-two and thirty-one.
 
-. --> .
+00:21:15.833 --> 00:21:18.625
 Rescale each stack to one
 hundred percent. Compare the mix
 
-. --> .
+00:21:18.625 --> 00:21:22.083
 when size is secondary. Keep
 both sample sizes visible.
 
-. --> .
+00:21:23.000 --> 00:21:28.667
 Each cell counts the observations with a
 particular combination of two categorical
 
-. --> .
+00:21:28.667 --> 00:21:35.083
 values. Use counts for volume and
 equal-height stacks for the composition of
 
-. --> .
+00:21:35.083 --> 00:21:36.458
 unequal groups.
 
-. --> .
+00:21:37.833 --> 00:21:41.083
 Each column counts responses
 in one satisfaction
 
-. --> .
+00:21:41.083 --> 00:21:44.083
 category. Turn the table
 to see both groups.
 
-. --> .
+00:21:44.833 --> 00:21:51.125
 The largest counts need context. There
 are 72 men and 31 women in the survey.
 
-. --> .
+00:21:51.833 --> 00:21:58.083
 Compare the lowest rating as shares.
 Five out of 31 exceeds two out of 72.
 
-. --> .
+00:21:59.167 --> 00:22:03.417
 For salaries, define non-overlapping
 bands of equal width, usually five to ten
 
-. --> .
+00:22:03.417 --> 00:22:08.125
 classes. The course used seven bands
 beginning at fifteen, twenty, twenty-five,
 
-. --> .
+00:22:08.125 --> 00:22:12.375
 thirty, thirty-five, forty and forty-five
 lakhs, with the final boundary including
 
-. --> .
+00:22:12.375 --> 00:22:15.667
 fifty. Each observation
 belongs to precisely one band.
 
-. --> .
+00:22:15.667 --> 00:22:19.542
 Frequency, relative and percent
 frequency use the same rules.
 
-. --> .
+00:22:19.542 --> 00:22:23.667
 Unlike categorical bars, histogram
 rectangles touch. The illustrative counts
 
-. --> .
+00:22:23.667 --> 00:22:26.417
 here show why a histogram
 reveals shape and skewness.
 
-. --> .
+00:22:29.833 --> 00:22:33.250
 The smallest wait is two minutes
 and the largest is twenty-nine.
 
-. --> .
+00:22:33.250 --> 00:22:36.083
 For six classes, divide
 twenty-seven by six.
 
-. --> .
+00:22:36.833 --> 00:22:39.333
 Round four and a half
 up to five minutes for
 
-. --> .
+00:22:39.333 --> 00:22:42.958
 convenience. Start the first class at zero.
 
-. --> .
+00:22:43.833 --> 00:22:46.583
 Include the left endpoint
 and exclude the right.
 
-. --> .
+00:22:46.583 --> 00:22:50.083
 A wait of ten minutes enters the
 ten to fifteen class exactly once.
 
-. --> .
+00:22:51.042 --> 00:22:53.792
 A customer waited exactly ten minutes.
 
-. --> .
+00:22:53.792 --> 00:22:58.250
 If both classes include ten, one customer
 gets counted twice.
 
-. --> .
+00:22:59.250 --> 00:23:02.542
 Include the lower endpoint and exclude the
 upper one.
 
-. --> .
+00:23:02.542 --> 00:23:05.000
 Ten belongs in the second bar.
 
-. --> .
+00:23:05.000 --> 00:23:07.042
 Every wait now has one home.
 
-. --> .
+00:23:07.833 --> 00:23:10.167
 The smallest phone bill
 is zero and the largest
 
-. --> .
+00:23:10.167 --> 00:23:14.083
 is $119.63. Suppose we
 want eight equal classes.
 
-. --> .
+00:23:14.833 --> 00:23:21.250
 Round the suggested width up to $15. Choose
 one consistent rule for the endpoints.
 
-. --> .
+00:23:21.833 --> 00:23:25.500
 A bill for exactly $15
 goes in the second class.
 
-. --> .
+00:23:25.500 --> 00:23:28.083
 Recount to make sure
 every bill appears once.
 
-. --> .
+00:23:29.000 --> 00:23:34.000
 Class width is the distance between
 consecutive lower class boundaries. Choose
 
-. --> .
+00:23:34.000 --> 00:23:39.583
 enough classes to show the pattern. Round
 to a practical width. Extend the last
 
-. --> .
+00:23:39.583 --> 00:23:42.458
 boundary if necessary to include the
 maximum.
 
-. --> .
+00:23:44.042 --> 00:23:48.417
 A tail is the thin stretch of observations
 beyond the main cluster.
 
-. --> .
+00:23:48.417 --> 00:23:51.417
 A few very long waits stretch the right
 side.
 
-. --> .
+00:23:51.417 --> 00:23:53.083
 That is positive skew.
 
-. --> .
+00:23:54.083 --> 00:23:59.208
 Reverse the pattern. A few unusually short
 waits extend the left tail.
 
-. --> .
+00:23:59.208 --> 00:24:02.542
 That is negative skew. Look toward the
 sparse values
 
-. --> .
+00:24:02.542 --> 00:24:04.000
 when naming the direction.
 
-. --> .
+00:24:04.792 --> 00:24:08.208
 A symmetric histogram has matching sides.
 
-. --> .
+00:24:08.208 --> 00:24:11.042
 Here the single peak sits near the centre.
 
-. --> .
+00:24:11.792 --> 00:24:14.750
 A few long waits stretch the right tail.
 
-. --> .
+00:24:14.750 --> 00:24:18.125
 Those large values usually
 pull the mean above the median.
 
-. --> .
+00:24:18.792 --> 00:24:21.958
 Reverse the pattern. A
 few very low scores give a
 
-. --> .
+00:24:21.958 --> 00:24:25.042
 long left tail and typically
 pull the mean down.
 
-. --> .
+00:24:25.958 --> 00:24:30.792
 Skewness describes asymmetry. A
 distribution with a longer tail toward
 
-. --> .
+00:24:30.792 --> 00:24:37.167
 large values is positively skewed. Name
 the direction by the tail. The tallest bar
 
-. --> .
+00:24:37.167 --> 00:24:39.083
 can be on the opposite side.
 
-. --> .
+00:24:40.792 --> 00:24:47.042
 The distribution begins symmetrically.
 Mean and median sit together at the centre.
 
-. --> .
+00:24:47.792 --> 00:24:54.042
 A small group drifts right. Watch the mean
 respond more than the middle observation.
 
-. --> .
+00:24:54.792 --> 00:25:00.250
 The tail points right. The median
 moves less because it depends on ranks.
 
-. --> .
+00:25:02.000 --> 00:25:06.542
 One main peak is unimodal. Two distinct
 peaks are bimodal.
 
-. --> .
+00:25:06.542 --> 00:25:09.542
 Three or more are also described as
 multimodal.
 
-. --> .
+00:25:10.542 --> 00:25:14.042
 Morning and evening queues might create
 separate peaks.
 
-. --> .
+00:25:14.042 --> 00:25:17.333
 Change the bin width and check the groups
 before concluding that the
 
-. --> .
+00:25:17.333 --> 00:25:18.625
 pattern is real.
 
-. --> .
+00:25:19.417 --> 00:25:22.167
 A flat distribution has similar frequencies
 
-. --> .
+00:25:22.167 --> 00:25:25.583
 throughout. This is the uniform pattern.
 
-. --> .
+00:25:26.417 --> 00:25:29.042
 Two clear peaks can
 appear when two different
 
-. --> .
+00:25:29.042 --> 00:25:32.667
 shifts are combined. We call this bimodal.
 
-. --> .
+00:25:33.417 --> 00:25:36.417
 Several peaks make a
 distribution multimodal.
 
-. --> .
+00:25:36.417 --> 00:25:39.625
 Check the bin width before
 treating a bump as a new group.
 
-. --> .
+00:25:40.583 --> 00:25:46.542
 A modal class has the highest frequency
 among equal-width classes. Local peaks
 
-. --> .
+00:25:46.542 --> 00:25:52.250
 help reveal subgroups. Change the bin
 width and the starting boundary. Does the
 
-. --> .
+00:25:52.250 --> 00:25:54.042
 second peak survive?
 
-. --> .
+00:25:55.417 --> 00:26:01.083
 Two classes each contain ten people,
 but one class is twice as wide.
 
-. --> .
+00:26:02.417 --> 00:26:04.875
 With unequal bins, plot
 frequency per unit on the
 
-. --> .
+00:26:04.875 --> 00:26:08.667
 vertical axis. Divide ten
 by five, then ten by ten.
 
-. --> .
+00:26:09.417 --> 00:26:13.000
 The second bar is twice
 as wide and half as tall.
 
-. --> .
+00:26:13.000 --> 00:26:15.667
 Equal areas now mean equal counts.
 
-. --> .
+00:26:16.583 --> 00:26:21.917
 A histogram groups numerical values into
 intervals. With unequal widths, use
 
-. --> .
+00:26:21.917 --> 00:26:28.125
 density so that area represents frequency.
 A wide bar can contain many observations
 
-. --> .
+00:26:28.125 --> 00:26:30.042
 even when its height is modest.
 
-. --> .
+00:26:31.417 --> 00:26:34.583
 A histogram hides individual
 values. A stem and leaf display
 
-. --> .
+00:26:34.583 --> 00:26:37.667
 keeps them. Split each two-digit
 mark into tens and ones.
 
-. --> .
+00:26:38.417 --> 00:26:41.583
 Place each final digit beside
 its stem. Sort the leaves
 
-. --> .
+00:26:41.583 --> 00:26:44.667
 within each row. Repeated
 marks keep repeated leaves.
 
-. --> .
+00:26:45.417 --> 00:26:48.250
 Read the row for seven. The four
 marks in the seventies include
 
-. --> .
+00:26:48.250 --> 00:26:51.667
 seventy-four twice. The gap in the
 sixties is worth investigating.
 
-. --> .
+00:26:52.750 --> 00:26:56.292
 A scatter plot represents two
 quantitative variables at once.
 
-. --> .
+00:26:56.292 --> 00:27:00.042
 On the horizontal axis place age
 and vertically salary in lakhs,
 
-. --> .
+00:27:00.042 --> 00:27:04.250
 one dot represents one respondent,
 with colour for gender if needed.
 
-. --> .
+00:27:04.250 --> 00:27:08.958
 A fitted trend line can suggest a
 relationship, not demonstrate causation.
 
-. --> .
+00:27:08.958 --> 00:27:12.792
 The original individual data are
 unavailable here, so the plotted points
 
-. --> .
+00:27:12.792 --> 00:27:16.250
 are illustrative, not Jyothi’s
 actual survey records.
 
-. --> .
+00:27:19.583 --> 00:27:24.333
 Each point represents one pair of
 quantitative observations on the same
 
-. --> .
+00:27:24.333 --> 00:27:32.083
 unit. Inspect direction, form, strength
 and unusual points. Preserve the original
 
-. --> .
+00:27:32.083 --> 00:27:33.042
 pairs.
 
-. --> .
+00:27:34.417 --> 00:27:37.333
 Follow the points from left
 to right. Sales usually
 
-. --> .
+00:27:37.333 --> 00:27:40.667
 rise as footfall rises.
 The direction is positive.
 
-. --> .
+00:27:41.417 --> 00:27:44.708
 A descending cloud has negative
 direction. Tight clustering
 
-. --> .
+00:27:44.708 --> 00:27:47.667
 around a line suggests a
 strong linear relationship.
 
-. --> .
+00:27:48.417 --> 00:27:50.708
 This curved pattern is predictable too,
 
-. --> .
+00:27:50.708 --> 00:27:54.667
 yet its correlation is zero. A
 straight line misses the bend.
 
-. --> .
+00:27:55.417 --> 00:28:01.667
 A rising cloud shows a positive association.
 A falling cloud shows a negative one.
 
-. --> .
+00:28:02.417 --> 00:28:08.667
 Now the points form a curve. For every
 negative x there is a matching positive x.
 
-. --> .
+00:28:09.417 --> 00:28:15.042
 The linear correlation is zero here,
 even though x predicts y exactly.
 
-. --> .
+00:28:16.560 --> 00:28:19.684
 Correlation describes how two variables
 vary together.
 
-. --> .
+00:28:19.684 --> 00:28:24.147
 Imagine plotting one dot for each day,
 with visitors along
 
-. --> .
+00:28:24.147 --> 00:28:28.163
 the horizontal axis, and sales up the
 vertical axis.
 
-. --> .
+00:28:29.550 --> 00:28:32.782
 Linear correlation asks a narrower
 question. How closely
 
-. --> .
+00:28:32.782 --> 00:28:36.822
 do those dots follow a straight line?
 Pearson's r measures
 
-. --> .
+00:28:36.822 --> 00:28:40.054
 that pattern, from minus one to plus
 one.
 
-. --> .
+00:28:42.470 --> 00:28:46.124
 A rising line gives positive
 correlation. A falling line
 
-. --> .
+00:28:46.124 --> 00:28:50.184
 gives negative correlation. Now watch
 the dots bend into a
 
-. --> .
+00:28:50.184 --> 00:28:54.649
 U. The straight line goes flat, even
 though the pattern is
 
-. --> .
+00:28:54.649 --> 00:28:55.055
 clear.
 
-. --> .
+00:28:58.625 --> 00:29:02.667
 Correlation measures the direction and
 strength of a linear pattern.
 
-. --> .
+00:29:02.667 --> 00:29:06.000
 Close to plus one, the points rise
 together.
 
-. --> .
+00:29:06.000 --> 00:29:08.583
 Near minus one, they slope down together.
 
-. --> .
+00:29:09.583 --> 00:29:12.208
 Here the points form a symmetric U.
 
-. --> .
+00:29:12.208 --> 00:29:16.167
 The linear correlation is zero even though
 the pattern is exact.
 
-. --> .
+00:29:16.167 --> 00:29:18.167
 Always inspect the scatter plot.
 
-. --> .
+00:29:18.958 --> 00:29:21.792
 A scatter plot keeps each
 day's rainfall and café
 
-. --> .
+00:29:21.792 --> 00:29:25.208
 sales together. Here the
 usual association is negative.
 
-. --> .
+00:29:25.958 --> 00:29:29.875
 An outdoor festival brought in
 customers despite heavy rain.
 
-. --> .
+00:29:29.875 --> 00:29:32.208
 One unusual day changes the fitted slope.
 
-. --> .
+00:29:32.958 --> 00:29:36.292
 Check the record and compare
 both fits. Association
 
-. --> .
+00:29:36.292 --> 00:29:39.208
 alone cannot establish that
 rain caused the difference.
 
-. --> .
+00:29:40.292 --> 00:29:43.875
 Use bar or pie charts to show category
 distribution, histograms to show
 
-. --> .
+00:29:43.875 --> 00:29:47.333
 numerical distributions, grouped or
 stacked bars to compare categorical
 
-. --> .
+00:29:47.333 --> 00:29:51.042
 variables, and scatter plots to
 inspect quantitative relationships.
 
-. --> .
+00:29:51.042 --> 00:29:54.250
 A dashboard assembles displays to monitor
 business performance and support quick
 
-. --> .
+00:29:54.250 --> 00:30:00.208
 decisions. In Excel, the Insert tab offers
 recommended charts, bars, pies, histograms
 
-. --> .
+00:30:00.208 --> 00:30:03.792
 and scatter plots. Focus on
 interpretation, not decoration.
 
-. --> .
+00:30:06.958 --> 00:30:12.875
 Mira puts two cups on a poster. Her
 second shop sold twice as much coffee.
 
-. --> .
+00:30:13.958 --> 00:30:20.208
 Doubling both dimensions makes four times
 the area. That exaggerates the difference.
 
-. --> .
+00:30:20.958 --> 00:30:27.208
 Keep the symbols the same size. Two cups
 versus one now says exactly twice as much.
 
-. --> .
+00:30:27.958 --> 00:30:34.208
 Ten drinks become twenty. Two identical
 cup symbols communicate this exactly.
 
-. --> .
+00:30:34.958 --> 00:30:38.375
 Double both the width and
 height of a single cup.
 
-. --> .
+00:30:38.375 --> 00:30:41.208
 Its area becomes four times as large.
 
-. --> .
+00:30:41.958 --> 00:30:45.167
 A pictogram needs a fixed key. Repeating
 
-. --> .
+00:30:45.167 --> 00:30:48.208
 the same symbol keeps
 the comparison honest.
 
-. --> .
+00:30:48.958 --> 00:30:51.917
 Sort forty complaints by
 type, from most to least
 
-. --> .
+00:30:51.917 --> 00:30:55.208
 frequent. Late delivery
 accounts for twenty.
 
-. --> .
+00:30:55.958 --> 00:30:59.000
 Add the twelve damaged
 orders. These first two
 
-. --> .
+00:30:59.000 --> 00:31:02.208
 causes account for thirty-two
 of forty complaints.
 
-. --> .
+00:31:02.958 --> 00:31:05.917
 A cumulative percentage reaches
 eighty percent. Investigate
 
-. --> .
+00:31:05.917 --> 00:31:09.208
 these causes first, then check
 cost and severity before deciding.
 
-. --> .
+00:31:10.167 --> 00:31:14.542
 Forty complaints arrive. Twenty concern
 delivery and twelve concern
 
-. --> .
+00:31:14.542 --> 00:31:19.333
 damage. The cumulative frequency after two
 categories is thirty two.
 
-. --> .
+00:31:20.333 --> 00:31:23.708
 Divide that running count by all forty
 complaints.
 
-. --> .
+00:31:23.708 --> 00:31:27.542
 The cumulative share is point eight, or
 eighty percent.
 
-. --> .
+00:31:27.542 --> 00:31:30.625
 Addressing these two causes could reach
 most complaints.
 
-. --> .
+00:31:31.583 --> 00:31:37.083
 Bars are ordered from the most frequent
 category to the least. The line tracks the
 
-. --> .
+00:31:37.083 --> 00:31:43.750
 cumulative share. An 80 percent pattern is
 a finding to check. It is not a law of
 
-. --> .
+00:31:43.750 --> 00:31:45.042
 every dataset.
 
-. --> .
+00:31:46.750 --> 00:31:52.125
 Numerical summaries describe location
 and spread. The mean is the sum divided
 
-. --> .
+00:31:52.125 --> 00:31:56.083
 by the number of observations.
 For a sample call it x-bar,
 
-. --> .
+00:31:56.083 --> 00:31:59.917
 for a population call it mu.
 The sample mean is a point
 
-. --> .
+00:31:59.917 --> 00:32:04.458
 estimate of the population mean.
 In one, one, two, two and four,
 
-. --> .
+00:32:04.458 --> 00:32:10.250
 the sum is ten, and dividing by
 five gives two. Excel: AVERAGE.
 
-. --> .
+00:32:13.583 --> 00:32:18.875
 The mean is computed by summing the
 observations and dividing by the number of
 
-. --> .
+00:32:18.875 --> 00:32:25.500
 observations. Every value contributes. One
 unusually high bill can pull the mean
 
-. --> .
+00:32:25.500 --> 00:32:27.042
 above most bills.
 
-. --> .
+00:32:28.625 --> 00:32:32.542
 Imagine three equal weights at two, four
 and nine.
 
-. --> .
+00:32:32.542 --> 00:32:36.708
 For balance, the distances to the left
 must equal those to the right.
 
-. --> .
+00:32:37.708 --> 00:32:42.292
 The gaps from five are minus three, minus
 one and plus four.
 
-. --> .
+00:32:42.292 --> 00:32:46.583
 Their sum is zero. In general, the total
 equals the number of values
 
-. --> .
+00:32:46.583 --> 00:32:47.625
 times the mean.
 
-. --> .
+00:32:48.417 --> 00:32:51.542
 Think of each bill as a weight. The mean is
 
-. --> .
+00:32:51.542 --> 00:32:54.458
 the point where the
 signed distances cancel.
 
-. --> .
+00:32:55.417 --> 00:33:01.500
 Move just the largest bill from 20 to
 80. The balance point has to follow it.
 
-. --> .
+00:33:02.417 --> 00:33:08.667
 The total rose by 60 across five bills.
 That pulls the mean up by twelve.
 
-. --> .
+00:33:09.417 --> 00:33:12.458
 A shop buys two bags at
 forty rupees each and
 
-. --> .
+00:33:12.458 --> 00:33:15.625
 eight at seventy. Which
 price carries more weight?
 
-. --> .
+00:33:16.417 --> 00:33:19.708
 Multiply each price by
 its quantity. Eighty plus
 
-. --> .
+00:33:19.708 --> 00:33:22.667
 five hundred sixty gives
 six hundred forty rupees.
 
-. --> .
+00:33:23.417 --> 00:33:26.917
 Divide by ten bags. The
 average is sixty-four rupees.
 
-. --> .
+00:33:26.917 --> 00:33:29.667
 Fifty-five would give equal
 weight to unequal purchases.
 
-. --> .
+00:33:30.583 --> 00:33:36.833
 Multiply each value by its weight. Divide
 the sum of those products by the total
 
-. --> .
+00:33:36.833 --> 00:33:43.000
 weight. A combined class mean must account
 for the number of students in each class.
 
-. --> .
+00:33:45.417 --> 00:33:51.667
 Mira sells one ticket for ₹100 and three
 at ₹60 each. What is the average price?
 
-. --> .
+00:33:52.417 --> 00:33:58.667
 Four people paid ₹280 in all. Giving each
 price the same weight would suggest ₹80.
 
-. --> .
+00:33:59.417 --> 00:34:05.542
 Each customer counts once. The
 realised price is ₹70 per ticket.
 
-. --> .
+00:34:06.417 --> 00:34:09.167
 A driver covers sixty kilometres at thirty
 
-. --> .
+00:34:09.167 --> 00:34:12.667
 kilometres per hour. That takes two hours.
 
-. --> .
+00:34:13.417 --> 00:34:17.000
 The next sixty kilometres
 take just one hour at sixty.
 
-. --> .
+00:34:17.000 --> 00:34:19.667
 Add the distances and the hours separately.
 
-. --> .
+00:34:20.417 --> 00:34:23.500
 One hundred twenty divided
 by three gives forty.
 
-. --> .
+00:34:23.500 --> 00:34:26.667
 For equal distances this is the
 harmonic mean of the speeds.
 
-. --> .
+00:34:27.625 --> 00:34:30.750
 On each leg the distance is sixty
 kilometres.
 
-. --> .
+00:34:30.750 --> 00:34:34.833
 The slow leg takes two hours and the fast
 leg takes one.
 
-. --> .
+00:34:34.833 --> 00:34:37.750
 The whole trip averages forty kilometres
 per hour.
 
-. --> .
+00:34:38.750 --> 00:34:41.125
 Write the common distance as D.
 
-. --> .
+00:34:41.125 --> 00:34:45.333
 Total time is D over the first speed plus
 D over the second.
 
-. --> .
+00:34:45.333 --> 00:34:47.917
 Cancel D from distance over time.
 
-. --> .
+00:34:47.917 --> 00:34:49.750
 That gives the harmonic mean.
 
-. --> .
+00:34:50.708 --> 00:34:55.875
 A rate compares two quantities. To combine
 rates, divide the total amount by its
 
-. --> .
+00:34:55.875 --> 00:35:01.792
 total exposure. Equal distances call for
 the harmonic mean of positive speeds.
 
-. --> .
+00:35:01.792 --> 00:35:04.167
 Equal times give the arithmetic mean.
 
-. --> .
+00:35:05.542 --> 00:35:08.250
 Take two equal trips of sixty kilometres.
 
-. --> .
+00:35:08.250 --> 00:35:11.958
 The slower leg lasts two
 hours, the faster leg just one.
 
-. --> .
+00:35:12.542 --> 00:35:18.708
 Add distances and times before dividing.
 The slower rate gets twice the time weight.
 
-. --> .
+00:35:19.542 --> 00:35:25.792
 For two equal distances, the same
 calculation produces the harmonic mean.
 
-. --> .
+00:35:26.542 --> 00:35:30.542
 A hundred rupees gains
 twenty percent in year one.
 
-. --> .
+00:35:30.542 --> 00:35:32.792
 The new balance is one hundred twenty.
 
-. --> .
+00:35:33.542 --> 00:35:35.917
 Losing twenty percent
 of that larger balance
 
-. --> .
+00:35:35.917 --> 00:35:39.792
 costs twenty-four rupees.
 Only ninety-six remain.
 
-. --> .
+00:35:40.542 --> 00:35:43.917
 The arithmetic mean return is
 zero. The constant compound
 
-. --> .
+00:35:43.917 --> 00:35:46.792
 rate is the square root of
 point nine six minus one.
 
-. --> .
+00:35:47.750 --> 00:35:51.792
 Compounding means each change applies to
 the latest amount.
 
-. --> .
+00:35:51.792 --> 00:35:55.667
 A gain of twenty percent multiplies by one
 point two.
 
-. --> .
+00:35:55.667 --> 00:35:58.875
 A loss of twenty percent multiplies by
 point eight.
 
-. --> .
+00:35:59.875 --> 00:36:02.750
 Together the factors give point nine six.
 
-. --> .
+00:36:02.750 --> 00:36:06.792
 To find one repeated yearly factor, take
 the square root.
 
-. --> .
+00:36:06.792 --> 00:36:11.417
 Subtract one. The equivalent rate is about
 minus two point zero two
 
-. --> .
+00:36:11.417 --> 00:36:12.667
 percent per year.
 
-. --> .
+00:36:13.625 --> 00:36:18.417
 The compound average is the constant rate
 that produces the same final value over
 
-. --> .
+00:36:18.417 --> 00:36:23.708
 the same number of periods. Use growth
 factors and comparable periods. A twenty
 
-. --> .
+00:36:23.708 --> 00:36:27.083
 percent loss after a twenty percent gain
 leaves a loss.
 
-. --> .
+00:36:28.667 --> 00:36:33.458
 The geometric mean replaces several
 multipliers with one multiplier
 
-. --> .
+00:36:33.458 --> 00:36:36.042
 that has the same combined effect.
 
-. --> .
+00:36:36.042 --> 00:36:40.167
 Multiply the factors, then take the root
 for the number of periods.
 
-. --> .
+00:36:41.125 --> 00:36:44.625
 Two years at the same factor must end at
 ninety six.
 
-. --> .
+00:36:44.625 --> 00:36:47.875
 Two years of zero growth would end at one
 hundred.
 
-. --> .
+00:36:47.875 --> 00:36:51.042
 That is why the arithmetic average misses
 the loss.
 
-. --> .
+00:36:51.833 --> 00:36:58.000
 Dev’s investment doubles in year one,
 then loses half of its value in year two.
 
-. --> .
+00:36:58.833 --> 00:37:05.083
 On $1,000 the gain is $1,000. On
 $2,000 the loss is also $1,000.
 
-. --> .
+00:37:05.833 --> 00:37:12.083
 A simple average gives 25 percent.
 The compounded annual return is zero.
 
-. --> .
+00:37:13.167 --> 00:37:15.667
 The median is the middle sorted value.
 
-. --> .
+00:37:15.667 --> 00:37:18.417
 With an odd count, use
 the central observation,
 
-. --> .
+00:37:18.417 --> 00:37:21.667
 with an even count, average
 the two middle ones.
 
-. --> .
+00:37:21.667 --> 00:37:25.292
 In our five-number dataset
 the mean and median are two.
 
-. --> .
+00:37:25.292 --> 00:37:28.042
 Change only four to three
 hundred and ninety-four:
 
-. --> .
+00:37:28.042 --> 00:37:31.458
 the mean becomes eighty,
 while the median remains two.
 
-. --> .
+00:37:31.458 --> 00:37:36.458
 Median is often more representative
 for skewed income or property prices.
 
-. --> .
+00:37:36.458 --> 00:37:38.208
 Excel: MEDIAN.
 
-. --> .
+00:37:42.000 --> 00:37:46.333
 The observation that falls in the middle
 is the median. For an even number of
 
-. --> .
+00:37:46.333 --> 00:37:51.833
 numerical observations, average the middle
 pair. Arrange values in ascending order
 
-. --> .
+00:37:51.833 --> 00:37:55.458
 first. The middle of the unsorted list is
 unreliable.
 
-. --> .
+00:37:57.167 --> 00:37:59.500
 The mode is the most frequent value.
 
-. --> .
+00:37:59.500 --> 00:38:03.833
 Both datasets, one, one, two,
 two, four and one, one, two, two,
 
-. --> .
+00:38:03.833 --> 00:38:08.500
 three hundred and ninety-four,
 have modes one and two:
 
-. --> .
+00:38:08.500 --> 00:38:11.333
 bimodal. One mode is unimodal. Three
 or more is multimodal, often less
 
-. --> .
+00:38:11.333 --> 00:38:15.333
 informative. With no repeats,
 Excel returns no mode.
 
-. --> .
+00:38:15.333 --> 00:38:20.667
 MODE.SNGL gives one mode and
 MODE.MULT reports all tied modes.
 
-. --> .
+00:38:24.000 --> 00:38:30.042
 The mode is defined as the observation (or
 observations) that occurs with the
 
-. --> .
+00:38:30.042 --> 00:38:36.750
 greatest frequency. The mode works even
 for names. Ties can produce more than one
 
-. --> .
+00:38:36.750 --> 00:38:37.458
 mode.
 
-. --> .
+00:38:39.042 --> 00:38:41.750
 Two customers both waited four minutes.
 
-. --> .
+00:38:41.750 --> 00:38:43.917
 They are tied on waiting time.
 
-. --> .
+00:38:43.917 --> 00:38:46.667
 Sorting does not make one of those waits
 larger.
 
-. --> .
+00:38:47.667 --> 00:38:49.875
 Four and eight each appear twice.
 
-. --> .
+00:38:49.875 --> 00:38:53.417
 They tie for the highest frequency, so
 both are modes.
 
-. --> .
+00:38:53.417 --> 00:38:55.125
 The median is still four.
 
-. --> .
+00:38:55.917 --> 00:38:59.042
 For five bills, first
 put the amounts in order.
 
-. --> .
+00:38:59.042 --> 00:39:02.167
 Ten occurs most often. It is the mode.
 
-. --> .
+00:39:02.917 --> 00:39:06.417
 The central bill is
 twelve. With an even count,
 
-. --> .
+00:39:06.417 --> 00:39:09.083
 average the two central numeric values.
 
-. --> .
+00:39:09.917 --> 00:39:12.875
 One large bill pulls the
 mean up to twenty-six.
 
-. --> .
+00:39:12.875 --> 00:39:16.167
 Use the median for a typical
 bill and the mean for budgeting.
 
-. --> .
+00:39:16.917 --> 00:39:23.167
 Tara reads five bills in the order
 they arrived. The third bill is ₹80.
 
-. --> .
+00:39:23.917 --> 00:39:30.167
 Sort the amounts before finding a
 median. The ₹80 bill moves to the right.
 
-. --> .
+00:39:30.917 --> 00:39:37.167
 Now ₹12 sits in the middle. Keep whole
 rows together if you reorder a spreadsheet.
 
-. --> .
+00:39:38.250 --> 00:39:42.125
 A score of six hundred and
 fifty has little context alone.
 
-. --> .
+00:39:42.125 --> 00:39:46.167
 If it is the eightieth percentile,
 about eighty percent scored at or
 
-. --> .
+00:39:46.167 --> 00:39:50.250
 below it. The course uses
 L sub p equals p over one
 
-. --> .
+00:39:50.250 --> 00:39:54.875
 hundred times n plus one. For two
 hundred observations, L eighty is
 
-. --> .
+00:39:54.875 --> 00:39:58.917
 one hundred sixty point eight.
 Interpolate eight tenths of the way from
 
-. --> .
+00:39:58.917 --> 00:40:02.875
 the one hundred sixtieth to the
 one hundred sixty-first value.
 
-. --> .
+00:40:02.875 --> 00:40:08.333
 Excel: PERCENTILE.EXC, with
 fraction p over one hundred.
 
-. --> .
+00:40:12.083 --> 00:40:15.375
 A percentile gives the value at a
 specified position in the ordered
 
-. --> .
+00:40:15.375 --> 00:40:20.333
 distribution. Ties can affect the exact
 percentage below it. Use the exclusive
 
-. --> .
+00:40:20.333 --> 00:40:25.542
 convention here. A rank outside 1 through
 n cannot be interpolated from this sample.
 
-. --> .
+00:40:27.125 --> 00:40:31.333
 An inclusive percentile lets the endpoints
 represent zero and one
 
-. --> .
+00:40:31.333 --> 00:40:35.708
 hundred percent. With seven ordered waits
 there are six gaps.
 
-. --> .
+00:40:35.708 --> 00:40:38.708
 Move forty percent across those gaps from
 rank one.
 
-. --> .
+00:40:39.708 --> 00:40:41.917
 That gives rank three point four.
 
-. --> .
+00:40:41.917 --> 00:40:44.792
 The exclusive rule gives three point two.
 
-. --> .
+00:40:44.792 --> 00:40:48.458
 Between six and eleven minutes, the two
 answers are eight and seven
 
-. --> .
+00:40:48.458 --> 00:40:50.875
 minutes. State your convention.
 
-. --> .
+00:40:51.667 --> 00:40:54.750
 Sort seven waiting times. A
 percentile locates a value in an
 
-. --> .
+00:40:54.750 --> 00:40:57.917
 ordered distribution. Ties can
 affect the exact share below it.
 
-. --> .
+00:40:58.667 --> 00:41:04.792
 For the fortieth percentile, eight times
 point four gives position three point two.
 
-. --> .
+00:41:05.667 --> 00:41:08.625
 Start at the third value,
 six. Move a fifth of
 
-. --> .
+00:41:08.625 --> 00:41:11.917
 the gap to eleven. The
 answer is seven minutes.
 
-. --> .
+00:41:12.667 --> 00:41:18.917
 Order seven waits. The first quartile falls
 at rank two and the third at rank six.
 
-. --> .
+00:41:19.667 --> 00:41:25.917
 For the fortieth percentile the position
 is 3.2. Look at ranks three and four.
 
-. --> .
+00:41:26.667 --> 00:41:29.875
 Move one fifth of the
 way from six to eleven.
 
-. --> .
+00:41:29.875 --> 00:41:32.917
 The estimated percentile is seven minutes.
 
-. --> .
+00:41:34.000 --> 00:41:38.500
 Quartiles are special percentiles. The
 first quartile is P twenty-five, the
 
-. --> .
+00:41:38.500 --> 00:41:42.875
 second is P fifty or median,
 and the third is P seventy-five.
 
-. --> .
+00:41:42.875 --> 00:41:46.750
 They divide sorted observations into
 roughly four equal-count groups, not
 
-. --> .
+00:41:46.750 --> 00:41:51.292
 necessarily equal-width intervals. The
 middle half lies between Q one and Q
 
-. --> .
+00:41:51.292 --> 00:41:55.625
 three. The same percentile method
 in Excel gives these quartiles.
 
-. --> .
+00:41:58.833 --> 00:42:06.750
 The first, second and third quartiles mark
 the 25th, 50th and 75th percentiles. Four
 
-. --> .
+00:42:06.750 --> 00:42:12.292
 groups of similar size need not span equal
 distances on the measurement scale.
 
-. --> .
+00:42:13.875 --> 00:42:16.292
 The mean shares the total equally.
 
-. --> .
+00:42:16.292 --> 00:42:19.583
 A percentile locates a position after
 sorting.
 
-. --> .
+00:42:19.583 --> 00:42:22.000
 Quartiles are the twenty fifth, fiftieth
 
-. --> .
+00:42:22.000 --> 00:42:24.000
 and seventy fifth percentiles.
 
-. --> .
+00:42:24.958 --> 00:42:27.375
 The second quartile is the median.
 
-. --> .
+00:42:27.375 --> 00:42:30.167
 The first and third enclose the middle
 half.
 
-. --> .
+00:42:30.167 --> 00:42:34.042
 Ties can change the exact fraction
 strictly below a cutoff.
 
-. --> .
+00:42:34.833 --> 00:42:38.000
 Using the exclusive rule
 on seven values puts
 
-. --> .
+00:42:38.000 --> 00:42:41.000
 the quartiles at ranks two, four and six.
 
-. --> .
+00:42:41.833 --> 00:42:48.042
 The values are four, eleven and sixteen.
 The middle half spans twelve minutes.
 
-. --> .
+00:42:48.833 --> 00:42:52.250
 State the convention. Inclusive
 software uses one plus n minus one
 
-. --> .
+00:42:52.250 --> 00:42:55.167
 times the probability. Small
 samples can give different answers.
 
-. --> .
+00:42:56.042 --> 00:42:59.833
 Jyothi records one starting salary per
 graduate.
 
-. --> .
+00:42:59.833 --> 00:43:03.333
 With a hundred and three graduates, what
 does a typical offer look
 
-. --> .
+00:43:03.333 --> 00:43:05.917
 like, and how wide is the middle half?
 
-. --> .
+00:43:06.917 --> 00:43:09.208
 The median is twenty five lakh.
 
-. --> .
+00:43:09.208 --> 00:43:11.792
 The central half spans three lakh.
 
-. --> .
+00:43:11.792 --> 00:43:14.417
 Look beyond that interval for unusual
 offers
 
-. --> .
+00:43:14.417 --> 00:43:16.417
 before describing the whole class.
 
-. --> .
+00:43:17.542 --> 00:43:22.667
 Jyothi’s one hundred and three salaries
 average twenty-five point nine two lakh,
 
-. --> .
+00:43:22.667 --> 00:43:27.792
 with median and mode twenty-five. Q
 one equals twenty-four and Q three
 
-. --> .
+00:43:27.792 --> 00:43:33.083
 equals twenty-seven, P eighty is
 twenty-seven and P ninety is twenty-nine.
 
-. --> .
+00:43:33.083 --> 00:43:35.792
 The numbers show a tight central cluster.
 
-. --> .
+00:43:35.792 --> 00:43:39.833
 Similar mean and median do not
 prove absence of outliers, as our
 
-. --> .
+00:43:39.833 --> 00:43:41.583
 later box plot will show.
 
-. --> .
+00:43:44.417 --> 00:43:48.917
 At the bank, each row holds a customer's
 monthly card charges.
 
-. --> .
+00:43:48.917 --> 00:43:51.500
 Which amount is typical, and what range
 should
 
-. --> .
+00:43:51.500 --> 00:43:53.375
 the analyst expect around it?
 
-. --> .
+00:43:54.375 --> 00:43:58.125
 The median is three thousand eight hundred
 sixty four rupees.
 
-. --> .
+00:43:58.125 --> 00:44:02.417
 The central half spans one thousand six
 hundred forty one rupees.
 
-. --> .
+00:44:02.417 --> 00:44:05.625
 This describes spending, not
 creditworthiness.
 
-. --> .
+00:44:06.750 --> 00:44:11.042
 Canara Bank’s fifty-five monthly credit
 card amounts have mean rupees three
 
-. --> .
+00:44:11.042 --> 00:44:15.708
 thousand eight hundred fifty-two, median
 three thousand eight hundred sixty-four,
 
-. --> .
+00:44:15.708 --> 00:44:18.875
 and mode three thousand
 six hundred fifty-seven.
 
-. --> .
+00:44:18.875 --> 00:44:22.125
 The first and third quartiles are
 two thousand eight hundred ninety and
 
-. --> .
+00:44:22.125 --> 00:44:26.708
 four thousand five hundred thirty-one. The
 middle fifty percent lies between those
 
-. --> .
+00:44:26.708 --> 00:44:31.958
 values. Mean and median are close,
 but the most common value differs.
 
-. --> .
+00:44:35.625 --> 00:44:39.958
 Thirty six shoppers rate their experience
 on a hundred point scale.
 
-. --> .
+00:44:39.958 --> 00:44:42.667
 The store wants a typical score and the
 spread
 
-. --> .
+00:44:42.667 --> 00:44:44.333
 of the central responses.
 
-. --> .
+00:44:45.333 --> 00:44:49.917
 The median is fifty nine. The middle half
 spans eight point seven five
 
-. --> .
+00:44:49.917 --> 00:44:54.458
 points. Check the individual comments
 before diagnosing a cause.
 
-. --> .
+00:44:55.583 --> 00:44:59.958
 Basavaraja has thirty-six responses
 on a zero-to-one-hundred score.
 
-. --> .
+00:44:59.958 --> 00:45:03.875
 Mean is fifty-seven point three
 one and median fifty-nine.
 
-. --> .
+00:45:03.875 --> 00:45:07.917
 The first quartile is fifty-three and
 the third is sixty-one point seven
 
-. --> .
+00:45:07.917 --> 00:45:11.708
 five. Half the observations
 lie between those quartiles.
 
-. --> .
+00:45:11.708 --> 00:45:16.250
 The store can assess typical satisfaction.
 The mean is a little below the median.
 
-. --> .
+00:45:19.458 --> 00:45:22.917
 Umesh compares weekly unit sales across
 stores.
 
-. --> .
+00:45:22.917 --> 00:45:26.042
 Should he base an ordinary week's stock on
 the average
 
-. --> .
+00:45:26.042 --> 00:45:27.208
 or the middle week?
 
-. --> .
+00:45:28.208 --> 00:45:32.125
 The median is a hundred and five, well
 below the mean of nearly a
 
-. --> .
+00:45:32.125 --> 00:45:35.792
 hundred and thirty six. Check unusually
 busy weeks
 
-. --> .
+00:45:35.792 --> 00:45:37.625
 and promotion dates separately.
 
-. --> .
+00:45:38.750 --> 00:45:42.958
 Umesh’s one hundred thirty-two weekly
 sales observations have mean one hundred
 
-. --> .
+00:45:42.958 --> 00:45:48.208
 thirty-five point nine eight, median
 one hundred five, mode ninety-one, first
 
-. --> .
+00:45:48.208 --> 00:45:52.375
 quartile eighty-two point two five and
 third quartile one hundred thirty-six
 
-. --> .
+00:45:52.375 --> 00:45:56.667
 point five. Notice that the
 mean is well above the median.
 
-. --> .
+00:45:56.667 --> 00:45:59.125
 A few high sales weeks may pull it upward,
 
-. --> .
+00:45:59.125 --> 00:46:03.167
 promotions could be a hypothesis
 to investigate, not proof.
 
-. --> .
+00:46:06.625 --> 00:46:09.917
 Vijay studies thirty apartments in Mysuru.
 
-. --> .
+00:46:09.917 --> 00:46:13.333
 What is a typical price, and how far apart
 are prices
 
-. --> .
+00:46:13.333 --> 00:46:14.500
 in the middle half?
 
-. --> .
+00:46:15.458 --> 00:46:18.333
 The median is one hundred ninety five
 lakh.
 
-. --> .
+00:46:18.333 --> 00:46:21.333
 The central span exceeds ninety four lakh.
 
-. --> .
+00:46:21.333 --> 00:46:25.917
 Compare floor area, locality and amenities
 before pricing one home.
 
-. --> .
+00:46:27.042 --> 00:46:31.375
 Vijay’s apartment prices average two
 hundred two point five seven lakh, but
 
-. --> .
+00:46:31.375 --> 00:46:33.917
 the median is one hundred ninety-five lakh.
 
-. --> .
+00:46:33.917 --> 00:46:38.083
 First quartile is one hundred forty-nine
 point five, third is two hundred
 
-. --> .
+00:46:38.083 --> 00:46:42.792
 forty-three point seven five. High-priced
 properties may pull up the average.
 
-. --> .
+00:46:42.792 --> 00:46:47.333
 The quartiles show substantial central
 spread. Compare like-for-like amenities
 
-. --> .
+00:46:47.333 --> 00:46:49.583
 and locality before setting market rates.
 
-. --> .
+00:46:53.042 --> 00:46:57.250
 Now quantify variability. Consider
 identical means but different spreads.
 
-. --> .
+00:46:57.250 --> 00:47:01.083
 Range equals maximum minus minimum
 and depends only on two values, so
 
-. --> .
+00:47:01.083 --> 00:47:05.125
 extreme observations can inflate
 it. Excel: MAX minus MIN.
 
-. --> .
+00:47:05.125 --> 00:47:09.625
 Interquartile range, IQR, equals Q
 three minus Q one, covering the middle
 
-. --> .
+00:47:09.625 --> 00:47:14.125
 fifty percent and resisting isolated
 extremes. For salaries, twenty-seven minus
 
-. --> .
+00:47:14.125 --> 00:47:15.583
 twenty-four gives three lakh.
 
-. --> .
+00:47:18.875 --> 00:47:23.792
 The range spans both extremes. The
 interquartile range measures the spread of
 
-. --> .
+00:47:23.792 --> 00:47:28.875
 the middle 50% of the observations. A
 single extreme value can change the range
 
-. --> .
+00:47:28.875 --> 00:47:32.333
 dramatically while leaving the IQR
 unchanged.
 
-. --> .
+00:47:33.917 --> 00:47:36.458
 Imagine the alumni offers again.
 
-. --> .
+00:47:36.458 --> 00:47:40.208
 From twenty four to twenty seven lakh, the
 middle half fits inside a
 
-. --> .
+00:47:40.208 --> 00:47:44.208
 three lakh band. That width is the
 interquartile range.
 
-. --> .
+00:47:45.208 --> 00:47:49.458
 An exceptionally high top offer can move
 the mean and the full range
 
-. --> .
+00:47:49.458 --> 00:47:51.958
 while leaving this band unchanged.
 
-. --> .
+00:47:51.958 --> 00:47:54.250
 The band describes central spread.
 
-. --> .
+00:47:55.042 --> 00:47:57.750
 The seven waits run from
 two to twenty minutes.
 
-. --> .
+00:47:57.750 --> 00:48:01.292
 The range is eighteen and the
 interquartile range is twelve.
 
-. --> .
+00:48:02.042 --> 00:48:05.125
 Now the longest wait changes
 from twenty to fifty.
 
-. --> .
+00:48:05.125 --> 00:48:08.292
 Watch the endpoint move while
 both quartiles stay put.
 
-. --> .
+00:48:09.042 --> 00:48:12.208
 The range jumps to forty-eight.
 Report extremes for
 
-. --> .
+00:48:12.208 --> 00:48:15.292
 capacity planning and the
 IQR for the middle half.
 
-. --> .
+00:48:16.042 --> 00:48:22.250
 The first six waits are fixed. Stretch the
 seventh wait from twenty to fifty minutes.
 
-. --> .
+00:48:23.042 --> 00:48:26.333
 Once the last value passes 34, it becomes a
 
-. --> .
+00:48:26.333 --> 00:48:29.250
 separate point. Look
 where the whisker ends.
 
-. --> .
+00:48:30.042 --> 00:48:36.292
 The range grows from 18 to 48. The
 middle half still spans twelve minutes.
 
-. --> .
+00:48:37.375 --> 00:48:41.875
 Variance uses every observation. For
 one, one, two, two, four, the mean
 
-. --> .
+00:48:41.875 --> 00:48:46.667
 is two. The five deviations are
 minus one, minus one, zero, zero,
 
-. --> .
+00:48:46.667 --> 00:48:50.958
 plus two. Adding them gives zero,
 as deviations from any sample mean
 
-. --> .
+00:48:50.958 --> 00:48:56.542
 always do. Squaring removes the
 sign: one, one, zero, zero, four.
 
-. --> .
+00:48:56.542 --> 00:49:00.250
 Their sum is six. Divide by
 n minus one, four, to get
 
-. --> .
+00:49:00.250 --> 00:49:04.958
 sample variance one point five. The n
 minus one correction estimates population
 
-. --> .
+00:49:04.958 --> 00:49:08.375
 variance without bias under usual
 random sampling assumptions.
 
-. --> .
+00:49:12.250 --> 00:49:14.792
 Both stalls average ten lunches.
 
-. --> .
+00:49:14.792 --> 00:49:17.458
 The first misses ten by at most one.
 
-. --> .
+00:49:17.458 --> 00:49:19.458
 The second can miss by eight.
 
-. --> .
+00:49:19.458 --> 00:49:22.292
 Their averages hide very different stock
 risks.
 
-. --> .
+00:49:23.292 --> 00:49:27.667
 Square each distance so opposite signs
 cannot cancel.
 
-. --> .
+00:49:27.667 --> 00:49:32.000
 The wider set has sixty four times the
 population variance and eight
 
-. --> .
+00:49:32.000 --> 00:49:34.042
 times the standard deviation.
 
-. --> .
+00:49:35.000 --> 00:49:39.917
 The population variance is the arithmetic
 mean of the squared deviations from the
 
-. --> .
+00:49:39.917 --> 00:49:45.417
 population mean. Variance cannot be
 negative. If every observation is
 
-. --> .
+00:49:45.417 --> 00:49:48.333
 identical, each deviation is zero.
 
-. --> .
+00:49:49.792 --> 00:49:54.917
 Two, four and six balance at four.
 Subtract the mean from each value.
 
-. --> .
+00:49:55.458 --> 00:50:00.542
 The signed gaps cancel. A zero
 sum can hide real variation.
 
-. --> .
+00:50:01.125 --> 00:50:04.000
 Squaring gives four, zero
 and four. Divide their
 
-. --> .
+00:50:04.000 --> 00:50:06.250
 sum by two for a sample variance of four.
 
-. --> .
+00:50:06.833 --> 00:50:10.042
 Six students report how
 many jobs they applied for.
 
-. --> .
+00:50:10.042 --> 00:50:13.083
 The total is eighty-four,
 so the mean is fourteen.
 
-. --> .
+00:50:13.833 --> 00:50:16.792
 Subtract fourteen from each observation.
 
-. --> .
+00:50:16.792 --> 00:50:20.083
 The positive and negative
 differences add to zero.
 
-. --> .
+00:50:20.833 --> 00:50:23.833
 Square the differences and
 add. The total is one hundred
 
-. --> .
+00:50:23.833 --> 00:50:27.083
 sixty-six. The largest gap
 contributes eighty-one.
 
-. --> .
+00:50:27.833 --> 00:50:30.583
 Six students count their
 applications before a
 
-. --> .
+00:50:30.583 --> 00:50:34.083
 summer job offer. How
 similar were their searches?
 
-. --> .
+00:50:34.833 --> 00:50:41.083
 Share the 84 applications equally. The
 balance point is fourteen per student.
 
-. --> .
+00:50:41.833 --> 00:50:48.125
 Seven and twenty-three sit far from fourteen.
 Their two squared gaps alone add to 130.
 
-. --> .
+00:50:48.833 --> 00:50:52.042
 Variance measures spread through
 squared distances from the mean.
 
-. --> .
+00:50:52.042 --> 00:50:55.083
 If these six are everyone
 of interest, divide by six.
 
-. --> .
+00:50:55.833 --> 00:50:58.500
 If they are a random sample, estimating the
 
-. --> .
+00:50:58.500 --> 00:51:02.125
 mean leaves only five
 freely varying deviations.
 
-. --> .
+00:51:02.833 --> 00:51:06.000
 Divide by five to estimate population
 variance without bias under
 
-. --> .
+00:51:06.000 --> 00:51:09.125
 independent sampling. Square root
 returns to the original unit.
 
-. --> .
+00:51:10.042 --> 00:51:12.667
 Suppose three values have mean ten.
 
-. --> .
+00:51:12.667 --> 00:51:16.125
 Their total must be thirty. Choose eight
 and nine.
 
-. --> .
+00:51:16.125 --> 00:51:18.250
 The last value must be thirteen.
 
-. --> .
+00:51:18.250 --> 00:51:20.000
 Only two gaps are free.
 
-. --> .
+00:51:21.000 --> 00:51:24.417
 For a complete population divide by its
 size.
 
-. --> .
+00:51:24.417 --> 00:51:28.750
 For independent sample observations,
 estimating the mean makes squared
 
-. --> .
+00:51:28.750 --> 00:51:33.333
 gaps too small on average. Dividing by n
 minus one
 
-. --> .
+00:51:33.333 --> 00:51:35.583
 corrects that bias in variance.
 
-. --> .
+00:51:36.542 --> 00:51:41.292
 The usual sample variance divides the sum
 of squared deviations from the sample mean
 
-. --> .
+00:51:41.292 --> 00:51:46.125
 by one less than the sample size. Use at
 least two observations. For independent
 
-. --> .
+00:51:46.125 --> 00:51:50.000
 draws from the same population this
 estimates variance without bias.
 
-. --> .
+00:51:51.375 --> 00:51:57.625
 The sample mean is fourteen. Subtract it
 from each of the six application counts.
 
-. --> .
+00:51:58.375 --> 00:52:03.667
 The deviations sum to zero. Once
 five are known the sixth is fixed.
 
-. --> .
+00:52:05.375 --> 00:52:11.667
 For independent draws from one population,
 dividing by five corrects the downward bias.
 
-. --> .
+00:52:12.375 --> 00:52:15.542
 First square each of
 the six values and add.
 
-. --> .
+00:52:15.542 --> 00:52:18.583
 The sum of squares is one
 thousand three hundred forty-two.
 
-. --> .
+00:52:19.375 --> 00:52:22.333
 Now square their total,
 eighty-four. Divide that square by
 
-. --> .
+00:52:22.333 --> 00:52:25.625
 six and subtract. This gives
 one hundred sixty-six again.
 
-. --> .
+00:52:26.375 --> 00:52:29.625
 Divide by five for the sample
 variance. Keep precision.
 
-. --> .
+00:52:29.625 --> 00:52:32.625
 Subtracting nearly equal large
 numbers can lose accuracy.
 
-. --> .
+00:52:33.375 --> 00:52:38.542
 Expand each square. The same mean
 appears in every term of the sum.
 
-. --> .
+00:52:40.375 --> 00:52:46.625
 Use the fact that the sum of all observations
 equals the sample size times the mean.
 
-. --> .
+00:52:47.375 --> 00:52:53.625
 The middle and last terms combine. Divide
 by n minus one to obtain sample variance.
 
-. --> .
+00:52:54.375 --> 00:53:00.625
 For the job search, subtract 1,176 from
 1,342. The result divided by five is 33.2.
 
-. --> .
+00:53:01.542 --> 00:53:06.875
 The standard deviation is the nonnegative
 square root of the variance. It expresses
 
-. --> .
+00:53:06.875 --> 00:53:11.875
 dispersion in the original units. For time
 in minutes, variance is in squared
 
-. --> .
+00:53:11.875 --> 00:53:15.000
 minutes. A standard deviation is in
 minutes.
 
-. --> .
+00:53:16.583 --> 00:53:20.500
 Variance averages squared deviations in a
 population.
 
-. --> .
+00:53:20.500 --> 00:53:24.875
 If sales are measured in lunches, squared
 lunches are hard to picture.
 
-. --> .
+00:53:25.875 --> 00:53:30.333
 Take the square root. Standard deviation
 returns to lunches.
 
-. --> .
+00:53:30.333 --> 00:53:34.333
 In our two stalls the spreads are about
 point eight two and six point
 
-. --> .
+00:53:34.333 --> 00:53:35.708
 five three lunches.
 
-. --> .
+00:53:36.833 --> 00:53:40.833
 Variance has squared units. Standard
 deviation is its square root, so for
 
-. --> .
+00:53:40.833 --> 00:53:44.083
 our example it is square root
 of one point five, roughly one
 
-. --> .
+00:53:44.083 --> 00:53:46.917
 point two two, measured in original units.
 
-. --> .
+00:53:46.917 --> 00:53:52.917
 Excel uses VAR.S and STDEV.S. Coefficient
 of variation divides sample standard
 
-. --> .
+00:53:52.917 --> 00:53:56.542
 deviation by mean, then
 multiplies by one hundred.
 
-. --> .
+00:53:56.542 --> 00:54:00.208
 It compares relative spread for a
 meaningful positive mean and compatible
 
-. --> .
+00:54:00.208 --> 00:54:04.083
 ratio scales. Sample measures
 estimate population quantities.
 
-. --> .
+00:54:07.667 --> 00:54:12.125
 The coefficient of variation of a set of
 observations is the standard deviation of
 
-. --> .
+00:54:12.125 --> 00:54:18.042
 the observations divided by their mean.
 Multiply by 100 to report a percent. Use
 
-. --> .
+00:54:18.042 --> 00:54:21.125
 positive ratio-scale means well away from
 zero.
 
-. --> .
+00:54:22.500 --> 00:54:26.292
 Two packing lines have a
 standard deviation of ten grams.
 
-. --> .
+00:54:26.292 --> 00:54:28.750
 Their means are fifty
 and two hundred grams.
 
-. --> .
+00:54:29.500 --> 00:54:32.583
 Relative to fifty, ten is twenty percent.
 
-. --> .
+00:54:32.583 --> 00:54:35.750
 Relative to two hundred,
 ten is only five percent.
 
-. --> .
+00:54:36.500 --> 00:54:39.250
 Compare positive ratio-scale
 quantities. Near a zero mean,
 
-. --> .
+00:54:39.250 --> 00:54:42.833
 the coefficient of variation becomes
 unstable. At zero it is undefined.
 
-. --> .
+00:54:43.833 --> 00:54:47.750
 Look at the five datasets. Salaries
 have standard deviation three point six
 
-. --> .
+00:54:47.750 --> 00:54:51.625
 six lakh, CV fourteen
 percent and IQR three lakh.
 
-. --> .
+00:54:51.625 --> 00:54:55.583
 Card spend: one thousand four hundred
 fifty-four rupees, thirty-eight percent
 
-. --> .
+00:54:55.583 --> 00:54:57.958
 and IQR one thousand six hundred forty-one.
 
-. --> .
+00:54:57.958 --> 00:55:02.500
 Satisfaction: min forty-two, max
 sixty-six, standard deviation six point
 
-. --> .
+00:55:02.500 --> 00:55:07.000
 three eight, CV eleven percent
 and IQR eight point seven five.
 
-. --> .
+00:55:07.000 --> 00:55:11.083
 Relative spread, not the raw standard
 deviation, lets us compare these cases.
 
-. --> .
+00:55:14.833 --> 00:55:18.000
 Weekly sweets sales range from
 thirty-four to four hundred thirty-two:
 
-. --> .
+00:55:18.000 --> 00:55:22.792
 range three hundred ninety-eight. Standard
 deviation eighty-eight point three six, CV
 
-. --> .
+00:55:22.792 --> 00:55:26.042
 sixty-five percent, IQR
 fifty-four point two five.
 
-. --> .
+00:55:26.042 --> 00:55:29.542
 Property prices run from fifty-five to
 four hundred eleven lakh, range three
 
-. --> .
+00:55:29.542 --> 00:55:34.625
 hundred fifty-six, SD ninety-three, CV
 forty-six percent, IQR ninety-four point
 
-. --> .
+00:55:34.625 --> 00:55:38.667
 two five. Variation may reflect
 real differences or unusual cases,
 
-. --> .
+00:55:38.667 --> 00:55:40.208
 investigate before dismissing it.
 
-. --> .
+00:55:43.500 --> 00:55:46.083
 Series B had the higher average return,
 
-. --> .
+00:55:46.083 --> 00:55:49.750
 twelve point seven six percent
 against ten point nine five.
 
-. --> .
+00:55:50.500 --> 00:55:54.083
 Compare standard deviations in
 percentage points. B also varied more.
 
-. --> .
+00:55:54.083 --> 00:55:56.750
 A smaller standard deviation
 means less historical dispersion.
 
-. --> .
+00:55:57.500 --> 00:56:00.417
 The average alone hides
 this trade-off. These are
 
-. --> .
+00:56:00.417 --> 00:56:03.750
 observed results. They do not
 guarantee any future return.
 
-. --> .
+00:56:04.500 --> 00:56:09.542
 Tara compares two return histories,
 each covering fifty periods.
 
-. --> .
+00:56:11.500 --> 00:56:17.250
 The second series has the larger
 mean, but its returns also vary more.
 
-. --> .
+00:56:18.500 --> 00:56:21.542
 Compare the spread with
 the mean. The second
 
-. --> .
+00:56:21.542 --> 00:56:24.750
 series still has more relative variability.
 
-. --> .
+00:56:25.500 --> 00:56:28.625
 For nominal payment methods,
 labels can be rearranged.
 
-. --> .
+00:56:28.625 --> 00:56:31.750
 A variance of arbitrary codes
 would change if we renamed them.
 
-. --> .
+00:56:32.500 --> 00:56:35.583
 Report the shares and the
 most common label. A split of
 
-. --> .
+00:56:35.583 --> 00:56:38.750
 ninety to ten is more
 concentrated than fifty to fifty.
 
-. --> .
+00:56:39.500 --> 00:56:43.125
 For ordered responses, report
 median and quartile categories.
 
-. --> .
+00:56:43.125 --> 00:56:45.792
 Differences between ranks
 need not be equal distances.
 
-. --> .
+00:56:46.500 --> 00:56:49.417
 For any distribution with finite
 positive variance, the share within
 
-. --> .
+00:56:49.417 --> 00:56:52.750
 k standard deviations is at least
 one minus one over k squared.
 
-. --> .
+00:56:53.500 --> 00:56:56.458
 At two deviations that
 guarantees seventy-five percent.
 
-. --> .
+00:56:56.458 --> 00:56:59.750
 At three it guarantees eight
 ninths, about eighty-nine percent.
 
-. --> .
+00:57:00.500 --> 00:57:03.458
 A roughly normal distribution gives
 stronger approximations of sixty-eight,
 
-. --> .
+00:57:03.458 --> 00:57:06.750
 ninety-five and ninety-nine point seven
 percent. Choose the rule by shape.
 
-. --> .
+00:57:07.667 --> 00:57:14.208
 For a roughly normal distribution, about
 68%, 95% and 99.7% of values lie within
 
-. --> .
+00:57:14.208 --> 00:57:18.833
 one, two and three standard deviations of
 the mean. These are approximations. Check
 
-. --> .
+00:57:18.833 --> 00:57:21.125
 the shape before applying this rule to
 business data.
 
-. --> .
+00:57:22.500 --> 00:57:25.333
 The curve represents a normal population.
 
-. --> .
+00:57:25.333 --> 00:57:28.792
 One standard deviation
 covers about 68 percent.
 
-. --> .
+00:57:29.500 --> 00:57:32.375
 Move the boundaries to two deviations.
 
-. --> .
+00:57:32.375 --> 00:57:35.750
 Only about five percent
 remains in both tails together.
 
-. --> .
+00:57:36.500 --> 00:57:42.750
 At three deviations the coverage is about
 99.7 percent. The far tails still exist.
 
-. --> .
+00:57:43.667 --> 00:57:48.750
 The proportion of observations in any
 sample or population that lie within k
 
-. --> .
+00:57:48.750 --> 00:57:55.125
 standard deviations of the mean is at
 least one minus one divided by k squared,
 
-. --> .
+00:57:55.125 --> 00:57:56.875
 for k greater than one.
 
-. --> .
+00:57:58.500 --> 00:58:01.583
 Take a population with
 positive standard deviation.
 
-. --> .
+00:58:01.583 --> 00:58:04.750
 Count m observations at
 least k deviations away.
 
-. --> .
+00:58:05.500 --> 00:58:11.750
 Each contributes at least k squared times
 the variance to the sum of squared distances.
 
-. --> .
+00:58:12.500 --> 00:58:18.125
 Divide by the total. At most one
 over k squared can be that far away.
 
-. --> .
+00:58:19.500 --> 00:58:25.417
 Take the complement. At k equal to two,
 at least three quarters are inside.
 
-. --> .
+00:58:26.500 --> 00:58:29.250
 With positive sample
 spread, the total squared
 
-. --> .
+00:58:29.250 --> 00:58:32.792
 distance is n minus one
 times the sample variance.
 
-. --> .
+00:58:33.500 --> 00:58:38.833
 The same argument puts an even smaller
 upper bound on the share outside.
 
-. --> .
+00:58:40.500 --> 00:58:46.583
 At k equal to three, at least eight ninths
 lie within the band, whatever the shape.
 
-. --> .
+00:58:47.833 --> 00:58:50.250
 A z-score tells how far a
 value is from the mean in
 
-. --> .
+00:58:50.250 --> 00:58:54.708
 standard-deviation units.
 Subtract x-bar, then divide by s.
 
-. --> .
+00:58:54.708 --> 00:58:57.500
 Above the mean is positive.
 Below is negative.
 
-. --> .
+00:58:57.500 --> 00:59:01.583
 A standardised dataset has mean zero
 and sample standard deviation one, if
 
-. --> .
+00:59:01.583 --> 00:59:06.500
 the original sample has nonzero spread.
 Z-scores are dimensionless, so unlike raw
 
-. --> .
+00:59:06.500 --> 00:59:10.375
 household size and price, relative
 positions can be compared.
 
-. --> .
+00:59:10.375 --> 00:59:14.167
 Excel: STANDARDIZE value,
 mean, standard deviation.
 
-. --> .
+00:59:17.708 --> 00:59:20.792
 A score of seventy is twenty points above
 fifty.
 
-. --> .
+00:59:20.792 --> 00:59:23.708
 Divide by the standard deviation of ten.
 
-. --> .
+00:59:23.708 --> 00:59:25.625
 The z score is plus two.
 
-. --> .
+00:59:26.625 --> 00:59:29.750
 A score of forty sits one step below the
 mean.
 
-. --> .
+00:59:29.750 --> 00:59:34.625
 Its z score is minus one. Standard scores
 compare relative positions
 
-. --> .
+00:59:34.625 --> 00:59:37.208
 across scales when spread is positive.
 
-. --> .
+00:59:38.000 --> 00:59:41.125
 A delivery takes thirty-six
 minutes. The population
 
-. --> .
+00:59:41.125 --> 00:59:44.250
 mean is thirty with a
 standard deviation of three.
 
-. --> .
+00:59:45.000 --> 00:59:48.542
 Six minutes above average
 is two standard deviations.
 
-. --> .
+00:59:48.542 --> 00:59:51.250
 A negative score would indicate
 a value below the mean.
 
-. --> .
+00:59:52.000 --> 00:59:55.000
 Using a sample mean of
 thirty-two and a sample standard
 
-. --> .
+00:59:55.000 --> 00:59:58.250
 deviation of four, the same
 delivery scores plus one.
 
-. --> .
+00:59:59.167 --> 01:00:05.333
 A z-score is the signed distance from the
 mean measured in standard deviations. A
 
-. --> .
+01:00:05.333 --> 01:00:11.583
 negative z means below average. A zero
 standard deviation makes the calculation
 
-. --> .
+01:00:11.583 --> 01:00:12.625
 undefined.
 
-. --> .
+01:00:14.333 --> 01:00:18.958
 Return to Jyothi: mean twenty-five
 point nine two lakh and SD three
 
-. --> .
+01:00:18.958 --> 01:00:23.583
 point six six. The minimum eighteen
 lakh gives z about minus two
 
-. --> .
+01:00:23.583 --> 01:00:28.292
 point one seven. Fifty lakh
 gives plus six point five eight.
 
-. --> .
+01:00:28.292 --> 01:00:33.292
 Using the common rule absolute z greater
 than three, only salaries thirty-eight
 
-. --> .
+01:00:33.292 --> 01:00:37.292
 and fifty lakh are flagged, with
 z about three point three and
 
-. --> .
+01:00:37.292 --> 01:00:42.542
 six point five eight. This is a
 screening rule, not certainty of error.
 
-. --> .
+01:00:46.333 --> 01:00:52.250
 A five-number summary gives minimum,
 Q one, median, Q three and maximum.
 
-. --> .
+01:00:52.250 --> 01:00:55.333
 Draw a box from twenty-four to
 twenty-seven with a median line at
 
-. --> .
+01:00:55.333 --> 01:01:00.708
 twenty-five. The salary IQR is three.
 The lower fence is twenty-four minus
 
-. --> .
+01:01:00.708 --> 01:01:04.458
 one point five times
 three, nineteen point five.
 
-. --> .
+01:01:04.458 --> 01:01:09.500
 The upper fence is twenty-seven plus
 four point five, thirty-one point five.
 
-. --> .
+01:01:09.500 --> 01:01:13.250
 A whisker ends at the nearest
 actual extreme within the fence, not
 
-. --> .
+01:01:13.250 --> 01:01:14.542
 at the fence itself.
 
-. --> .
+01:01:18.167 --> 01:01:22.708
 The box spans the quartiles and a line
 marks the median. In a modified box plot
 
-. --> .
+01:01:22.708 --> 01:01:26.542
 the whiskers reach the most extreme
 observations inside the fences. The
 
-. --> .
+01:01:26.542 --> 01:01:30.875
 five-number summary also contains the
 minimum and maximum. These may fall beyond
 
-. --> .
+01:01:30.875 --> 01:01:31.625
 the whiskers.
 
-. --> .
+01:01:33.333 --> 01:01:38.292
 For the salary data, whiskers reach actual
 values twenty-one and thirty-one lakh.
 
-. --> .
+01:01:38.292 --> 01:01:42.792
 Plot eighteen, thirty-two, thirty-five,
 thirty-eight and fifty individually
 
-. --> .
+01:01:42.792 --> 01:01:46.542
 because they fall outside the fences.
 Mark mean twenty-five point nine two
 
-. --> .
+01:01:46.542 --> 01:01:50.292
 with a cross. The z method flags
 only thirty-eight and fifty,
 
-. --> .
+01:01:50.292 --> 01:01:55.500
 the box plot flags five values. Different
 rules measure unusualness differently.
 
-. --> .
+01:01:55.500 --> 01:01:58.708
 Excel has a box-and-whisker
 option in its chart tools.
 
-. --> .
+01:02:02.000 --> 01:02:05.000
 The box starts at four and
 ends at sixteen. The line at
 
-. --> .
+01:02:05.000 --> 01:02:08.250
 eleven marks the median. Its
 position need not be central.
 
-. --> .
+01:02:09.000 --> 01:02:12.292
 One and a half times the
 interquartile range is eighteen.
 
-. --> .
+01:02:12.292 --> 01:02:15.250
 Subtract from Q one and add to Q three.
 
-. --> .
+01:02:16.000 --> 01:02:18.625
 The fences are minus
 fourteen and thirty-four.
 
-. --> .
+01:02:18.625 --> 01:02:22.250
 The whiskers end at two and sixteen.
 Fifty is plotted separately.
 
-. --> .
+01:02:23.000 --> 01:02:26.167
 Return to salaries. With
 quartiles of twenty-four
 
-. --> .
+01:02:26.167 --> 01:02:29.250
 and twenty-seven lakh, the IQR is three.
 
-. --> .
+01:02:30.000 --> 01:02:32.708
 The cutoffs are nineteen
 point five and thirty-one
 
-. --> .
+01:02:32.708 --> 01:02:36.250
 point five. Values exactly
 on a fence are inside.
 
-. --> .
+01:02:37.000 --> 01:02:40.208
 Whiskers end at twenty-one
 and thirty-one. Check the five
 
-. --> .
+01:02:40.208 --> 01:02:43.250
 flagged observations before
 deciding whether to keep them.
 
-. --> .
+01:02:44.167 --> 01:02:49.917
 Flag a value strictly below the lower
 fence or strictly above the upper fence. A
 
-. --> .
+01:02:49.917 --> 01:02:56.083
 value on a fence is inside. A flagged
 value is a reason to investigate, not
 
-. --> .
+01:02:56.083 --> 01:02:57.625
 proof of a mistake.
 
-. --> .
+01:02:59.000 --> 01:03:05.125
 A customer reports waiting fifty minutes.
 Should Dev remove that observation?
 
-. --> .
+01:03:06.000 --> 01:03:09.958
 For these seven waits, the
 upper quartile is sixteen.
 
-. --> .
+01:03:09.958 --> 01:03:12.250
 Add eighteen to reach the upper fence.
 
-. --> .
+01:03:13.000 --> 01:03:16.708
 Fifty is beyond
 thirty-four. Check the clock
 
-. --> .
+01:03:16.708 --> 01:03:19.250
 and the original record
 before excluding it.
 
-. --> .
+01:03:20.333 --> 01:03:23.792
 Excel’s individual functions
 compute one statistic at a time.
 
-. --> .
+01:03:23.792 --> 01:03:29.125
 To enable the Analysis ToolPak, go to
 File, Options, Add-ins, Manage Excel
 
-. --> .
+01:03:29.125 --> 01:03:32.750
 Add-ins, Go, tick Analysis
 ToolPak and confirm.
 
-. --> .
+01:03:32.750 --> 01:03:36.583
 Then open Data, Data Analysis,
 and Descriptive Statistics.
 
-. --> .
+01:03:36.583 --> 01:03:39.750
 Select the data range, in the
 course example C one through I
 
-. --> .
+01:03:39.750 --> 01:03:43.833
 one hundred four, and request summary
 statistics and an output location.
 
-. --> .
+01:03:47.333 --> 01:03:52.208
 The output contains mean, median, mode,
 sample variance, standard deviation,
 
-. --> .
+01:03:52.208 --> 01:03:57.292
 minimum, maximum, range, count, skewness
 and kurtosis, among other values.
 
-. --> .
+01:03:57.292 --> 01:03:58.000
 Here are the salary
 figures already computed.
 
-. --> .
+01:03:58.000 --> 01:04:03.625
 Skewness hints at asymmetry.
 Kurtosis concerns tail weight.
 
-. --> .
+01:04:03.625 --> 01:04:06.250
 Check whether the input
 range and labels are correct.
 
-. --> .
+01:04:06.250 --> 01:04:09.875
 Use charts to see actual shape and the
 numerical summaries to quantify it.
 
-. --> .
+01:04:13.000 --> 01:04:16.583
 Check the units, missing entries
 and duplicate identifiers.
 
-. --> .
+01:04:16.583 --> 01:04:19.250
 Zero sales and a missing
 record have different meanings.
 
-. --> .
+01:04:20.000 --> 01:04:23.125
 Sort complete rows for positional
 measures. Keep a date-ordered
 
-. --> .
+01:04:23.125 --> 01:04:26.250
 copy for trends and keep every
 pair together for correlation.
 
-. --> .
+01:04:27.000 --> 01:04:29.625
 Choose sample or population
 functions deliberately.
 
-. --> .
+01:04:29.625 --> 01:04:33.250
 Keep unrounded values for
 calculations. Round only for display.
 
-. --> .
+01:04:34.000 --> 01:04:37.750
 Try these nine numbers.
 Pause here and calculate
 
-. --> .
+01:04:37.750 --> 01:04:40.250
 the mean before looking at the distances.
 
-. --> .
+01:04:41.000 --> 01:04:44.000
 The total is one hundred
 sixty. The corrected sum of
 
-. --> .
+01:04:44.000 --> 01:04:47.250
 squares is about four hundred
 thirty-three point five six.
 
-. --> .
+01:04:48.000 --> 01:04:50.958
 Use eight degrees of freedom. The
 variance is about fifty-four point
 
-. --> .
+01:04:50.958 --> 01:04:54.250
 one nine. The standard deviation
 is about seven point three six.
 
-. --> .
+01:04:55.333 --> 01:04:59.375
 The first part of the course ends
 as it transitions into probability.
 
-. --> .
+01:04:59.375 --> 01:05:03.708
 The course notes continue with
 probability, a number from zero to one:
 
-. --> .
+01:05:03.708 --> 01:05:08.417
 impossible to certain. A random
 experiment has possible outcomes,
 
-. --> .
+01:05:08.417 --> 01:05:11.000
 their set is the sample space S.
 
-. --> .
+01:05:11.000 --> 01:05:15.667
 An event is a subset. The probabilities
 of all mutually exclusive sample
 
-. --> .
+01:05:15.667 --> 01:05:20.708
 points sum to one. Probability prepares
 us to reason beyond observed data.
 
-. --> .
+01:05:24.167 --> 01:05:29.792
 The sample space contains every possible
 outcome of a random experiment. An event
 
-. --> .
+01:05:29.792 --> 01:05:34.417
 is a subset of those outcomes. When you
 count favourable outcomes over all
 
-. --> .
+01:05:34.417 --> 01:05:37.625
 outcomes, the outcomes must be equally
 likely.
 
-. --> .
+01:05:39.000 --> 01:05:45.250
 Roll two fair, independent dice. The
 floor shows every ordered pair of faces.
 
-. --> .
+01:05:46.000 --> 01:05:51.375
 The six gold tiles have a sum of seven.
 Only one tile gives a sum of two.
 
-. --> .
+01:05:53.000 --> 01:05:59.083
 Collect equal sums. The height now counts
 the ways to make each sum out of 36.
 
-. --> .
+01:06:00.000 --> 01:06:06.125
 Watch a simulated pair of dice. One
 trial is a fresh roll of both dice.
 
-. --> .
+01:06:07.000 --> 01:06:13.167
 Early shares jump as each roll arrives. A
 large sample makes a single roll matter less.
 
-. --> .
+01:06:14.000 --> 01:06:20.250
 The long-run target is one sixth. A sample
 can finish on either side of that line.
 
-. --> .
+01:06:21.333 --> 01:06:25.708
 Sanchita at PVR considers reruns
 of KGF Chapter Two and Kantara.
 
-. --> .
+01:06:25.708 --> 01:06:29.667
 KGF revenue can be three,
 four, five or six lakh,
 
-. --> .
+01:06:29.667 --> 01:06:36.292
 Kantara four, five or six lakh.
 Together twelve outcomes are possible.
 
-. --> .
+01:06:36.292 --> 01:06:38.667
 Define a hit as at least five lakh.
 
-. --> .
+01:06:38.667 --> 01:06:43.083
 Event A is a KGF hit.
 Event B is a Kantara hit.
 
-. --> .
+01:06:43.083 --> 01:06:47.250
 From the course’s historical
 probabilities, P of A is point three four
 
-. --> .
+01:06:47.250 --> 01:06:49.792
 and P of B is point six zero.
 
-. --> .
+01:06:49.792 --> 01:06:52.333
 Outcomes are not assumed equally likely.
 
-. --> .
+01:06:56.333 --> 01:06:59.583
 The complement of A contains
 all outcomes not in A:
 
-. --> .
+01:06:59.583 --> 01:07:02.875
 one minus point three four, point six six.
 
-. --> .
+01:07:02.875 --> 01:07:05.667
 The complement of B is point four zero.
 
-. --> .
+01:07:05.667 --> 01:07:09.917
 Union means A or B or both,
 while intersection means both.
 
-. --> .
+01:07:09.917 --> 01:07:12.708
 Here joint probability is point one eight.
 
-. --> .
+01:07:12.708 --> 01:07:16.667
 Add point three four and point
 six zero, then subtract point one
 
-. --> .
+01:07:16.667 --> 01:07:20.875
 eight to avoid double-counting,
 giving point seven six.
 
-. --> .
+01:07:20.875 --> 01:07:25.625
 Mutually exclusive events have no
 intersection, like heads and tails on one
 
-. --> .
+01:07:25.625 --> 01:07:26.417
 toss.
 
-. --> .
+01:07:30.167 --> 01:07:35.917
 An intersection requires both events. A
 union includes outcomes in either event or
 
-. --> .
+01:07:35.917 --> 01:07:43.625
 both. Subtract the overlap once. The
 complement has probability 1 − P(A).
 
-. --> .
+01:07:45.333 --> 01:07:48.792
 Arrange the movie probabilities
 in a two by two table.
 
-. --> .
+01:07:48.792 --> 01:07:53.083
 Both hits point one eight.
 Only KGF point one six,
 
-. --> .
+01:07:53.083 --> 01:07:57.208
 only Kantara point four
 two. Neither point two four.
 
-. --> .
+01:07:57.208 --> 01:08:00.958
 Marginal totals are point
 three four and point six zero.
 
-. --> .
+01:08:00.958 --> 01:08:05.375
 If Kantara is already a hit,
 restrict attention to its column:
 
-. --> .
+01:08:05.375 --> 01:08:10.167
 point one eight divided by point
 six zero equals point three zero.
 
-. --> .
+01:08:10.167 --> 01:08:14.167
 If KGF is a hit, point one
 eight divided by point three
 
-. --> .
+01:08:14.167 --> 01:08:16.333
 four is about point five three.
 
-. --> .
+01:08:20.167 --> 01:08:25.500
 The probability of A given B is the share
 of B that also belongs to A, provided B
 
-. --> .
+01:08:25.500 --> 01:08:30.583
 has positive probability. A joint
 probability describes a cell. A marginal
 
-. --> .
+01:08:30.583 --> 01:08:33.625
 probability describes a row or column
 total.
 
-. --> .
+01:08:35.208 --> 01:08:39.042
 One coin is fair. The other has heads on
 both sides.
 
-. --> .
+01:08:39.042 --> 01:08:42.750
 Choose each coin with probability one
 half, then toss it.
 
-. --> .
+01:08:42.750 --> 01:08:44.542
 What is the chance we see heads?
 
-. --> .
+01:08:45.542 --> 01:08:48.875
 Imagine four equally likely face
 selections.
 
-. --> .
+01:08:48.875 --> 01:08:52.042
 The fair coin contributes one head and one
 tail.
 
-. --> .
+01:08:52.042 --> 01:08:54.083
 The other contributes two heads.
 
-. --> .
+01:08:54.083 --> 01:08:56.417
 Three of the four selections show heads.
 
-. --> .
+01:08:57.208 --> 01:09:03.458
 Tara studies a fund table. Out of every
 hundred managers, forty hold an MBA.
 
-. --> .
+01:09:04.208 --> 01:09:10.458
 Eleven MBA managers beat the market.
 Six of the other sixty managers did too.
 
-. --> .
+01:09:11.208 --> 01:09:17.458
 Use a different denominator for each group.
 The gap alone cannot establish cause.
 
-. --> .
+01:09:18.542 --> 01:09:22.750
 Conditional probability rearranges
 to the multiplication law:
 
-. --> .
+01:09:22.750 --> 01:09:27.208
 intersection equals P of A given
 B times P of B, equivalently
 
-. --> .
+01:09:27.208 --> 01:09:29.708
 P of B given A times P of A.
 
-. --> .
+01:09:29.708 --> 01:09:34.458
 Combining them gives Bayes’ theorem:
 posterior P of A given B equals
 
-. --> .
+01:09:34.458 --> 01:09:38.917
 likelihood P of B given A,
 times prior P of A, divided
 
-. --> .
+01:09:38.917 --> 01:09:43.958
 by evidence P of B. Here KGF’s
 prior point three four updates
 
-. --> .
+01:09:43.958 --> 01:09:47.667
 to point three zero after
 learning Kantara is a hit.
 
-. --> .
+01:09:51.417 --> 01:09:55.042
 Before the toss, our prior chance of
 choosing the double headed coin
 
-. --> .
+01:09:55.042 --> 01:09:58.000
 was one half. Now we see heads.
 
-. --> .
+01:09:58.000 --> 01:10:01.875
 Eliminate the tail. Three equally likely
 faces remain.
 
-. --> .
+01:10:02.875 --> 01:10:06.083
 Two of those heads belong to the double
 headed coin.
 
-. --> .
+01:10:06.083 --> 01:10:09.958
 Our updated chance, the posterior, is two
 thirds.
 
-. --> .
+01:10:09.958 --> 01:10:13.958
 Bayes divides the joint chance by the
 total chance of the evidence.
 
-. --> .
+01:10:14.917 --> 01:10:19.917
 Bayes’ theorem updates the probability of
 a possible cause when evidence becomes
 
-. --> .
+01:10:19.917 --> 01:10:25.833
 available. A prior probability is the
 starting belief. A posterior probability
 
-. --> .
+01:10:25.833 --> 01:10:28.375
 is the result after observing the
 evidence.
 
-. --> .
+01:10:29.958 --> 01:10:33.292
 Call the double headed coin D and heads H.
 
-. --> .
+01:10:33.292 --> 01:10:37.292
 The joint probability equals the prior
 times the likelihood.
 
-. --> .
+01:10:37.292 --> 01:10:39.417
 Here that is one half times one.
 
-. --> .
+01:10:40.417 --> 01:10:44.667
 The same joint probability is also the
 posterior times the chance of
 
-. --> .
+01:10:44.667 --> 01:10:48.833
 heads. Divide by three quarters to obtain
 two thirds.
 
-. --> .
+01:10:48.833 --> 01:10:51.292
 The condition determines the denominator.
 
-. --> .
+01:10:52.083 --> 01:10:57.625
 Let A mean a high score and B mean taking
 the course. Their intersection is fixed.
 
-. --> .
+01:10:59.083 --> 01:11:02.583
 Count high scorers first,
 or course users first.
 
-. --> .
+01:11:02.583 --> 01:11:05.333
 Both routes must give the
 same joint probability.
 
-. --> .
+01:11:06.083 --> 01:11:12.000
 When the probability of B is positive,
 divide by it to reverse the condition.
 
-. --> .
+01:11:13.083 --> 01:11:18.958
 Find the denominator by adding the two
 ways a student can be a course user.
 
-. --> .
+01:11:20.417 --> 01:11:24.167
 Independent events do not change
 each other’s probabilities.
 
-. --> .
+01:11:24.167 --> 01:11:26.667
 Check whether their
 joint equals the product:
 
-. --> .
+01:11:26.667 --> 01:11:31.125
 point three four times point
 six zero is point two zero four,
 
-. --> .
+01:11:31.125 --> 01:11:35.000
 different from point one eight.
 These movie hits are not independent.
 
-. --> .
+01:11:35.000 --> 01:11:40.167
 Mutually exclusive positive-probability
 events are dependent. Total probability
 
-. --> .
+01:11:40.167 --> 01:11:44.667
 sums over disjoint exhaustive
 cases: P of A equals P of A
 
-. --> .
+01:11:44.667 --> 01:11:48.083
 given B times P of B plus P of A given not
 
-. --> .
+01:11:48.083 --> 01:11:52.375
 B times P of not B. It
 generalises to any partition.
 
-. --> .
+01:11:56.250 --> 01:12:00.292
 Events are independent when learning that
 one occurred does not change the
 
-. --> .
+01:12:00.292 --> 01:12:05.792
 probability of the other. Mutually
 exclusive events cannot occur together. If
 
-. --> .
+01:12:05.792 --> 01:12:09.917
 both have positive probability, they
 cannot be independent.
 
-. --> .
+01:12:11.417 --> 01:12:15.292
 Jyothi’s hundred and three respondents
 split by experience at most two years
 
-. --> .
+01:12:15.292 --> 01:12:19.083
 or more than two, and salary at
 most twenty-five lakh or more.
 
-. --> .
+01:12:19.083 --> 01:12:23.542
 The four counts are thirty-four,
 thirteen, twenty-two, thirty-four.
 
-. --> .
+01:12:23.542 --> 01:12:27.000
 Divide every count by one hundred
 three for joint probabilities.
 
-. --> .
+01:12:27.000 --> 01:12:29.917
 More than two years is fifty-six
 over one hundred three.
 
-. --> .
+01:12:29.917 --> 01:12:33.583
 Salary above twenty-five is
 forty-seven over one hundred three.
 
-. --> .
+01:12:33.583 --> 01:12:39.542
 The joint of low experience and
 high salary is thirteen over one
 
-. --> .
+01:12:39.542 --> 01:12:41.875
 hundred three. Conditional high experience
 given high salary is thirty-four over
 
-. --> .
+01:12:41.875 --> 01:12:46.500
 forty-seven, about seventy-two percent.
 Reverse the condition and it is
 
-. --> .
+01:12:46.500 --> 01:12:49.958
 thirty-four over fifty-six,
 about sixty-one percent.
 
-. --> .
+01:12:54.042 --> 01:12:56.583
 A campus has fifty thousand students.
 
-. --> .
+01:12:56.583 --> 01:12:59.458
 We want their mean weekly
 soft-drink consumption.
 
-. --> .
+01:13:00.042 --> 01:13:03.167
 Survey five hundred. Each illuminated tile
 
-. --> .
+01:13:03.167 --> 01:13:05.458
 represents another
 hundred students selected.
 
-. --> .
+01:13:06.042 --> 01:13:08.458
 The sample mean is a statistic. It
 
-. --> .
+01:13:08.458 --> 01:13:11.500
 estimates the population
 mean, called a parameter.
 
-. --> .
+01:13:12.042 --> 01:13:14.000
 A new sample may produce a different
 
-. --> .
+01:13:14.000 --> 01:13:17.500
 estimate. The population
 target stays the same.
 
-. --> .
+01:13:18.042 --> 01:13:20.708
 Who reads the Post more often? Compare the
 
-. --> .
+01:13:20.708 --> 01:13:23.458
 blue-collar and professional
 groups in the survey.
 
-. --> .
+01:13:24.042 --> 01:13:26.500
 Eighteen of a hundred
 and twenty blue-collar
 
-. --> .
+01:13:26.500 --> 01:13:29.458
 respondents chose it. That
 gives fifteen percent.
 
-. --> .
+01:13:30.042 --> 01:13:32.875
 Fifty-one of a hundred and
 twenty-six professionals
 
-. --> .
+01:13:32.875 --> 01:13:35.458
 chose it. That is about forty percent.
 
-. --> .
+01:13:36.042 --> 01:13:38.417
 The groups differ in size. Use the
 
-. --> .
+01:13:38.417 --> 01:13:41.458
 share within each occupation
 to compare readership.
 
-. --> .
+01:13:42.083 --> 01:13:45.167
 A phone company needs a new price plan.
 
-. --> .
+01:13:45.167 --> 01:13:48.333
 One average bill could hide
 very different customers.
 
-. --> .
+01:13:49.083 --> 01:13:53.208
 Tara sorts two hundred bills
 into fifteen-dollar bands.
 
-. --> .
+01:13:53.208 --> 01:13:55.333
 How many are under thirty dollars?
 
-. --> .
+01:13:56.083 --> 01:14:00.000
 There are 71 in the first
 band and 37 in the next.
 
-. --> .
+01:14:00.000 --> 01:14:02.333
 A low-use plan deserves a closer look.
 
-. --> .
+01:14:03.083 --> 01:14:06.708
 Every point is a monthly
 bill in the textbook data.
 
-. --> .
+01:14:06.708 --> 01:14:09.208
 The horizontal scale measures dollars.
 
-. --> .
+01:14:10.083 --> 01:14:16.333
 Group adjacent values in fifteen-dollar
 bands. The first two bands contain 108 bills.
 
-. --> .
+01:14:17.083 --> 01:14:23.333
 Notice a second cluster near $100. A single
 mean of $43.59 would conceal that pattern.
 
-. --> .
+01:14:24.042 --> 01:14:26.625
 Each dot on this rising curve gives the
 
-. --> .
+01:14:26.625 --> 01:14:29.458
 running share of bills
 through a class boundary.
 
-. --> .
+01:14:30.042 --> 01:14:35.458
 Seventy-one bills fall in the first
 band. Add thirty-seven in the next band.
 
-. --> .
+01:14:36.042 --> 01:14:38.042
 By thirty dollars we have a hundred and
 
-. --> .
+01:14:38.042 --> 01:14:41.417
 eight of two hundred bills.
 That gives fifty-four percent.
 
-. --> .
+01:14:42.042 --> 01:14:44.625
 This cumulative curve
 is called an ogive. It
 
-. --> .
+01:14:44.625 --> 01:14:47.458
 never falls, because earlier
 bills stay in the count.
 
-. --> .
+01:14:48.250 --> 01:14:53.000
 An ogive plots the cumulative relative
 frequency at successive upper class
 
-. --> .
+01:14:53.000 --> 01:14:59.542
 boundaries. It can only rise or stay
 level. Read a cutoff across to the curve
 
-. --> .
+01:14:59.542 --> 01:15:01.708
 and then down to the data axis.
 
-. --> .
+01:15:03.292 --> 01:15:07.458
 For an ogive, accumulate counts in
 increasing order of the class
 
-. --> .
+01:15:07.458 --> 01:15:10.375
 boundaries. Divide by the total to find
 
-. --> .
+01:15:10.375 --> 01:15:12.583
 the cumulative relative frequency.
 
-. --> .
+01:15:13.583 --> 01:15:17.625
 In a separate example, thirty two of forty
 bills fall at or below a
 
-. --> .
+01:15:17.625 --> 01:15:21.083
 limit. The curve reaches eighty percent
 there.
 
-. --> .
+01:15:21.083 --> 01:15:23.625
 Raising the limit cannot reduce the count.
 
-. --> .
+01:15:24.375 --> 01:15:26.833
 The historical returns
 in this example form a
 
-. --> .
+01:15:26.833 --> 01:15:29.750
 bell shape. Their mean is ten percent.
 
-. --> .
+01:15:30.375 --> 01:15:33.417
 Move eight percentage points
 either way. Roughly sixty-eight
 
-. --> .
+01:15:33.417 --> 01:15:35.792
 percent lie between two
 and eighteen percent.
 
-. --> .
+01:15:36.375 --> 01:15:38.750
 Widen the band to two
 standard deviations. About
 
-. --> .
+01:15:38.750 --> 01:15:41.792
 ninety-five percent lie between
 minus six and twenty-six percent.
 
-. --> .
+01:15:42.375 --> 01:15:45.083
 These proportions are
 approximations for a roughly normal
 
-. --> .
+01:15:45.083 --> 01:15:47.792
 distribution. Check the
 shape before using them.
 
-. --> .
+01:15:48.375 --> 01:15:50.500
 In this salary example, a long
 
-. --> .
+01:15:50.500 --> 01:15:53.792
 right tail makes the normal
 approximation unreliable.
 
-. --> .
+01:15:54.375 --> 01:15:57.125
 The mean is twenty-eight thousand dollars.
 
-. --> .
+01:15:57.125 --> 01:15:59.792
 The standard deviation is
 three thousand dollars.
 
-. --> .
+01:16:00.375 --> 01:16:02.833
 Two standard deviations each way take
 
-. --> .
+01:16:02.833 --> 01:16:05.792
 us from twenty-two to
 thirty-four thousand dollars.
 
-. --> .
+01:16:06.375 --> 01:16:09.292
 Chebyshev guarantees at least
 seventy-five percent within this
 
-. --> .
+01:16:09.292 --> 01:16:11.792
 band. The actual share could be larger.
 
-. --> .
+01:16:12.417 --> 01:16:18.667
 Mira is considering a bakery. Even with no
 customers, the annual fixed cost is $10,000.
 
-. --> .
+01:16:19.417 --> 01:16:23.000
 Each loaf sells for $1.20. Ingredients and
 
-. --> .
+01:16:23.000 --> 01:16:25.667
 other variable costs take
 forty cents per loaf.
 
-. --> .
+01:16:26.417 --> 01:16:32.667
 Eighty cents remains to cover fixed costs.
 How many loaves must she sell to break even?
 
-. --> .
+01:16:33.417 --> 01:16:39.667
 The cost line starts at $10,000 and
 rises by forty cents for each loaf.
 
-. --> .
+01:16:40.417 --> 01:16:46.667
 Revenue starts at zero and rises by $1.20
 per loaf. Watch where the lines meet.
 
-. --> .
+01:16:47.417 --> 01:16:51.375
 At 12,500 loaves both totals equal $15,000.
 
-. --> .
+01:16:51.375 --> 01:16:53.667
 Each additional loaf adds
 eighty cents of profit.
 
-. --> .
+01:16:54.625 --> 01:16:58.500
 Mira keeps eighty cents per loaf after
 variable costs.
 
-. --> .
+01:16:58.500 --> 01:17:02.250
 Divide the ten thousand dollars of annual
 fixed costs by that
 
-. --> .
+01:17:02.250 --> 01:17:03.292
 contribution.
 
-. --> .
+01:17:04.250 --> 01:17:08.542
 Twelve thousand five hundred loaves cover
 the fixed costs exactly.
 
-. --> .
+01:17:08.542 --> 01:17:12.583
 Selling one more adds eighty cents to
 profit, assuming costs and
 
-. --> .
+01:17:12.583 --> 01:17:14.083
 prices stay fixed.
 
-. --> .
+01:17:14.875 --> 01:17:20.542
 Dev notices the bakery lights stay
 on even when nobody is baking.
 
-. --> .
+01:17:21.875 --> 01:17:27.125
 The ovens, however, consume more power
 when the bakery makes more bread.
 
-. --> .
+01:17:28.875 --> 01:17:32.167
 This bill mixes a fixed
 part with a variable part.
 
-. --> .
+01:17:32.167 --> 01:17:35.292
 Record output beside cost to estimate both.
 
-. --> .
+01:17:35.833 --> 01:17:38.667
 Plot tools produced across
 the page and daily electricity
 
-. --> .
+01:17:38.667 --> 01:17:41.250
 cost up the page. Each
 dot represents a day.
 
-. --> .
+01:17:41.833 --> 01:17:43.958
 The fitted line minimizes the sum of the
 
-. --> .
+01:17:43.958 --> 01:17:47.250
 squared vertical gaps.
 These gaps are residuals.
 
-. --> .
+01:17:47.833 --> 01:17:50.125
 The slope adds about two dollars
 and twenty-five cents per
 
-. --> .
+01:17:50.125 --> 01:17:53.250
 extra tool. The intercept
 estimates the cost at zero tools.
 
-. --> .
+01:17:53.833 --> 01:17:55.875
 At ten tools, the fitted bill is
 
-. --> .
+01:17:55.875 --> 01:17:59.250
 about thirty-two dollars.
 Individual days still vary.
 
-. --> .
+01:18:00.042 --> 01:18:03.958
 The least squares line minimises the sum
 of the squared vertical differences
 
-. --> .
+01:18:03.958 --> 01:18:09.083
 between observed and fitted values. The
 slope is the fitted change in y for one
 
-. --> .
+01:18:09.083 --> 01:18:13.500
 extra unit of x. Avoid projecting far
 outside the observed range.
 
-. --> .
+01:18:14.875 --> 01:18:21.125
 Use the workshop’s fitted line. At ten
 tools, the predicted cost is $32.05.
 
-. --> .
+01:18:21.875 --> 01:18:25.458
 Imagine the meter reads $36 instead.
 
-. --> .
+01:18:25.458 --> 01:18:28.250
 Trace the vertical gap from
 the line to the reading.
 
-. --> .
+01:18:28.875 --> 01:18:35.125
 The residual is positive. The model
 underestimated this example by $3.95.
 
-. --> .
+01:18:35.875 --> 01:18:42.125
 A fitted line predicts y from x. Each
 vertical prediction error is a residual.
 
-. --> .
+01:18:42.875 --> 01:18:46.250
 Squaring prevents
 cancellations. The fitted line
 
-. --> .
+01:18:46.250 --> 01:18:49.167
 makes their squared sum
 as small as possible.
 
-. --> .
+01:18:49.875 --> 01:18:53.000
 With an intercept and
 varying x, the slope divides
 
-. --> .
+01:18:53.000 --> 01:18:56.125
 sample covariance by the
 sample variance of x.
 
-. --> .
+01:18:56.875 --> 01:19:01.875
 The line passes through the two
 means. That determines the intercept.
 
-. --> .
+01:19:03.833 --> 01:19:06.833
 Draw lines through both
 sample means. Each observation
 
-. --> .
+01:19:06.833 --> 01:19:09.250
 now has a horizontal and
 a vertical deviation.
 
-. --> .
+01:19:09.833 --> 01:19:12.167
 Upper-right and lower-left
 points contribute positive
 
-. --> .
+01:19:12.167 --> 01:19:15.250
 products. Opposite signs
 contribute negative products.
 
-. --> .
+01:19:15.833 --> 01:19:18.708
 Average these products
 using n minus one. Divide
 
-. --> .
+01:19:18.708 --> 01:19:21.250
 the covariance by both
 sample standard deviations.
 
-. --> .
+01:19:21.833 --> 01:19:23.750
 The correlation is about
 zero point eight seven.
 
-. --> .
+01:19:23.750 --> 01:19:27.208
 It describes strong positive linear
 association, without establishing causation.
 
-. --> .
+01:19:28.083 --> 01:19:32.500
 A positive coefficient means larger values
 tend to go together.
 
-. --> .
+01:19:32.500 --> 01:19:36.958
 A negative coefficient means one tends to
 fall as the other rises.
 
-. --> .
+01:19:36.958 --> 01:19:40.542
 Values near either endpoint show a tight
 linear pattern.
 
-. --> .
+01:19:41.542 --> 01:19:44.833
 Near zero means weak linear association.
 
-. --> .
+01:19:44.833 --> 01:19:47.792
 A curved relationship can still be strong.
 
-. --> .
+01:19:47.792 --> 01:19:51.417
 A perfect downward line has correlation
 minus one.
 
-. --> .
+01:19:52.375 --> 01:19:57.458
 Covariance measures how two variables vary
 together using the products of their
 
-. --> .
+01:19:57.458 --> 01:20:04.292
 deviations from their means. Its sign
 indicates direction. Its magnitude depends
 
-. --> .
+01:20:04.292 --> 01:20:05.833
 on the measurement units.
 
-. --> .
+01:20:07.208 --> 01:20:09.958
 On a day above both means
 the product of deviations
 
-. --> .
+01:20:09.958 --> 01:20:13.458
 is positive. Below both
 means it is positive too.
 
-. --> .
+01:20:14.208 --> 01:20:17.333
 Mixed signs make negative
 products. Their sum tells us
 
-. --> .
+01:20:17.333 --> 01:20:20.458
 which tendency dominates, but
 the units affect its size.
 
-. --> .
+01:20:21.208 --> 01:20:24.542
 Divide sample covariance by the two
 positive sample standard deviations.
 
-. --> .
+01:20:24.542 --> 01:20:27.417
 Correlation is unitless and
 runs from minus one to plus one.
 
-. --> .
+01:20:28.375 --> 01:20:31.667
 The correlation coefficient measures the
 direction and strength of a linear
 
-. --> .
+01:20:31.667 --> 01:20:38.458
 relationship on a scale from −1 to +1.
 Both standard deviations must be positive.
 
-. --> .
+01:20:38.458 --> 01:20:41.833
 Zero correlation can coexist with a curved
 relationship.
 
-. --> .
+01:20:43.417 --> 01:20:48.292
 Subtract each mean. Divide each deviation
 by its own sample standard
 
-. --> .
+01:20:48.292 --> 01:20:52.458
 deviation. Now both columns use comparable
 units.
 
-. --> .
+01:20:52.458 --> 01:20:55.208
 Multiply each pair of standard scores.
 
-. --> .
+01:20:56.208 --> 01:21:00.042
 Sum those products and divide by n minus
 one.
 
-. --> .
+01:21:00.042 --> 01:21:03.333
 Pull the two standard deviations outside
 the sum.
 
-. --> .
+01:21:03.333 --> 01:21:06.458
 The remaining numerator is sample
 covariance.
 
-. --> .
+01:21:06.458 --> 01:21:08.625
 This gives Pearson's correlation.
 
-. --> .
+01:21:09.417 --> 01:21:12.292
 Take a simplified market
 model with an intercept of
 
-. --> .
+01:21:12.292 --> 01:21:15.750
 one percentage point and
 a slope of one point five.
 
-. --> .
+01:21:16.417 --> 01:21:19.333
 When the market return is two
 percent, the fitted return
 
-. --> .
+01:21:19.333 --> 01:21:22.667
 is four percent. The observed
 return here was five.
 
-. --> .
+01:21:23.417 --> 01:21:26.417
 The one point difference is the
 residual. The slope describes
 
-. --> .
+01:21:26.417 --> 01:21:29.667
 sensitivity in this model. An
 individual outcome can differ.
 
-. --> .
+01:21:30.375 --> 01:21:32.625
 A manager wants to compare
 customers across four
 
-. --> .
+01:21:32.625 --> 01:21:35.792
 regions. A survey at one
 branch misses three regions.
 
-. --> .
+01:21:36.375 --> 01:21:39.042
 Use a customer list for each region. Select
 
-. --> .
+01:21:39.042 --> 01:21:41.792
 people at random within every
 group, called a stratum.
 
-. --> .
+01:21:42.375 --> 01:21:44.792
 For an overall estimate, weight
 regional means by population
 
-. --> .
+01:21:44.792 --> 01:21:47.792
 shares. Equal sample counts can
 hide different region sizes.
 
-. --> .
+01:21:48.375 --> 01:21:51.583
 A larger sample reduces
 random error. It cannot
 
-. --> .
+01:21:51.583 --> 01:21:53.792
 repair a list that
 leaves out whole regions.
 
-. --> .
+01:21:54.583 --> 01:21:58.750
 Stratified sampling draws observations
 within every stratum. Cluster sampling
 
-. --> .
+01:21:58.750 --> 01:22:02.792
 randomly selects groups and surveys all or
 some of their members. Choose strata to
 
-. --> .
+01:22:02.792 --> 01:22:06.917
 represent subgroups. Clustering can reduce
 travel but similar neighbours may add
 
-. --> .
+01:22:06.917 --> 01:22:08.042
 little new information.
 
-. --> .
+01:22:09.583 --> 01:22:13.667
 Sampling error arises from observing a
 subset. Nonsampling errors include
 
-. --> .
+01:22:13.667 --> 01:22:18.083
 undercoverage, nonresponse and recording
 mistakes. A larger random sample can
 
-. --> .
+01:22:18.083 --> 01:22:22.083
 reduce sampling variation. More replies
 from the same missing-coverage design
 
-. --> .
+01:22:22.083 --> 01:22:23.042
 cannot fix it.
 
-. --> .
+01:22:24.417 --> 01:22:30.542
 Suppose each block of the city is a stratum.
 Draw a few households from every block.
 
-. --> .
+01:22:31.417 --> 01:22:34.167
 Now randomly choose
 entire blocks and survey
 
-. --> .
+01:22:34.167 --> 01:22:37.667
 everyone there. This is
 one-stage cluster sampling.
 
-. --> .
+01:22:38.417 --> 01:22:41.167
 The same number of
 interviews can cover fewer
 
-. --> .
+01:22:41.167 --> 01:22:44.167
 neighbourhoods and give
 a different estimate.
 
-. --> .
+01:22:45.375 --> 01:22:50.792
 Three of ten tokens are teal. What
 is the chance of drawing teal twice?
 
-. --> .
+01:22:51.375 --> 01:22:53.750
 Keep the first teal token out. Only two of
 
-. --> .
+01:22:53.750 --> 01:22:56.792
 the remaining nine are teal.
 Multiply the two chances.
 
-. --> .
+01:22:57.375 --> 01:23:02.792
 Return the first token instead. The
 second chance is again three in ten.
 
-. --> .
+01:23:03.375 --> 01:23:05.542
 Without replacement the
 chance is about six point
 
-. --> .
+01:23:05.542 --> 01:23:08.792
 seven percent. With replacement
 it rises to nine percent.
 
-. --> .
+01:23:09.417 --> 01:23:12.708
 A course advert says that
 52 percent of high scorers
 
-. --> .
+01:23:12.708 --> 01:23:15.625
 took the course. Tara
 wants a different answer.
 
-. --> .
+01:23:16.417 --> 01:23:22.792
 Out of 1,000 applicants, 100 score
 high. Of these, 52 took the course.
 
-. --> .
+01:23:23.417 --> 01:23:29.667
 Another 207 course users scored lower.
 The comparison must include all 259 users.
 
-. --> .
+01:23:30.375 --> 01:23:33.792
 Imagine one thousand applicants.
 One hundred score high.
 
-. --> .
+01:23:33.792 --> 01:23:35.792
 Fifty-two percent of
 that group took a course.
 
-. --> .
+01:23:36.375 --> 01:23:38.833
 Of the other nine hundred,
 twenty-three percent took
 
-. --> .
+01:23:38.833 --> 01:23:41.792
 the course. That adds two
 hundred and seven people.
 
-. --> .
+01:23:42.375 --> 01:23:44.667
 Among course takers,
 fifty-two of two hundred and
 
-. --> .
+01:23:44.667 --> 01:23:47.792
 fifty-nine scored high. The
 share is about twenty percent.
 
-. --> .
+01:23:48.375 --> 01:23:51.333
 That reverses the condition.
 A survey alone cannot
 
-. --> .
+01:23:51.333 --> 01:23:53.792
 show how much the course
 changed anyone’s score.
 
-. --> .
+01:23:54.417 --> 01:23:57.583
 In the first group, 100
 out of 1,000 applicants
 
-. --> .
+01:23:57.583 --> 01:24:00.667
 score high. Watch the
 two paths to the course.
 
-. --> .
+01:24:01.417 --> 01:24:04.583
 In a second group, 400 score high.
 
-. --> .
+01:24:04.583 --> 01:24:07.667
 Keep the same course rates
 within each score category.
 
-. --> .
+01:24:08.417 --> 01:24:14.667
 The share of course users scoring high rises
 to 60.1 percent. The starting mix matters.
 
-. --> .
+01:24:15.625 --> 01:24:20.083
 Imagine two classrooms with the same
 course participation rates within
 
-. --> .
+01:24:20.083 --> 01:24:24.625
 each score group. The second classroom
 starts with more high scorers.
 
-. --> .
+01:24:25.625 --> 01:24:30.000
 Among course users, the high scoring share
 can rise purely because the
 
-. --> .
+01:24:30.000 --> 01:24:33.417
 group changed. To evaluate a teaching
 effect, we
 
-. --> .
+01:24:33.417 --> 01:24:35.000
 need a fair comparison.
 
-. --> .
+01:24:35.750 --> 01:24:38.417
 Assume birthdays are independent
 and equally likely across
 
-. --> .
+01:24:38.417 --> 01:24:41.167
 three hundred and sixty-five
 days. Ignore leap years.
 
-. --> .
+01:24:41.750 --> 01:24:44.542
 Calculate the opposite event.
 The second birthday must
 
-. --> .
+01:24:44.542 --> 01:24:47.167
 avoid one date. The third must avoid two.
 
-. --> .
+01:24:47.750 --> 01:24:50.333
 Keep multiplying the
 chances of avoiding every
 
-. --> .
+01:24:50.333 --> 01:24:53.167
 earlier date. Subtract
 that product from one.
 
-. --> .
+01:24:53.750 --> 01:24:56.250
 At twenty-three people, a match
 is already more likely than
 
-. --> .
+01:24:56.250 --> 01:24:59.167
 not. There are two hundred and
 fifty-three possible pairs.
 
-. --> .
+01:24:59.792 --> 01:25:05.583
 A host hides one prize behind three
 doors. Dev chooses the first door.
 
-. --> .
+01:25:06.792 --> 01:25:12.750
 The host knows the answer and always
 opens an unchosen losing door.
 
-. --> .
+01:25:13.792 --> 01:25:16.875
 The first choice wins one time in three.
 
-. --> .
+01:25:16.875 --> 01:25:20.042
 Switching wins whenever
 the first choice was wrong.
 
-. --> .
+01:25:20.792 --> 01:25:24.167
 Choose a curtain. One hides
 a twenty-thousand-dollar car.
 
-. --> .
+01:25:24.167 --> 01:25:27.042
 The others hide nothing.
 The trip is still an option.
 
-. --> .
+01:25:27.792 --> 01:25:31.125
 You choose A. Each location
 began equally likely,
 
-. --> .
+01:25:31.125 --> 01:25:34.042
 so A has one chance in three
 and the other pair has two.
 
-. --> .
+01:25:34.792 --> 01:25:37.542
 The host knows the answer and
 always reveals an empty unchosen
 
-. --> .
+01:25:37.542 --> 01:25:41.042
 curtain. If both are empty he
 chooses fairly. He opens C.
 
-. --> .
+01:25:41.792 --> 01:25:45.375
 If the car is behind A,
 the host can reveal B or C.
 
-. --> .
+01:25:45.375 --> 01:25:48.042
 The path to revealing C
 has probability one sixth.
 
-. --> .
+01:25:48.792 --> 01:25:51.833
 If B hides the car, the host
 must reveal C. This path has
 
-. --> .
+01:25:51.833 --> 01:25:55.042
 probability one third. If C
 hides it, he cannot reveal C.
 
-. --> .
+01:25:55.792 --> 01:25:58.792
 Divide by the total probability
 of seeing C, one half.
 
-. --> .
+01:25:58.792 --> 01:26:02.042
 A now has one third. Switching
 to B wins two thirds of the time.
 
-. --> .
+01:26:02.792 --> 01:26:05.792
 Staying gives a one-third
 chance of the car. Its expected
 
-. --> .
+01:26:05.792 --> 01:26:09.042
 prize is about six thousand six
 hundred sixty-seven dollars.
 
-. --> .
+01:26:09.792 --> 01:26:12.708
 Switching doubles that expected value.
 
-. --> .
+01:26:12.708 --> 01:26:16.042
 You can still win nothing,
 even with the better odds.
 
-. --> .
+01:26:16.792 --> 01:26:18.292
 For a risk-neutral player, take the trip if
 
-. --> .
+01:26:18.292 --> 01:26:19.667
 its personal value
 exceeds thirteen thousand
 
-. --> .
+01:26:19.667 --> 01:26:21.583
 three hundred thirty-three
 dollars and a third.
 
-. --> .
+01:26:21.583 --> 01:26:23.042
 Otherwise switching is at least as good.
 
-. --> .
+01:26:23.792 --> 01:26:30.042
 Suppose the first choice is A. The host must
 open a losing door and breaks ties fairly.
 
-. --> .
+01:26:30.792 --> 01:26:37.208
 If the prize is behind A, opening C is a
 coin toss. If behind B, the host must open C.
 
-. --> .
+01:26:37.792 --> 01:26:40.542
 After C opens, the two
 remaining paths weigh
 
-. --> .
+01:26:40.542 --> 01:26:44.167
 one sixth and one third.
 Divide by their sum.
 
-. --> .
+01:26:44.792 --> 01:26:48.958
 Switching to B wins two thirds
 of the time under these rules.
 
-. --> .
+01:26:52.000 --> 01:26:55.792
 Your first door wins only if you picked
 the prize immediately.
 
-. --> .
+01:26:55.792 --> 01:26:58.083
 That happens one time in three.
 
-. --> .
+01:26:58.083 --> 01:27:01.042
 In the other two cases the prize starts
 elsewhere.
 
-. --> .
+01:27:02.042 --> 01:27:04.792
 The host always reveals a losing door.
 
-. --> .
+01:27:04.792 --> 01:27:08.250
 Switching wins in both initially wrong
 cases.
 
-. --> .
+01:27:08.250 --> 01:27:12.167
 If the host chose blindly, we would need a
 different calculation.
 
-. --> .
+01:27:13.250 --> 01:27:15.875
 Start by asking what the observations mean.
 
-. --> .
+01:27:15.875 --> 01:27:20.000
 Identify the variable and its scale.
 Choose the chart for the question.
 
-. --> .
+01:27:20.000 --> 01:27:23.458
 Summarise centre with mean,
 median, mode or quartiles,
 
-. --> .
+01:27:23.458 --> 01:27:29.208
 summarise spread with range, IQR,
 variance, standard deviation or CV.
 
-. --> .
+01:27:29.208 --> 01:27:32.875
 Use z scores and box plots
 to investigate extremes.
 
-. --> .
+01:27:32.875 --> 01:27:36.083
 And probability helps reason
 about what may happen next.
 
-. --> .
+01:27:36.083 --> 01:27:39.708
 The goal is not collecting formulas.
 It is using evidence to make
 
-. --> .
+01:27:39.708 --> 01:27:41.417
 a sound business decision.
 
-. --> .
+01:27:44.917 --> 01:27:50.792
 Mira and Dev return to the counter.
 They both expect ten orders tomorrow.
 
-. --> .
+01:27:51.917 --> 01:27:58.167
 Mira can prepare a small reserve. Dev
 keeps ingredients ready for another batch.
 
-. --> .
+01:27:58.917 --> 01:28:05.167
 To choose a quantity, compare the cost of
 wasted lunches with the cost of lost sales.
 
-. --> .
+01:28:05.917 --> 01:28:08.542
 Ask who had a chance to be counted.
 
-. --> .
+01:28:08.542 --> 01:28:11.750
 A sample can miss a whole
 part of the population.
 
-. --> .
+01:28:12.917 --> 01:28:16.542
 Check the scale, the units,
 the denominator and the shape.
 
-. --> .
+01:28:16.542 --> 01:28:19.167
 Then compare a typical value
 with a measure of spread.
 
-. --> .
+01:28:19.917 --> 01:28:23.417
 Finally ask what action
 would change. A statistic
 
-. --> .
+01:28:23.417 --> 01:28:26.208
 becomes useful when it
 helps you make that choice.
 
-. --> .
+01:28:26.917 --> 01:28:33.167
 Tomorrow’s demand is uncertain. A clear graph
 can show the risk that an average hides.
 
-. --> .
+01:28:33.917 --> 01:28:36.875
 Start with the decision. Keep the unit,
 
-. --> .
+01:28:36.875 --> 01:28:40.167
 the comparison and the limits
 of the evidence in view.
 
-. --> .
+01:28:40.917 --> 01:28:45.750
 Back on Market Street, both
 shopkeepers still expect ten orders.
 
-. --> .
+01:28:47.917 --> 01:28:51.000
 The steadier shop can plan
 close to ten. The second
 
-. --> .
+01:28:51.000 --> 01:28:54.250
 shop has more reason to
 hold flexible ingredients.
 
-. --> .
+01:28:54.917 --> 01:28:57.833
 The right stock depends on
 waste, the cost of running
 
-. --> .
+01:28:57.833 --> 01:29:01.167
 out and demand. Now we
 know what to measure next.

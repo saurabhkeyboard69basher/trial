@@ -414,6 +414,12 @@ function renderVideoCard(v, uid, showWatchLink = true) {
       <div class="video-media-box">
         <video controls preload="metadata" data-video-id="${v.id}">
           <source src="${videoPath}" type="video/mp4">
+          ${captions
+            .map(
+              (c) =>
+                `<track kind="subtitles" srclang="${escapeHtml(c.lang || 'en')}" label="${escapeHtml(c.label)}" src="/captions/${encodeURIComponent(c.file)}">`
+            )
+            .join('')}
           Your browser does not support HTML5 video.
         </video>
         <div class="caption-overlay" data-video-id="${v.id}" hidden></div>
@@ -423,11 +429,11 @@ function renderVideoCard(v, uid, showWatchLink = true) {
         captions.length > 0
           ? `<div class="transcript-toolbar">
         <select class="caption-select" aria-label="Choose captions or transcript">
-          <option value="">Captions: Off</option>
+          <option value="">Transcript / Captions: Off</option>
           ${captions
             .map(
               (c) =>
-                `<option value="/captions/${encodeURIComponent(c.file)}">Captions: ${escapeHtml(c.label)}</option>`
+                `<option value="/captions/${encodeURIComponent(c.file)}">${escapeHtml(c.label)} Transcript &amp; Captions</option>`
             )
             .join('')}
         </select>

@@ -15,15 +15,18 @@ const vttCache = new Map();
 function parseVttTime(ts) {
   const parts = ts.trim().replace(",", ".").split(":");
   if (parts.length === 3) {
-    return Number(parts[0]) * 3600 + Number(parts[1]) * 60 + parseFloat(parts[2]);
+    const val = Number(parts[0]) * 3600 + Number(parts[1]) * 60 + parseFloat(parts[2]);
+    return Number.isFinite(val) ? val : NaN;
   }
   if (parts.length === 2) {
-    return Number(parts[0]) * 60 + parseFloat(parts[1]);
+    const val = Number(parts[0]) * 60 + parseFloat(parts[1]);
+    return Number.isFinite(val) ? val : NaN;
   }
-  return 0;
+  return NaN;
 }
 
 function formatCueTime(sec) {
+  if (!Number.isFinite(sec)) return "00:00";
   const s = Math.max(0, Math.floor(sec));
   const hrs = Math.floor(s / 3600);
   const mins = Math.floor((s % 3600) / 60);
@@ -46,7 +49,9 @@ function parseVtt(raw) {
     const start = parseVttTime(startRaw);
     const end = parseVttTime((endRaw || "").trim().split(/\s+/)[0]);
     const text = lines.slice(timingIdx + 1).join("\n").trim();
-    if (text) cues.push({ start, end, text });
+    if (text && Number.isFinite(start) && Number.isFinite(end)) {
+      cues.push({ start, end, text });
+    }
   }
   return cues;
 }
@@ -132,10 +137,20 @@ document.querySelectorAll(".video-card").forEach((card) => {
     }
 
     captionsEnabled = true;
+    // Prevent browser native track from doubling our overlay unless user explicitly opens it in fullscreen
+    if (video.textTracks) {
+      for (let i = 0; i < video.textTracks.length; i++) {
+        video.textTracks[i].mode = "disabled";
+      }
+    }
     const cues = await loadVttCues(url);
     activeCues = cues;
     transcriptCues = cues;
     renderTranscriptList(transcriptCues, searchInput ? searchInput.value : "");
+    if (panel) {
+      panel.hidden = false;
+      if (toggleBtn) toggleBtn.classList.add("active");
+    }
     syncPlaybackCue();
   }
 
