@@ -2,8 +2,12 @@ node_modules/
 uploads/*.mp4
 uploads/*.webm
 uploads/*.ogg
+uploads/*.uploading
 data/db.json
+data/db.json.bak
+data/db.json.corrupt.*
 data/.secret
+data/security.log
 data/*.tmp
 data/captions/
 .DS_Store

@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 8085;
 const HOST = process.env.HOST || '0.0.0.0';
@@ -13,7 +14,14 @@ const SEED_DATA_DIR = path.join(ROOT_DIR, 'data');
 const DATA_DIR = process.env.DATA_DIR || SEED_DATA_DIR;
 const USER_CAPTIONS_DIR = path.join(DATA_DIR, 'captions');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
+const BACKUP_DB_FILE = `${DB_FILE}.bak`;
 const SECRET_FILE = path.join(DATA_DIR, '.secret');
+const SECURITY_LOG_FILE = path.join(DATA_DIR, 'security.log');
+const IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+const MAX_SESSION_MS = 12 * 60 * 60 * 1000;
+const MAX_VIDEO_UPLOAD_BYTES = 1900 * 1024 * 1024;
+const ALLOWED_VIDEO_EXTS = new Set(['.mp4', '.webm', '.ogg']);
+const ALLOWED_CAPTION_EXTS = new Set(['.vtt', '.srt']);
 const SEED_NOTE_FILE = path.join(ROOT_DIR, 'note.txt');
 const NOTE_FILE = process.env.DATA_DIR ? path.join(DATA_DIR, 'note.txt') : SEED_NOTE_FILE;
 const LICENSE_FILE = path.join(ROOT_DIR, 'LICENSE');
@@ -67,85 +75,102 @@ function formatTitleFromFilename(filename) {
 }
 
 function loadDb() {
+  const parseAndMigrate = (rawText) => {
+    const parsed = JSON.parse(rawText);
+    let seedDescriptions = {};
+    let seedCaptions = {};
+    if (fs.existsSync(seedDb)) {
+      try {
+        const seedParsed = JSON.parse(fs.readFileSync(seedDb, 'utf8'));
+        for (const sv of seedParsed.videos || []) {
+          if (sv.description) {
+            seedDescriptions[sv.filename] = sv.description;
+          }
+          if (Array.isArray(sv.captions) && sv.captions.length > 0) {
+            seedCaptions[sv.filename] = sv.captions;
+          }
+        }
+      } catch (_) {}
+    }
+    const defaultOrderMap = { 3: 1, 2: 2, 1: 3 };
+    let backfilled = false;
+    parsed.videos = (parsed.videos || []).map((v) => {
+      let filename = v.filename;
+      let url = v.url;
+      if (
+        v.id === 3 &&
+        (filename === 'Module1_FullHD_HQ.mp4' || (typeof url === 'string' && url.includes('Module1_FullHD_HQ.mp4')))
+      ) {
+        filename = 'Module1_DirectorsCut_1080p.mp4';
+        if (typeof url === 'string') {
+          url = url.replace('Module1_FullHD_HQ.mp4', 'Module1_DirectorsCut_1080p.mp4');
+        }
+        backfilled = true;
+      }
+      let order = v.order;
+      if (order === undefined) {
+        order = defaultOrderMap[v.id] ?? v.id;
+        backfilled = true;
+      }
+      const desc = v.description || seedDescriptions[filename] || '';
+      const captions =
+        Array.isArray(v.captions) && v.captions.length > 0
+          ? v.captions
+          : seedCaptions[filename] || [];
+      if ((!v.description && desc) || ((!v.captions || v.captions.length === 0) && captions.length > 0)) {
+        backfilled = true;
+      }
+      const updated = {
+        ...v,
+        order,
+        filename,
+        description: desc,
+        captions,
+        likedBy: Array.isArray(v.likedBy) ? v.likedBy : [],
+        dislikedBy: Array.isArray(v.dislikedBy) ? v.dislikedBy : [],
+        likes: Array.isArray(v.likedBy) ? v.likedBy.length : Number(v.likes || 0),
+        unlikes: Array.isArray(v.dislikedBy) ? v.dislikedBy.length : Number(v.unlikes || 0),
+        views: Number(v.views || 0),
+        comments: Array.isArray(v.comments) ? v.comments : [],
+      };
+      if (url) updated.url = url;
+      return updated;
+    });
+    if (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD && (!parsed.users || parsed.users.length === 0)) {
+      parsed.users = [
+        {
+          username: process.env.ADMIN_USERNAME.trim(),
+          passwordHash: hashPassword(process.env.ADMIN_PASSWORD),
+          role: 'owner',
+          tokenVersion: 0,
+        },
+      ];
+      backfilled = true;
+    }
+    if (backfilled) {
+      const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+      fs.writeFileSync(tmpFile, JSON.stringify(parsed, null, 2));
+      fs.renameSync(tmpFile, DB_FILE);
+    }
+    return parsed;
+  };
+
   if (fs.existsSync(DB_FILE)) {
     try {
-      const parsed = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-      let seedDescriptions = {};
-      let seedCaptions = {};
-      if (fs.existsSync(seedDb)) {
+      return parseAndMigrate(fs.readFileSync(DB_FILE, 'utf8'));
+    } catch (_) {
+      try {
+        fs.copyFileSync(DB_FILE, `${DB_FILE}.corrupt.${Date.now()}`);
+      } catch (_) {}
+      if (fs.existsSync(BACKUP_DB_FILE)) {
         try {
-          const seedParsed = JSON.parse(fs.readFileSync(seedDb, 'utf8'));
-          for (const sv of seedParsed.videos || []) {
-            if (sv.description) {
-              seedDescriptions[sv.filename] = sv.description;
-            }
-            if (Array.isArray(sv.captions) && sv.captions.length > 0) {
-              seedCaptions[sv.filename] = sv.captions;
-            }
-          }
+          const recovered = parseAndMigrate(fs.readFileSync(BACKUP_DB_FILE, 'utf8'));
+          const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+          fs.writeFileSync(tmpFile, JSON.stringify(recovered, null, 2));
+          fs.renameSync(tmpFile, DB_FILE);
+          return recovered;
         } catch (_) {}
       }
-      const defaultOrderMap = { 3: 1, 2: 2, 1: 3 };
-      let backfilled = false;
-      parsed.videos = (parsed.videos || []).map((v) => {
-        let filename = v.filename;
-        let url = v.url;
-        if (
-          v.id === 3 &&
-          (filename === 'Module1_FullHD_HQ.mp4' || (typeof url === 'string' && url.includes('Module1_FullHD_HQ.mp4')))
-        ) {
-          filename = 'Module1_DirectorsCut_1080p.mp4';
-          if (typeof url === 'string') {
-            url = url.replace('Module1_FullHD_HQ.mp4', 'Module1_DirectorsCut_1080p.mp4');
-          }
-          backfilled = true;
-        }
-        let order = v.order;
-        if (order === undefined) {
-          order = defaultOrderMap[v.id] ?? v.id;
-          backfilled = true;
-        }
-        const desc = v.description || seedDescriptions[filename] || '';
-        const captions =
-          Array.isArray(v.captions) && v.captions.length > 0
-            ? v.captions
-            : seedCaptions[filename] || [];
-        if ((!v.description && desc) || ((!v.captions || v.captions.length === 0) && captions.length > 0)) {
-          backfilled = true;
-        }
-        const updated = {
-          ...v,
-          order,
-          filename,
-          description: desc,
-          captions,
-          likedBy: Array.isArray(v.likedBy) ? v.likedBy : [],
-          dislikedBy: Array.isArray(v.dislikedBy) ? v.dislikedBy : [],
-          likes: Array.isArray(v.likedBy) ? v.likedBy.length : Number(v.likes || 0),
-          unlikes: Array.isArray(v.dislikedBy) ? v.dislikedBy.length : Number(v.unlikes || 0),
-          views: Number(v.views || 0),
-          comments: Array.isArray(v.comments) ? v.comments : [],
-        };
-        if (url) updated.url = url;
-        return updated;
-      });
-      if (backfilled) {
-        fs.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2));
-      }
-      if (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD && (!parsed.users || parsed.users.length === 0)) {
-        parsed.users = [
-          {
-            username: process.env.ADMIN_USERNAME.trim(),
-            passwordHash: hashPassword(process.env.ADMIN_PASSWORD),
-            role: 'owner',
-            tokenVersion: 0,
-          },
-        ];
-        fs.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2));
-      }
-      return parsed;
-    } catch (_) {
-      // fall through
     }
   }
 
@@ -180,6 +205,171 @@ let cachedHmacSecret = null;
 const loginAttempts = new Map(); // ip -> { count, lockedUntil }
 const globalLoginThrottle = { count: 0, lockedUntil: 0 };
 const apiRateLimits = new Map(); // key -> { count, resetAt }
+const consumedConfirmNonces = new Set();
+
+function cleanText(str, maxLen = 1000) {
+  return String(str || '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function logSecurityEvent(eventType, details = '', req = null) {
+  try {
+    const entry = {
+      ts: new Date().toISOString().slice(0, 19).replace('T', ' '),
+      ip: req ? getClientIp(req) : '-',
+      event: String(eventType || 'unknown').slice(0, 60),
+      details: cleanText(details, 180),
+    };
+    fs.appendFileSync(SECURITY_LOG_FILE, JSON.stringify(entry) + '\n', 'utf8');
+    const stat = fs.statSync(SECURITY_LOG_FILE);
+    if (stat.size > 512 * 1024) {
+      const lines = fs.readFileSync(SECURITY_LOG_FILE, 'utf8').trim().split('\n');
+      fs.writeFileSync(SECURITY_LOG_FILE, lines.slice(-400).join('\n') + '\n', 'utf8');
+    }
+  } catch (_) {}
+}
+
+function readRecentSecurityEvents(limit = 15) {
+  try {
+    if (!fs.existsSync(SECURITY_LOG_FILE)) return [];
+    const lines = fs.readFileSync(SECURITY_LOG_FILE, 'utf8').trim().split('\n').filter(Boolean);
+    return lines
+      .slice(-limit)
+      .reverse()
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch (_) {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  } catch (_) {
+    return [];
+  }
+}
+
+function isHttpsRequest(req) {
+  return req.headers['x-forwarded-proto'] === 'https' || Boolean(req.socket && req.socket.encrypted);
+}
+
+function isSameOriginRequest(req) {
+  const secSite = String(req.headers['sec-fetch-site'] || '').toLowerCase();
+  if (secSite === 'cross-site') return false;
+  const host = String(req.headers.host || '').toLowerCase();
+  if (!host) return false;
+  const origin = req.headers.origin;
+  if (typeof origin === 'string' && origin.trim() && origin !== 'null') {
+    try {
+      if (new URL(origin).host.toLowerCase() !== host) return false;
+    } catch (_) {
+      return false;
+    }
+  } else if (typeof req.headers.referer === 'string' && req.headers.referer.trim()) {
+    try {
+      if (new URL(req.headers.referer).host.toLowerCase() !== host) return false;
+    } catch (_) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function validateVideoSignature(buf, ext) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return false;
+  if (ext === '.mp4') {
+    return buf.subarray(4, 8).toString('ascii') === 'ftyp';
+  }
+  if (ext === '.webm') {
+    return buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3;
+  }
+  if (ext === '.ogg') {
+    return buf.subarray(0, 4).toString('ascii') === 'OggS';
+  }
+  return false;
+}
+
+function isValidExternalVideoUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || rawUrl.length > 500) return false;
+  try {
+    const u = new URL(rawUrl.trim());
+    if (u.protocol !== 'https:') return false;
+    const h = u.hostname.toLowerCase();
+    if (
+      !h ||
+      h === 'localhost' ||
+      h.endsWith('.local') ||
+      h.endsWith('.internal') ||
+      h === '::1' ||
+      h === '[::1]' ||
+      /^127\./.test(h) ||
+      /^10\./.test(h) ||
+      /^192\.168\./.test(h) ||
+      /^169\.254\./.test(h) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(h) ||
+      /^fc|^fd/i.test(h)
+    ) {
+      return false;
+    }
+    return /\.(mp4|webm|ogg)$/i.test(u.pathname);
+  } catch (_) {
+    return false;
+  }
+}
+
+function createDestructiveConfirmToken(username, csrf, intent, videoId, targetId) {
+  if (consumedConfirmNonces.size > 1000) consumedConfirmNonces.clear();
+  const nonce = crypto.randomBytes(12).toString('hex');
+  const payload = {
+    u: username,
+    csrf,
+    intent,
+    vid: Number(videoId || 0),
+    tid: String(targetId || ''),
+    nonce,
+    exp: Date.now() + 2 * 60 * 1000,
+  };
+  return signValue(Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url'));
+}
+
+function verifyDestructiveConfirmToken(token, username, csrf) {
+  const payloadB64 = verifySignedValue(token);
+  if (!payloadB64) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    if (
+      !data ||
+      data.u !== username ||
+      !safeEqualStr(String(data.csrf || ''), csrf) ||
+      Date.now() > Number(data.exp || 0) ||
+      !data.nonce ||
+      consumedConfirmNonces.has(data.nonce)
+    ) {
+      return null;
+    }
+    return data;
+  } catch (_) {
+    return null;
+  }
+}
+
+function sendCompressedResponse(req, res, statusCode, headers, bodyBufOrStr) {
+  const buf = Buffer.isBuffer(bodyBufOrStr) ? bodyBufOrStr : Buffer.from(String(bodyBufOrStr), 'utf8');
+  const acceptEnc = String(req.headers['accept-encoding'] || '');
+  const outHeaders = { ...headers, Vary: 'Accept-Encoding' };
+  if (acceptEnc.includes('gzip') && buf.length >= 512) {
+    const zipped = zlib.gzipSync(buf, { level: 6 });
+    outHeaders['Content-Encoding'] = 'gzip';
+    outHeaders['Content-Length'] = zipped.length;
+    res.writeHead(statusCode, outHeaders);
+    return res.end(zipped);
+  }
+  outHeaders['Content-Length'] = buf.length;
+  res.writeHead(statusCode, outHeaders);
+  return res.end(buf);
+}
 
 function getHmacSecret() {
   if (cachedHmacSecret) return cachedHmacSecret;
@@ -283,6 +473,11 @@ function reloadUsersFromDisk() {
 function saveDb() {
   const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(db, null, 2));
+  if (fs.existsSync(DB_FILE)) {
+    try {
+      fs.copyFileSync(DB_FILE, BACKUP_DB_FILE);
+    } catch (_) {}
+  }
   fs.renameSync(tmpFile, DB_FILE);
 }
 
@@ -336,7 +531,7 @@ function ensureVisitorId(req, res) {
   }
   const uid = crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
   const signedUid = signValue(uid);
-  const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+  const secureFlag = isHttpsRequest(req) ? '; Secure' : '';
   res.setHeader(
     'Set-Cookie',
     `cornhub_uid=${encodeURIComponent(signedUid)}; HttpOnly; Path=/; Max-Age=31536000; SameSite=Lax${secureFlag}`
@@ -344,25 +539,45 @@ function ensureVisitorId(req, res) {
   return uid;
 }
 
-function createSessionToken(username, tokenVersion = 0) {
+function createSessionToken(username, tokenVersion = 0, overrides = {}) {
+  const now = Date.now();
   const payload = {
     u: username,
     v: Number(tokenVersion || 0),
-    exp: Date.now() + 24 * 60 * 60 * 1000,
-    csrf: crypto.randomBytes(24).toString('hex'),
+    iat: overrides.iat || now,
+    idleExp: now + IDLE_TIMEOUT_MS,
+    exp: overrides.exp || now + MAX_SESSION_MS,
+    csrf: overrides.csrf || crypto.randomBytes(24).toString('hex'),
   };
   const payloadB64 = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
-  return { token: signValue(payloadB64), csrf: payload.csrf };
+  return { token: signValue(payloadB64), csrf: payload.csrf, idleExp: payload.idleExp, exp: payload.exp };
 }
 
-function getSessionData(req) {
+function buildSidCookieHeader(token, req, clear = false) {
+  const secureFlag = isHttpsRequest(req) ? '; Secure' : '';
+  if (clear) {
+    return `sid=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secureFlag}`;
+  }
+  return `sid=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${Math.floor(MAX_SESSION_MS / 1000)}${secureFlag}`;
+}
+
+function getSessionData(req, auditOnExpire = false) {
   const cookies = parseCookies(req);
   if (!cookies.sid) return null;
   const payloadB64 = verifySignedValue(cookies.sid);
   if (!payloadB64) return null;
   try {
     const data = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
-    if (!data || typeof data.u !== 'string' || typeof data.csrf !== 'string' || Date.now() > Number(data.exp || 0)) {
+    const now = Date.now();
+    if (!data || typeof data.u !== 'string' || typeof data.csrf !== 'string') {
+      return null;
+    }
+    if (now > Number(data.exp || 0)) {
+      if (auditOnExpire) logSecurityEvent('session_max_expired', `user=${data.u}`, req);
+      return null;
+    }
+    if (data.idleExp && now > Number(data.idleExp)) {
+      if (auditOnExpire) logSecurityEvent('session_idle_expired', `user=${data.u}`, req);
       return null;
     }
     reloadUsersFromDisk();
@@ -370,7 +585,12 @@ function getSessionData(req) {
     if (!user || Number(user.tokenVersion || 0) !== Number(data.v || 0)) {
       return null;
     }
-    return { username: user.username, csrf: data.csrf };
+    const refreshed = createSessionToken(user.username, user.tokenVersion || 0, {
+      iat: data.iat,
+      exp: data.exp,
+      csrf: data.csrf,
+    });
+    return { username: user.username, csrf: data.csrf, refreshedToken: refreshed.token };
   } catch (_) {
     return null;
   }
@@ -644,6 +864,8 @@ function renderIndex(search, categoryFilter, uid, loggedInUser) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CornHub</title>
+  <link rel="preconnect" href="https://github.com" crossorigin>
+  <link rel="preconnect" href="https://objects.githubusercontent.com" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -667,7 +889,7 @@ ${renderHeader('home', search, categoryFilter, categories, loggedInUser)}
   </div>
 </main>
 ${renderFooter()}
-<script src="/script.js"></script>
+<script src="/script.js" defer></script>
 </body>
 </html>`;
 }
@@ -680,6 +902,8 @@ function renderWatch(v, uid, loggedInUser) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(v.title)} - CornHub</title>
+  <link rel="preconnect" href="https://github.com" crossorigin>
+  <link rel="preconnect" href="https://objects.githubusercontent.com" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -694,7 +918,7 @@ ${renderHeader('videos', '', '', categories, loggedInUser)}
   </div>
 </main>
 ${renderFooter()}
-<script src="/script.js"></script>
+<script src="/script.js" defer></script>
 </body>
 </html>`;
 }
@@ -714,8 +938,9 @@ ${renderHeader('license', '', '', categories, loggedInUser)}
 <main>
   <div class="license-box">
     <span class="license-badge">MIT LICENSE</span>
-    <h2 style="color:#fff; margin-bottom:6px;">CornHub &mdash; Official License</h2>
+    <h2 style="color:#fff; margin-bottom:6px;">CornHub &mdash; Official License &amp; Authorship</h2>
     <p style="color:#94a3b8;">Owner &amp; Author: <strong style="color:#fff;">Saurabh Kumar</strong></p>
+    <p style="color:#94a3b8; font-size:12px; margin:6px 0 12px;">Read-only verified notice: all platform source code and original uploaded trial media are published by Saurabh Kumar under the MIT License below.</p>
     <pre>${escapeHtml(readLicense())}</pre>
     <p style="margin-top:16px;"><a href="/" style="color:#ff9000; font-weight:bold;">&larr; Back to All Videos</a></p>
   </div>
@@ -878,14 +1103,16 @@ ${renderFooter()}
 </html>`;
 }
 
-function renderManage(loggedInUser, message = '', csrfToken = '', isError = false) {
+function renderManage(loggedInUser, message = '', csrfToken = '', isError = false, pendingConfirm = null) {
   const categories = getAllCategories();
   const noteText = readNote();
+  const secEvents = readRecentSecurityEvents(15);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="${escapeHtml(csrfToken)}">
   <title>Manage Videos - CornHub</title>
   <link rel="stylesheet" href="/style.css">
   <style>
@@ -901,6 +1128,8 @@ function renderManage(loggedInUser, message = '', csrfToken = '', isError = fals
     .delete-btn { background: #dc2626; color: #ffffff; padding: 5px 10px; font-weight: bold; display: inline-block; }
     .message { margin-bottom: 16px; color: #4ade80; font-weight: bold; }
     .message.error { color: #f87171; }
+    .confirm-box { background: #261212; border: 2px solid #dc2626; padding: 18px; margin-bottom: 22px; }
+    .confirm-box h3 { color: #fca5a5; margin-bottom: 8px; }
     table video { max-width: 140px; background: #000; }
     @media (max-width: 768px) { .manage-grid { grid-template-columns: 1fr; } }
   </style>
@@ -909,29 +1138,50 @@ function renderManage(loggedInUser, message = '', csrfToken = '', isError = fals
 ${renderHeader('manage', '', '', categories, loggedInUser)}
 <main class="manage-main">
   ${message ? `<p class="message${isError ? ' error' : ''}">${escapeHtml(message)}</p>` : ''}
+  ${
+    pendingConfirm
+      ? `<div class="confirm-box">
+          <h3>Fresh Confirmation Required</h3>
+          <p style="color:#fecaca; margin-bottom:12px;">${escapeHtml(pendingConfirm.summary)}</p>
+          <form method="post" action="/manage" style="display:flex; flex-direction:column; gap:10px; max-width:460px;">
+            <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
+            <input type="hidden" name="confirmToken" value="${escapeHtml(pendingConfirm.token)}">
+            <label style="display:flex; align-items:center; gap:8px; color:#fff; font-size:12px;">
+              <input type="checkbox" name="confirmAck" value="yes" required style="width:auto; margin:0;">
+              I confirm this permanent action cannot be undone.
+            </label>
+            <input type="password" name="confirmPassword" placeholder="Re-enter Maalik Password to confirm" required autocomplete="current-password" style="padding:10px; background:#1b1b1b; color:#fff; border:1px solid #dc2626;">
+            <div style="display:flex; gap:10px;">
+              <button type="submit" name="executeDestructive" value="1" class="delete-btn" style="border:none; padding:10px 16px; cursor:pointer;">Confirm &amp; Execute</button>
+              <a href="/manage" style="padding:10px 16px; background:#252525; color:#fff; border:1px solid #444;">Cancel</a>
+            </div>
+          </form>
+        </div>`
+      : ''
+  }
   <div class="manage-grid">
     <div class="panel">
       <h2>Upload New Video</h2>
       <form id="uploadForm">
-        <input type="text" id="videoTitle" placeholder="Video Title" required>
+        <input type="text" id="videoTitle" placeholder="Video Title" maxlength="120" required>
         <select id="videoCategory" required>
           ${categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
         </select>
-        <textarea id="videoDescription" rows="2" placeholder="Video Description (optional)"></textarea>
-        <input type="file" id="videoFile" accept="video/*" required>
+        <textarea id="videoDescription" rows="2" placeholder="Video Description (optional)" maxlength="2000"></textarea>
+        <input type="file" id="videoFile" accept=".mp4,.webm,.ogg,video/mp4,video/webm,video/ogg" required>
         <button type="submit">Upload Video</button>
         <p id="uploadStatus" style="margin-top:10px; color:#ff9000; font-weight:bold;"></p>
       </form>
       <hr style="border:0; border-top:1px solid #2c2c2c; margin:16px 0;">
-      <h3 style="color:#ff9000; font-size:14px; margin-bottom:8px;">Or Add Video via Cloudflare R2 / Release URL</h3>
+      <h3 style="color:#ff9000; font-size:14px; margin-bottom:8px;">Or Add Video via HTTPS Release / CDN URL</h3>
       <form method="post" action="/manage">
         <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
-        <input type="text" name="title" placeholder="Video Title" required>
+        <input type="text" name="title" placeholder="Video Title" maxlength="120" required>
         <select name="category" required>
           ${categories.map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('')}
         </select>
-        <textarea name="description" rows="2" placeholder="Video Description (optional)"></textarea>
-        <input type="url" name="videoUrl" placeholder="https://pub-xxxx.r2.dev/my_video.mp4" required>
+        <textarea name="description" rows="2" placeholder="Video Description (optional)" maxlength="2000"></textarea>
+        <input type="url" name="videoUrl" placeholder="https://example.com/my_video.mp4" maxlength="500" required>
         <button type="submit" name="addExternal" value="1">Add External Video</button>
       </form>
     </div>
@@ -939,15 +1189,16 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
       <h2>Edit Sidebar Note</h2>
       <form method="post" action="/manage">
         <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
-        <textarea name="noteContent" rows="6" placeholder="Write your public sidebar note...">${escapeHtml(noteText)}</textarea>
+        <textarea name="noteContent" rows="5" placeholder="Write your public sidebar note..." maxlength="4000">${escapeHtml(noteText)}</textarea>
         <button type="submit" name="saveNote" value="1">Save Note</button>
       </form>
       <hr style="border:0; border-top:1px solid #2c2c2c; margin:16px 0;">
       <h2 style="font-size:16px; margin-bottom:8px;">Change Maalik Login ID &amp; Password</h2>
+      <p style="font-size:11px; color:#94a3b8; margin-bottom:6px;">Idle sessions expire automatically after 30 minutes.</p>
       <form method="post" action="/manage">
         <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
         <input type="password" name="currentPassword" placeholder="Current Password" required autocomplete="current-password">
-        <input type="text" name="newUsername" value="${escapeHtml(loggedInUser)}" placeholder="New Login ID (min 3 chars)" required minlength="3" autocomplete="username">
+        <input type="text" name="newUsername" value="${escapeHtml(loggedInUser)}" placeholder="New Login ID (min 3 chars)" required minlength="3" maxlength="40" autocomplete="username">
         <input type="password" name="newPassword" placeholder="New Password (min 10 chars)" required minlength="10" autocomplete="new-password">
         <input type="password" name="confirmPassword" placeholder="Confirm New Password" required minlength="10" autocomplete="new-password">
         <button type="submit" name="changeCredentials" value="1">Update Login</button>
@@ -969,11 +1220,11 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
             <form method="post" action="/manage" style="display:flex; flex-direction:column; gap:6px;">
               <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
               <input type="hidden" name="videoId" value="${row.id}">
-              <input type="text" name="title" value="${escapeHtml(row.title)}" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;" required>
+              <input type="text" name="title" value="${escapeHtml(row.title)}" maxlength="120" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;" required>
               <select name="category" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;">
                 ${categories.map((cat) => `<option value="${escapeHtml(cat)}" ${row.category === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
               </select>
-              <textarea name="description" rows="2" placeholder="Description..." style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;">${escapeHtml(row.description || '')}</textarea>
+              <textarea name="description" rows="2" placeholder="Description..." maxlength="2000" style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;">${escapeHtml(row.description || '')}</textarea>
               <button type="submit" name="updateVideo" value="1" style="background:#ff9000; color:#000; border:none; padding:6px 10px; font-weight:bold; cursor:pointer; align-self:flex-start;">Save Details</button>
             </form>
             <div style="margin-top:10px; padding-top:8px; border-top:1px solid #2c2c2c;">
@@ -984,12 +1235,12 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
                   : (row.captions || [])
                       .map(
                         (cap) =>
-                          `<span style="display:inline-flex; align-items:center; gap:6px; background:#252525; border:1px solid #363636; padding:2px 6px; margin:2px 4px 2px 0; font-size:11px;">${escapeHtml(cap.label)} <form method="post" action="/manage" style="display:inline; margin:0;"><input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}"><input type="hidden" name="videoId" value="${row.id}"><input type="hidden" name="delCaption" value="${escapeHtml(cap.id)}"><button type="submit" style="background:none; border:none; padding:0; color:#f87171; font-weight:bold; cursor:pointer;" title="Remove caption">&times;</button></form></span>`
+                          `<span style="display:inline-flex; align-items:center; gap:6px; background:#252525; border:1px solid #363636; padding:2px 6px; margin:2px 4px 2px 0; font-size:11px;">${escapeHtml(cap.label)} <form method="post" action="/manage" style="display:inline; margin:0;"><input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}"><input type="hidden" name="requestConfirm" value="1"><input type="hidden" name="intent" value="delCaption"><input type="hidden" name="videoId" value="${row.id}"><input type="hidden" name="targetId" value="${escapeHtml(cap.id)}"><button type="submit" style="background:none; border:none; padding:0; color:#f87171; font-weight:bold; cursor:pointer;" title="Remove caption">&times;</button></form></span>`
                       )
                       .join('')
               }
               <form class="caption-upload-form" data-video-id="${row.id}" style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
-                <input type="text" name="label" placeholder="Label (e.g. Hindi)" style="flex:1; min-width:90px; margin:0; padding:5px; font-size:11px;" required>
+                <input type="text" name="label" placeholder="Label (e.g. Hindi)" maxlength="40" style="flex:1; min-width:90px; margin:0; padding:5px; font-size:11px;" required>
                 <input type="file" name="captionFile" accept=".vtt,.srt,text/vtt" style="flex:1; min-width:120px; margin:0; padding:4px; font-size:11px;" required>
                 <button type="submit" style="padding:5px 8px; font-size:11px; background:#252525; color:#ff9000; border:1px solid #ff9000;">Add .srt/.vtt</button>
               </form>
@@ -1001,14 +1252,17 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
             ${(row.comments || [])
               .map(
                 (c) =>
-                  `<div style="font-size:11px; background:#252525; padding:4px 6px; margin-bottom:4px; border:1px solid #363636; display:flex; justify-content:space-between; gap:6px;"><span><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</span><form method="post" action="/manage" style="display:inline; margin:0;"><input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}"><input type="hidden" name="videoId" value="${row.id}"><input type="hidden" name="delComment" value="${c.id}"><button type="submit" style="background:none; border:none; padding:0; color:#f87171; font-weight:bold; cursor:pointer;" title="Delete comment">&times;</button></form></div>`
+                  `<div style="font-size:11px; background:#252525; padding:4px 6px; margin-bottom:4px; border:1px solid #363636; display:flex; justify-content:space-between; gap:6px;"><span><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</span><form method="post" action="/manage" style="display:inline; margin:0;"><input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}"><input type="hidden" name="requestConfirm" value="1"><input type="hidden" name="intent" value="delComment"><input type="hidden" name="videoId" value="${row.id}"><input type="hidden" name="targetId" value="${c.id}"><button type="submit" style="background:none; border:none; padding:0; color:#f87171; font-weight:bold; cursor:pointer;" title="Delete comment">&times;</button></form></div>`
               )
               .join('')}
           </td>
           <td>
-            <form method="post" action="/manage" onsubmit="return confirm('Delete this video?')">
+            <form method="post" action="/manage">
               <input type="hidden" name="csrf" value="${escapeHtml(csrfToken)}">
-              <input type="hidden" name="deleteVideoId" value="${row.id}">
+              <input type="hidden" name="requestConfirm" value="1">
+              <input type="hidden" name="intent" value="deleteVideoId">
+              <input type="hidden" name="videoId" value="${row.id}">
+              <input type="hidden" name="targetId" value="${row.id}">
               <button type="submit" class="delete-btn" style="border:none; cursor:pointer;">Delete</button>
             </form>
           </td>
@@ -1016,50 +1270,27 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
       )
       .join('')}
   </table>
+
+  <div class="panel" style="margin-top:24px;">
+    <h2>Security &amp; Suspicious Activity Monitor</h2>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:10px;">Recent authentication, upload validation, CSRF, cross-site, and destructive action events:</p>
+    ${
+      secEvents.length === 0
+        ? '<p style="color:#6b7280; font-size:12px;">No security events logged yet.</p>'
+        : `<table>
+            <tr><th>Time (UTC)</th><th>Event</th><th>IP</th><th>Details</th></tr>
+            ${secEvents
+              .map(
+                (ev) =>
+                  `<tr><td style="font-size:11px; white-space:nowrap;">${escapeHtml(ev.ts)}</td><td style="font-size:11px; color:#ff9000; font-weight:bold;">${escapeHtml(ev.event)}</td><td style="font-size:11px;">${escapeHtml(ev.ip)}</td><td style="font-size:11px; text-align:left;">${escapeHtml(ev.details || '-')}</td></tr>`
+              )
+              .join('')}
+          </table>`
+    }
+  </div>
 </main>
 ${renderFooter()}
-<script>
-  const CSRF_TOKEN = ${JSON.stringify(csrfToken)};
-  document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const title = document.getElementById('videoTitle').value.trim();
-    const category = document.getElementById('videoCategory').value.trim();
-    const description = document.getElementById('videoDescription').value.trim();
-    const file = document.getElementById('videoFile').files[0];
-    const status = document.getElementById('uploadStatus');
-    if (!file) return;
-    status.textContent = 'Uploading (streaming directly to disk)... please wait.';
-    const res = await fetch('/api/upload?title=' + encodeURIComponent(title) + '&category=' + encodeURIComponent(category) + '&description=' + encodeURIComponent(description) + '&filename=' + encodeURIComponent(file.name), {
-      method: 'POST',
-      headers: { 'X-CSRF-Token': CSRF_TOKEN },
-      body: file
-    });
-    const data = await res.json();
-    if (data.success) {
-      status.textContent = 'Uploaded! Reloading...';
-      location.reload();
-    } else {
-      status.textContent = data.error || 'Upload failed.';
-    }
-  });
-  document.querySelectorAll('.caption-upload-form').forEach((form) => {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const videoId = form.dataset.videoId;
-      const label = form.querySelector('input[name="label"]').value.trim();
-      const file = form.querySelector('input[name="captionFile"]').files[0];
-      if (!file || !label) return;
-      const res = await fetch('/api/caption-upload?videoId=' + encodeURIComponent(videoId) + '&label=' + encodeURIComponent(label) + '&filename=' + encodeURIComponent(file.name), {
-        method: 'POST',
-        headers: { 'X-CSRF-Token': CSRF_TOKEN },
-        body: file
-      });
-      const data = await res.json();
-      if (data.success) location.reload();
-      else alert(data.error || 'Caption upload failed');
-    });
-  });
-</script>
+<script src="/manage.js" defer></script>
 </body>
 </html>`;
 }
@@ -1074,9 +1305,18 @@ function serveStaticVideo(req, res, filePath) {
   const mime = ext === '.webm' ? 'video/webm' : ext === '.ogg' ? 'video/ogg' : 'video/mp4';
   const range = req.headers.range;
   if (range) {
-    const [startStr, endStr] = range.replace(/bytes=/, '').split('-');
-    const start = parseInt(startStr, 10);
-    const end = endStr ? parseInt(endStr, 10) : Math.min(start + 4 * 1024 * 1024 - 1, stat.size - 1);
+    const match = /^bytes=(\d+)-(\d*)$/i.exec(String(range).trim());
+    if (!match) {
+      res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+      return res.end('Range Not Satisfiable');
+    }
+    const start = parseInt(match[1], 10);
+    const parsedEnd = match[2] ? parseInt(match[2], 10) : Math.min(start + 4 * 1024 * 1024 - 1, stat.size - 1);
+    const end = Math.min(parsedEnd, stat.size - 1);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start >= stat.size || end < start) {
+      res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+      return res.end('Range Not Satisfiable');
+    }
     res.writeHead(206, {
       'Content-Range': `bytes ${start}-${end}/${stat.size}`,
       'Accept-Ranges': 'bytes',
@@ -1099,16 +1339,27 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https:; connect-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  );
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
   const query = Object.fromEntries(parsedUrl.searchParams.entries());
-  const sessionData = getSessionData(req);
+  const isAdminPath = pathname === '/manage' || pathname === '/api/upload' || pathname === '/api/caption-upload';
+  const sessionData = getSessionData(req, isAdminPath);
   const loggedInUser = sessionData ? sessionData.username : null;
 
   if (pathname === '/' || pathname === '/index.html') {
     const uid = ensureVisitorId(req, res);
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(renderIndex(query.search || '', query.category || '', uid, loggedInUser));
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+      renderIndex(query.search || '', query.category || '', uid, loggedInUser)
+    );
   }
 
   if (pathname === '/watch') {
@@ -1121,19 +1372,34 @@ const server = http.createServer(async (req, res) => {
     }
     video.views = (video.views || 0) + 1;
     saveDb();
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(renderWatch(video, uid, loggedInUser));
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+      renderWatch(video, uid, loggedInUser)
+    );
   }
 
   if (pathname === '/license') {
     ensureVisitorId(req, res);
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(renderLicensePage(loggedInUser));
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' },
+      renderLicensePage(loggedInUser)
+    );
   }
 
   if (pathname === '/access-denied') {
-    res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(renderAccessDenied());
+    return sendCompressedResponse(
+      req,
+      res,
+      403,
+      { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+      renderAccessDenied()
+    );
   }
 
   if (pathname === '/assets/denied.jpg') {
@@ -1142,15 +1408,24 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(404);
       return res.end('Not found');
     }
-    res.writeHead(200, { 'Content-Type': 'image/jpeg' });
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
     return fs.createReadStream(imgPath).pipe(res);
   }
 
-  if (pathname === '/style.css' || pathname === '/script.js') {
+  if (pathname === '/style.css' || pathname === '/script.js' || pathname === '/manage.js') {
     const target = path.join(ROOT_DIR, pathname.slice(1));
-    const type = pathname.endsWith('.css') ? 'text/css' : 'application/javascript';
-    res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
-    return fs.createReadStream(target).pipe(res);
+    if (!fs.existsSync(target)) {
+      res.writeHead(404);
+      return res.end('Not found');
+    }
+    const type = pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'application/javascript; charset=utf-8';
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      { 'Content-Type': type, 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' },
+      fs.readFileSync(target)
+    );
   }
 
   if (pathname.startsWith('/captions/')) {
@@ -1162,8 +1437,13 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(404);
       return res.end('Not found');
     }
-    res.writeHead(200, { 'Content-Type': 'text/vtt; charset=utf-8', 'Cache-Control': 'no-store' });
-    return fs.createReadStream(capPath).pipe(res);
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      { 'Content-Type': 'text/vtt; charset=utf-8', 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' },
+      fs.readFileSync(capPath)
+    );
   }
 
   if (pathname.startsWith('/uploads/')) {
@@ -1173,7 +1453,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/like' && req.method === 'POST') {
+    if (!isSameOriginRequest(req) || !String(req.headers['content-type'] || '').toLowerCase().includes('application/json')) {
+      logSecurityEvent('cross_site_blocked', 'path=/api/like', req);
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Cross-site request blocked' }));
+    }
     if (!checkRateLimit('react:' + getClientIp(req), 60, 60 * 1000)) {
+      logSecurityEvent('rate_limit_exceeded', 'path=/api/like', req);
       res.writeHead(429, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Too many requests' }));
     }
@@ -1204,7 +1490,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/unlike' && req.method === 'POST') {
+    if (!isSameOriginRequest(req) || !String(req.headers['content-type'] || '').toLowerCase().includes('application/json')) {
+      logSecurityEvent('cross_site_blocked', 'path=/api/unlike', req);
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Cross-site request blocked' }));
+    }
     if (!checkRateLimit('react:' + getClientIp(req), 60, 60 * 1000)) {
+      logSecurityEvent('rate_limit_exceeded', 'path=/api/unlike', req);
       res.writeHead(429, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Too many requests' }));
     }
@@ -1239,7 +1531,13 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/comments' && req.method === 'POST') {
+    if (!isSameOriginRequest(req) || !String(req.headers['content-type'] || '').toLowerCase().includes('application/json')) {
+      logSecurityEvent('cross_site_blocked', 'path=/api/comments', req);
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Cross-site request blocked' }));
+    }
     if (!checkRateLimit('comment:' + getClientIp(req), 10, 60 * 1000)) {
+      logSecurityEvent('rate_limit_exceeded', 'path=/api/comments', req);
       res.writeHead(429, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Too many comments. Please wait a minute.' }));
     }
@@ -1247,11 +1545,12 @@ const server = http.createServer(async (req, res) => {
     const data = await readJsonBody(req);
     const vid = db.videos.find((v) => v.id === Number(data.videoId));
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    if (vid && typeof data.text === 'string' && data.text.trim()) {
+    const cleanCommentText = typeof data.text === 'string' ? cleanText(data.text, 1000) : '';
+    if (vid && cleanCommentText) {
       const comment = {
         id: Date.now(),
-        author: String(data.author || '').trim().slice(0, 60) || 'Anonymous',
-        text: data.text.trim().slice(0, 1000),
+        author: cleanText(data.author, 60) || 'Anonymous',
+        text: cleanCommentText,
         created_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
       };
       vid.comments = vid.comments || [];
@@ -1267,27 +1566,45 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(401, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Unauthorized' }));
     }
-    if (!safeEqualStr(String(req.headers['x-csrf-token'] || ''), sessionData.csrf)) {
+    if (!isSameOriginRequest(req) || !safeEqualStr(String(req.headers['x-csrf-token'] || ''), sessionData.csrf)) {
+      logSecurityEvent('csrf_blocked', 'path=/api/caption-upload', req);
       res.writeHead(403, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Invalid CSRF token' }));
     }
+    const ext = path.extname(String(query.filename || '')).toLowerCase();
+    if (!ALLOWED_CAPTION_EXTS.has(ext)) {
+      logSecurityEvent('unsafe_caption_rejected', `ext=${ext}`, req);
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Only .vtt or .srt caption files are allowed.' }));
+    }
     const videoId = parseInt(query.videoId || '0', 10);
-    const label = (query.label || 'Captions').trim().slice(0, 40);
+    const label = cleanText(query.label || 'Captions', 40) || 'Captions';
     const target = db.videos.find((v) => v.id === videoId);
     if (!target) {
       res.writeHead(404, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Video not found' }));
     }
-    const rawText = (await readBody(req, 5 * 1024 * 1024)).toString('utf8');
-    const vttText = srtToVtt(rawText);
-    const safeSlug = label.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'track';
+    const rawBuf = await readBody(req, 5 * 1024 * 1024);
+    if (rawBuf.includes(0)) {
+      logSecurityEvent('unsafe_caption_rejected', 'binary NUL bytes detected', req);
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Invalid caption file content.' }));
+    }
+    const vttText = srtToVtt(rawBuf.toString('utf8'));
+    if (!vttText.startsWith('WEBVTT') || !vttText.includes('-->')) {
+      logSecurityEvent('unsafe_caption_rejected', 'missing WEBVTT cues', req);
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Caption file must contain valid .vtt or .srt cues.' }));
+    }
+    const safeSlug = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'track';
     const capId = `${safeSlug}_${Date.now()}`;
     const outFile = `video_${videoId}_${capId}.vtt`;
     fs.writeFileSync(path.join(USER_CAPTIONS_DIR, outFile), vttText, 'utf8');
     target.captions = target.captions || [];
-    target.captions.push({ id: capId, label, lang: safeSlug.slice(0, 8), file: outFile });
+    target.captions.push({ id: capId, label, lang: safeSlug.slice(0, 8) || 'en', file: outFile });
     saveDb();
-    res.writeHead(200, { 'Content-Type': 'application/json' });
+    logSecurityEvent('caption_uploaded', `videoId=${videoId} file=${outFile}`, req);
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': buildSidCookieHeader(sessionData.refreshedToken, req) });
     return res.end(JSON.stringify({ success: true }));
   }
 
@@ -1296,22 +1613,85 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(401, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Unauthorized' }));
     }
-    if (!safeEqualStr(String(req.headers['x-csrf-token'] || ''), sessionData.csrf)) {
+    if (!isSameOriginRequest(req) || !safeEqualStr(String(req.headers['x-csrf-token'] || ''), sessionData.csrf)) {
+      logSecurityEvent('csrf_blocked', 'path=/api/upload', req);
       res.writeHead(403, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false, error: 'Invalid CSRF token' }));
     }
-    const title = query.title || 'Untitled Video';
-    const category = query.category || 'Featured';
-    const description = (query.description || '').trim();
-    const rawName = path.basename(query.filename || 'video.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
-    const filename = `${Date.now()}_${rawName}`;
-    const destPath = path.join(UPLOADS_DIR, filename);
-    const writeStream = fs.createWriteStream(destPath);
+    const title = cleanText(query.title || 'Untitled Video', 120) || 'Untitled Video';
+    const requestedCat = cleanText(query.category || 'Featured', 40);
+    const category = DEFAULT_CATEGORIES.includes(requestedCat) ? requestedCat : 'Featured';
+    const description = cleanText(query.description || '', 2000);
+    const ext = path.extname(String(query.filename || '')).toLowerCase();
+    if (!ALLOWED_VIDEO_EXTS.has(ext)) {
+      logSecurityEvent('unsafe_upload_rejected', `disallowed_ext=${ext}`, req);
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Only .mp4, .webm, or .ogg video files are allowed.' }));
+    }
+
+    const filename = `video_${Date.now()}_${crypto.randomBytes(6).toString('hex')}${ext}`;
+    const stagingPath = path.join(UPLOADS_DIR, `${filename}.uploading`);
+    const finalPath = path.join(UPLOADS_DIR, filename);
+    const writeStream = fs.createWriteStream(stagingPath);
+    let totalBytes = 0;
+    let headerChecked = false;
+    let headerChunks = [];
+    let aborted = false;
+
+    const abortUpload = (statusCode, errorMsg, auditReason) => {
+      if (aborted) return;
+      aborted = true;
+      req.unpipe(writeStream);
+      writeStream.destroy();
+      try {
+        if (fs.existsSync(stagingPath)) fs.unlinkSync(stagingPath);
+      } catch (_) {}
+      logSecurityEvent('unsafe_upload_rejected', auditReason, req);
+      if (!res.headersSent) {
+        res.writeHead(statusCode, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: errorMsg }));
+      }
+      req.destroy();
+    };
+
+    req.on('data', (chunk) => {
+      if (aborted) return;
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_VIDEO_UPLOAD_BYTES) {
+        return abortUpload(413, 'Video exceeds maximum allowed upload size.', `size=${totalBytes}`);
+      }
+      if (!headerChecked) {
+        headerChunks.push(chunk);
+        const combined = Buffer.concat(headerChunks);
+        if (combined.length >= 16) {
+          headerChecked = true;
+          if (!validateVideoSignature(combined, ext)) {
+            return abortUpload(400, 'File signature does not match a valid video container.', `bad_signature ext=${ext}`);
+          }
+          headerChunks = [];
+        }
+      }
+    });
 
     req.pipe(writeStream);
     writeStream.on('finish', () => {
+      if (aborted) return;
+      if (!headerChecked) {
+        const combined = Buffer.concat(headerChunks);
+        if (!validateVideoSignature(combined, ext)) {
+          try {
+            if (fs.existsSync(stagingPath)) fs.unlinkSync(stagingPath);
+          } catch (_) {}
+          logSecurityEvent('unsafe_upload_rejected', `too_small_or_bad_sig size=${totalBytes}`, req);
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ success: false, error: 'Invalid video file content.' }));
+        }
+      }
+      fs.renameSync(stagingPath, finalPath);
+      const nextId = db.nextVideoId++;
       db.videos.push({
-        id: db.nextVideoId++,
+        id: nextId,
+        order: nextId,
         title,
         description,
         filename,
@@ -1325,12 +1705,21 @@ const server = http.createServer(async (req, res) => {
         uploaded_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
       });
       saveDb();
-      res.writeHead(200, { 'Content-Type': 'application/json' });
+      logSecurityEvent('video_uploaded', `id=${nextId} file=${filename} bytes=${totalBytes}`, req);
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Set-Cookie': buildSidCookieHeader(sessionData.refreshedToken, req),
+      });
       res.end(JSON.stringify({ success: true }));
     });
     writeStream.on('error', () => {
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: false, error: 'Write failed' }));
+      try {
+        if (fs.existsSync(stagingPath)) fs.unlinkSync(stagingPath);
+      } catch (_) {}
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: 'Write failed' }));
+      }
     });
     return;
   }
@@ -1341,12 +1730,13 @@ const server = http.createServer(async (req, res) => {
       const ip = getClientIp(req);
       const record = loginAttempts.get(ip) || { count: 0, lockedUntil: 0 };
       if (Date.now() < record.lockedUntil || Date.now() < globalLoginThrottle.lockedUntil) {
+        logSecurityEvent('login_locked', `ip_or_global_lock`, req);
         res.writeHead(302, { Location: '/access-denied' });
         return res.end();
       }
 
       const params = new URLSearchParams((await readBody(req)).toString());
-      const username = (params.get('username') || '').trim();
+      const username = cleanText(params.get('username') || '', 60);
       const password = params.get('password') || '';
       const user = db.users.find((u) => u.username === username);
 
@@ -1362,6 +1752,7 @@ const server = http.createServer(async (req, res) => {
           globalLoginThrottle.lockedUntil = Date.now() + 15 * 60 * 1000;
           globalLoginThrottle.count = 0;
         }
+        logSecurityEvent('login_failed', `username=${username}`, req);
         res.writeHead(302, { Location: '/access-denied' });
         return res.end();
       }
@@ -1369,53 +1760,94 @@ const server = http.createServer(async (req, res) => {
       loginAttempts.delete(ip);
       globalLoginThrottle.count = 0;
       const { token } = createSessionToken(user.username, user.tokenVersion || 0);
-      const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+      logSecurityEvent('login_success', `username=${user.username}`, req);
       res.writeHead(302, {
-        'Set-Cookie': `sid=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${secureFlag}`,
+        'Set-Cookie': buildSidCookieHeader(token, req),
         Location: '/manage',
       });
       return res.end();
     }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(renderLogin());
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+      renderLogin()
+    );
   }
 
   if (pathname === '/register') {
     reloadUsersFromDisk();
     if (db.users.length > 0) {
-      res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(renderRegister('Registration is permanently closed. An owner account already exists.', true));
+      logSecurityEvent('register_blocked', 'owner already exists', req);
+      return sendCompressedResponse(
+        req,
+        res,
+        403,
+        { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+        renderRegister('Registration is permanently closed. An owner account already exists.', true)
+      );
     }
     if (!isLocalRequest(req)) {
-      res.writeHead(403, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(renderRegister('Initial owner setup is only allowed from localhost.', true));
+      logSecurityEvent('register_blocked', 'non-localhost setup blocked', req);
+      return sendCompressedResponse(
+        req,
+        res,
+        403,
+        { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+        renderRegister('Initial owner setup is only allowed from localhost.', true)
+      );
     }
     if (req.method === 'POST') {
       const params = new URLSearchParams((await readBody(req)).toString());
-      const username = (params.get('username') || '').trim();
+      const username = cleanText(params.get('username') || '', 60);
       const password = params.get('password') || '';
       const confirm = params.get('confirm') || '';
       if (username.length < 3) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(renderRegister('Login ID must be at least 3 characters.'));
+        return sendCompressedResponse(
+          req,
+          res,
+          200,
+          { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+          renderRegister('Login ID must be at least 3 characters.')
+        );
       }
       if (password.length < 10) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(renderRegister('Password must be at least 10 characters long.'));
+        return sendCompressedResponse(
+          req,
+          res,
+          200,
+          { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+          renderRegister('Password must be at least 10 characters long.')
+        );
       }
       if (password !== confirm) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(renderRegister('Passwords do not match!'));
+        return sendCompressedResponse(
+          req,
+          res,
+          200,
+          { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+          renderRegister('Passwords do not match!')
+        );
       }
       db.users = [{ username, passwordHash: hashPassword(password), role: 'owner', tokenVersion: 0 }];
       saveDb();
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(
+      logSecurityEvent('owner_registered', `username=${username}`, req);
+      return sendCompressedResponse(
+        req,
+        res,
+        200,
+        { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
         renderRegister("Owner account locked &amp; created! Public signup is now closed. <a href='/login' style='color:#ff9000;'>Login here</a>", true)
       );
     }
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(renderRegister());
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+      renderRegister()
+    );
   }
 
   if (pathname === '/logout') {
@@ -1424,10 +1856,10 @@ const server = http.createServer(async (req, res) => {
       if (user) {
         user.tokenVersion = Number(user.tokenVersion || 0) + 1;
         saveDb();
+        logSecurityEvent('logout', `username=${user.username}`, req);
       }
     }
-    const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
-    res.writeHead(302, { 'Set-Cookie': `sid=; HttpOnly; SameSite=Strict; Max-Age=0; Path=/${secureFlag}`, Location: '/login' });
+    res.writeHead(302, { 'Set-Cookie': buildSidCookieHeader('', req, true), Location: '/login' });
     return res.end();
   }
 
@@ -1438,27 +1870,32 @@ const server = http.createServer(async (req, res) => {
     }
     let activeUser = sessionData.username;
     let activeCsrf = sessionData.csrf;
-    let newSetCookie = null;
+    let nextSidToken = sessionData.refreshedToken;
     let msg = '';
     let isError = false;
+    let pendingConfirm = null;
+
     if (req.method === 'POST') {
       const params = new URLSearchParams((await readBody(req)).toString());
-      if (!safeEqualStr(params.get('csrf') || '', sessionData.csrf)) {
+      if (!isSameOriginRequest(req) || !safeEqualStr(params.get('csrf') || '', sessionData.csrf)) {
+        logSecurityEvent('csrf_blocked', 'path=/manage', req);
         res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
         return res.end('Forbidden: Invalid CSRF token');
       }
       if (params.get('saveNote')) {
-        fs.writeFileSync(NOTE_FILE, params.get('noteContent') || '', 'utf8');
+        fs.writeFileSync(NOTE_FILE, cleanText(params.get('noteContent') || '', 4000), 'utf8');
+        logSecurityEvent('note_updated', `by=${activeUser}`, req);
         msg = 'Sidebar note updated!';
       }
       if (params.get('changeCredentials')) {
         reloadUsersFromDisk();
         const user = (db.users || []).find((u) => u.username === sessionData.username);
         const currentPassword = params.get('currentPassword') || '';
-        const newUsername = (params.get('newUsername') || '').trim();
+        const newUsername = cleanText(params.get('newUsername') || '', 40);
         const newPassword = params.get('newPassword') || '';
         const confirmPassword = params.get('confirmPassword') || '';
         if (!user || !verifyPassword(currentPassword, user.passwordHash)) {
+          logSecurityEvent('credentials_change_failed', 'incorrect current password', req);
           msg = 'Current password is incorrect.';
           isError = true;
         } else if (newUsername.length < 3) {
@@ -1476,24 +1913,31 @@ const server = http.createServer(async (req, res) => {
           user.tokenVersion = Number(user.tokenVersion || 0) + 1;
           saveDb();
           const refreshed = createSessionToken(user.username, user.tokenVersion);
-          const secureFlag = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
-          newSetCookie = `sid=${encodeURIComponent(refreshed.token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${secureFlag}`;
+          nextSidToken = refreshed.token;
           activeUser = user.username;
           activeCsrf = refreshed.csrf;
+          logSecurityEvent('credentials_changed', `newUsername=${user.username}`, req);
           msg = 'Login ID & password updated! Other sessions signed out.';
         }
       }
       if (params.get('addExternal')) {
-        const title = (params.get('title') || '').trim();
-        const category = (params.get('category') || 'Featured').trim();
-        const description = (params.get('description') || '').trim();
-        const videoUrl = (params.get('videoUrl') || '').trim();
-        if (title && /^https?:\/\/.+/i.test(videoUrl)) {
+        const title = cleanText(params.get('title') || '', 120);
+        const requestedCat = cleanText(params.get('category') || 'Featured', 40);
+        const category = DEFAULT_CATEGORIES.includes(requestedCat) ? requestedCat : 'Featured';
+        const description = cleanText(params.get('description') || '', 2000);
+        const videoUrl = String(params.get('videoUrl') || '').trim();
+        if (!title || !isValidExternalVideoUrl(videoUrl)) {
+          logSecurityEvent('unsafe_external_url_rejected', `url=${cleanText(videoUrl, 120)}`, req);
+          msg = 'External URL must be a valid public HTTPS .mp4/.webm/.ogg video link.';
+          isError = true;
+        } else {
+          const nextId = db.nextVideoId++;
           db.videos.push({
-            id: db.nextVideoId++,
+            id: nextId,
+            order: nextId,
             title,
             description,
-            filename: path.basename(videoUrl.split('?')[0]) || 'video.mp4',
+            filename: path.basename(new URL(videoUrl).pathname).replace(/[^a-zA-Z0-9._-]/g, '_') || 'video.mp4',
             url: videoUrl,
             category,
             likes: 0,
@@ -1505,6 +1949,7 @@ const server = http.createServer(async (req, res) => {
             uploaded_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
           });
           saveDb();
+          logSecurityEvent('external_video_added', `id=${nextId}`, req);
           msg = 'External video added!';
         }
       }
@@ -1512,42 +1957,72 @@ const server = http.createServer(async (req, res) => {
         const vidId = parseInt(params.get('videoId') || '0', 10);
         const target = db.videos.find((v) => v.id === vidId);
         if (target) {
-          target.title = (params.get('title') || target.title).trim();
-          target.category = (params.get('category') || target.category).trim();
-          target.description = (params.get('description') || '').trim();
+          target.title = cleanText(params.get('title') || target.title, 120) || target.title;
+          const requestedCat = cleanText(params.get('category') || target.category, 40);
+          target.category = DEFAULT_CATEGORIES.includes(requestedCat) ? requestedCat : target.category;
+          target.description = cleanText(params.get('description') || '', 2000);
           saveDb();
+          logSecurityEvent('video_updated', `id=${vidId}`, req);
           msg = 'Video details updated!';
         }
       }
-      if (params.get('delComment') && params.get('videoId')) {
-        const vidId = parseInt(params.get('videoId'), 10);
-        const cmtId = parseInt(params.get('delComment'), 10);
-        const target = db.videos.find((v) => v.id === vidId);
-        if (target) {
+      if (params.get('requestConfirm')) {
+        const intent = String(params.get('intent') || '');
+        const vidId = parseInt(params.get('videoId') || '0', 10);
+        const targetId = String(params.get('targetId') || '');
+        const vid = db.videos.find((v) => v.id === vidId);
+        let summary = '';
+        if (vid && intent === 'deleteVideoId') {
+          summary = `Permanently delete Video #${vid.id} ("${vid.title}") and all of its comments & captions?`;
+        } else if (vid && intent === 'delComment') {
+          const cmt = (vid.comments || []).find((c) => String(c.id) === targetId);
+          if (cmt) summary = `Permanently delete comment by "${cmt.author}" on Video #${vid.id}?`;
+        } else if (vid && intent === 'delCaption') {
+          const cap = (vid.captions || []).find((c) => String(c.id) === targetId);
+          if (cap) summary = `Permanently remove caption "${cap.label}" from Video #${vid.id}?`;
+        }
+        if (summary) {
+          pendingConfirm = {
+            summary,
+            token: createDestructiveConfirmToken(activeUser, activeCsrf, intent, vidId, targetId),
+          };
+        } else {
+          msg = 'Target item no longer exists.';
+          isError = true;
+        }
+      } else if (params.get('executeDestructive')) {
+        reloadUsersFromDisk();
+        const user = (db.users || []).find((u) => u.username === sessionData.username);
+        const confirmData = verifyDestructiveConfirmToken(params.get('confirmToken') || '', activeUser, activeCsrf);
+        const confirmPassword = params.get('confirmPassword') || '';
+        const confirmAck = params.get('confirmAck') === 'yes';
+        if (!confirmData || !confirmAck || !user || !verifyPassword(confirmPassword, user.passwordHash)) {
+          logSecurityEvent('destructive_confirm_failed', `by=${activeUser}`, req);
+          res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+          return res.end('Forbidden: Fresh password confirmation required before destructive action.');
+        }
+        consumedConfirmNonces.add(confirmData.nonce);
+        const target = db.videos.find((v) => v.id === confirmData.vid);
+        if (!target) {
+          msg = 'Target item not found.';
+          isError = true;
+        } else if (confirmData.intent === 'delComment') {
+          const cmtId = parseInt(confirmData.tid, 10);
           target.comments = (target.comments || []).filter((c) => c.id !== cmtId);
           saveDb();
+          logSecurityEvent('destructive_action_executed', `delComment=${cmtId} videoId=${target.id}`, req);
           msg = 'Comment deleted!';
-        }
-      }
-      if (params.get('delCaption') && params.get('videoId')) {
-        const vidId = parseInt(params.get('videoId'), 10);
-        const delCapId = params.get('delCaption');
-        const target = db.videos.find((v) => v.id === vidId);
-        if (target) {
-          const cap = (target.captions || []).find((c) => c.id === delCapId);
+        } else if (confirmData.intent === 'delCaption') {
+          const cap = (target.captions || []).find((c) => c.id === confirmData.tid);
           if (cap && cap.file) {
             const capFilePath = path.join(USER_CAPTIONS_DIR, path.basename(cap.file));
             if (fs.existsSync(capFilePath)) fs.unlinkSync(capFilePath);
           }
-          target.captions = (target.captions || []).filter((c) => c.id !== delCapId);
+          target.captions = (target.captions || []).filter((c) => c.id !== confirmData.tid);
           saveDb();
+          logSecurityEvent('destructive_action_executed', `delCaption=${confirmData.tid} videoId=${target.id}`, req);
           msg = 'Caption track removed!';
-        }
-      }
-      if (params.get('deleteVideoId')) {
-        const delId = parseInt(params.get('deleteVideoId'), 10);
-        const target = db.videos.find((v) => v.id === delId);
-        if (target) {
+        } else if (confirmData.intent === 'deleteVideoId') {
           const filePath = path.join(UPLOADS_DIR, path.basename(target.filename));
           if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
           for (const cap of target.captions || []) {
@@ -1556,16 +2031,28 @@ const server = http.createServer(async (req, res) => {
               if (fs.existsSync(capFilePath)) fs.unlinkSync(capFilePath);
             }
           }
-          db.videos = db.videos.filter((v) => v.id !== delId);
+          db.videos = db.videos.filter((v) => v.id !== target.id);
           saveDb();
+          logSecurityEvent('destructive_action_executed', `deleteVideoId=${target.id}`, req);
           msg = 'Video deleted successfully!';
         }
+      } else if (params.get('deleteVideoId') || params.get('delComment') || params.get('delCaption')) {
+        logSecurityEvent('destructive_confirm_failed', 'direct_delete_without_confirm_rejected', req);
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('Forbidden: Fresh confirmation required.');
       }
     }
-    const manageHeaders = { 'Content-Type': 'text/html; charset=utf-8' };
-    if (newSetCookie) manageHeaders['Set-Cookie'] = newSetCookie;
-    res.writeHead(200, manageHeaders);
-    return res.end(renderManage(activeUser, msg, activeCsrf, isError));
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Set-Cookie': buildSidCookieHeader(nextSidToken, req),
+      },
+      renderManage(activeUser, msg, activeCsrf, isError, pendingConfirm)
+    );
   }
 
   res.writeHead(404);

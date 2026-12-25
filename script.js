@@ -222,8 +222,12 @@ document.querySelectorAll(".video-card").forEach((card) => {
   }
 
   if (searchInput) {
+    let searchTimer = null;
     searchInput.addEventListener("input", () => {
-      renderTranscriptList(transcriptCues, searchInput.value);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        renderTranscriptList(transcriptCues, searchInput.value);
+      }, 60);
     });
   }
 
@@ -280,10 +284,37 @@ function updateReactionButtons(id, likes, unlikes, liked, disliked) {
   });
 }
 
-// Unique per-user Like handler
+const reactionInFlight = new Set();
+
+function readReactionState(id) {
+  const likeBtn = document.querySelector('.like-btn[data-id="' + id + '"]');
+  const unlikeBtn = document.querySelector('.unlike-btn[data-id="' + id + '"]');
+  const likesEl = document.querySelector(".likes-count-" + id);
+  const unlikesEl = document.querySelector(".unlikes-count-" + id);
+  return {
+    likes: likesEl ? parseInt(likesEl.innerText, 10) || 0 : 0,
+    unlikes: unlikesEl ? parseInt(unlikesEl.innerText, 10) || 0 : 0,
+    liked: likeBtn ? likeBtn.classList.contains("is-liked") : false,
+    disliked: unlikeBtn ? unlikeBtn.classList.contains("is-disliked") : false,
+  };
+}
+
+// Unique per-user Like handler with instant optimistic feedback (< 16ms)
 document.querySelectorAll(".like-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     const id = btn.dataset.id;
+    if (reactionInFlight.has(id)) return;
+    const prev = readReactionState(id);
+    if (!prev.liked) {
+      updateReactionButtons(
+        id,
+        prev.likes + 1,
+        prev.disliked ? Math.max(0, prev.unlikes - 1) : prev.unlikes,
+        true,
+        false
+      );
+    }
+    reactionInFlight.add(id);
     fetch("/api/like", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -291,17 +322,33 @@ document.querySelectorAll(".like-btn").forEach((btn) => {
     })
       .then((res) => res.json())
       .then((data) => {
-        if (data.success) {
+        if (data && data.success) {
           updateReactionButtons(id, data.likes, data.unlikes, data.liked, data.disliked);
+        } else {
+          updateReactionButtons(id, prev.likes, prev.unlikes, prev.liked, prev.disliked);
         }
+      })
+      .catch(() => {
+        updateReactionButtons(id, prev.likes, prev.unlikes, prev.liked, prev.disliked);
+      })
+      .finally(() => {
+        reactionInFlight.delete(id);
       });
   });
 });
 
-// Unlike handler (undoes a like if liked, otherwise registers 1 unique unlike/dislike per user)
+// Unlike handler with instant optimistic feedback (< 16ms)
 document.querySelectorAll(".unlike-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     const id = btn.dataset.id;
+    if (reactionInFlight.has(id)) return;
+    const prev = readReactionState(id);
+    if (prev.liked) {
+      updateReactionButtons(id, Math.max(0, prev.likes - 1), prev.unlikes, false, false);
+    } else if (!prev.disliked) {
+      updateReactionButtons(id, prev.likes, prev.unlikes + 1, false, true);
+    }
+    reactionInFlight.add(id);
     fetch("/api/unlike", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -309,9 +356,17 @@ document.querySelectorAll(".unlike-btn").forEach((btn) => {
     })
       .then((res) => res.json())
       .then((data) => {
-        if (data.success) {
+        if (data && data.success) {
           updateReactionButtons(id, data.likes, data.unlikes, data.liked, data.disliked);
+        } else {
+          updateReactionButtons(id, prev.likes, prev.unlikes, prev.liked, prev.disliked);
         }
+      })
+      .catch(() => {
+        updateReactionButtons(id, prev.likes, prev.unlikes, prev.liked, prev.disliked);
+      })
+      .finally(() => {
+        reactionInFlight.delete(id);
       });
   });
 });
@@ -323,9 +378,16 @@ document.querySelectorAll(".comment-form").forEach((form) => {
     const videoId = Number(form.dataset.id);
     const authorInput = form.querySelector('input[name="author"]');
     const textInput = form.querySelector('textarea[name="text"]');
+    const submitBtn = form.querySelector('button[type="submit"]');
     const author = authorInput.value.trim() || "Anonymous";
     const text = textInput.value.trim();
     if (!text) return;
+
+    const origBtnText = submitBtn ? submitBtn.textContent : "Post Comment";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Posting...";
+    }
 
     fetch("/api/comments", {
       method: "POST",
@@ -334,7 +396,7 @@ document.querySelectorAll(".comment-form").forEach((form) => {
     })
       .then((res) => res.json())
       .then((data) => {
-        if (data.success) {
+        if (data && data.success) {
           document.querySelectorAll(".comments-list-" + videoId).forEach((list) => {
             const empty = list.querySelector(".comment-empty");
             if (empty) empty.remove();
@@ -360,6 +422,12 @@ document.querySelectorAll(".comment-form").forEach((form) => {
           });
 
           textInput.value = "";
+        }
+      })
+      .finally(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
         }
       });
   });
