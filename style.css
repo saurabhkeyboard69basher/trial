@@ -348,6 +348,135 @@ main {
   margin-top: 2px;
 }
 
+/* Captions Overlay & Selectable Transcript Panel */
+.caption-overlay {
+  position: absolute;
+  left: 50%;
+  bottom: 46px;
+  transform: translateX(-50%);
+  max-width: 90%;
+  background: rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 5px 10px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+  white-space: pre-line;
+  border: 1px solid rgba(255, 144, 0, 0.45);
+}
+
+.transcript-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #181818;
+  border-bottom: 1px solid #242424;
+}
+
+.caption-select {
+  flex: 1;
+  background: #252525;
+  color: #ffffff;
+  border: 1px solid #363636;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 0;
+  outline: none;
+}
+
+.caption-select:focus {
+  border-color: #ff9000;
+}
+
+.transcript-toggle-btn {
+  background: #252525;
+  color: #ff9000;
+  border: 1px solid #363636;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.transcript-toggle-btn:hover,
+.transcript-toggle-btn.active {
+  background: #ff9000;
+  color: #000000;
+  border-color: #ff9000;
+}
+
+.transcript-panel {
+  background: #141414;
+  border-bottom: 1px solid #242424;
+  padding: 10px 12px;
+}
+
+.transcript-search {
+  width: 100%;
+  background: #252525;
+  color: #ffffff;
+  border: 1px solid #363636;
+  padding: 6px 10px;
+  font-size: 12px;
+  margin-bottom: 8px;
+  outline: none;
+}
+
+.transcript-search:focus {
+  border-color: #ff9000;
+}
+
+.transcript-list {
+  max-height: 190px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transcript-cue {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px;
+  text-align: left;
+  background: #1b1b1b;
+  color: #d1d5db;
+  border: 1px solid #262626;
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.transcript-cue:hover {
+  background: #252525;
+  color: #ffffff;
+}
+
+.transcript-cue.active {
+  border-color: #ff9000;
+  background: #261b08;
+  color: #ffffff;
+}
+
+.transcript-cue .cue-time {
+  color: #ff9000;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.transcript-empty {
+  color: #94a3b8;
+  font-size: 12px;
+  font-style: italic;
+}
+
 /* Like & Unlike Controls */
 .reaction-bar {
   display: grid;

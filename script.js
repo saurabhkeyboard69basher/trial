@@ -9,6 +9,209 @@ document.querySelectorAll(".video-media-box video").forEach((video) => {
   if (video.readyState >= 1) syncAspectRatio();
 });
 
+// WebVTT parser & cache for selectable captions + interactive transcript
+const vttCache = new Map();
+
+function parseVttTime(ts) {
+  const parts = ts.trim().replace(",", ".").split(":");
+  if (parts.length === 3) {
+    return Number(parts[0]) * 3600 + Number(parts[1]) * 60 + parseFloat(parts[2]);
+  }
+  if (parts.length === 2) {
+    return Number(parts[0]) * 60 + parseFloat(parts[1]);
+  }
+  return 0;
+}
+
+function formatCueTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function parseVtt(raw) {
+  const clean = raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
+  const blocks = clean.split(/\n{2,}/);
+  const cues = [];
+  for (const block of blocks) {
+    const lines = block.split("\n");
+    const timingIdx = lines.findIndex((l) => l.includes("-->"));
+    if (timingIdx === -1) continue;
+    const [startRaw, endRaw] = lines[timingIdx].split("-->");
+    const start = parseVttTime(startRaw);
+    const end = parseVttTime((endRaw || "").trim().split(/\s+/)[0]);
+    const text = lines.slice(timingIdx + 1).join("\n").trim();
+    if (text) cues.push({ start, end, text });
+  }
+  return cues;
+}
+
+async function loadVttCues(url) {
+  if (!url) return [];
+  if (vttCache.has(url)) return vttCache.get(url);
+  const res = await fetch(url);
+  if (!res.ok) return [];
+  const cues = parseVtt(await res.text());
+  vttCache.set(url, cues);
+  return cues;
+}
+
+document.querySelectorAll(".video-card").forEach((card) => {
+  const video = card.querySelector("video");
+  const overlay = card.querySelector(".caption-overlay");
+  const select = card.querySelector(".caption-select");
+  const toggleBtn = card.querySelector(".transcript-toggle-btn");
+  const panel = card.querySelector(".transcript-panel");
+  const searchInput = card.querySelector(".transcript-search");
+  const listEl = card.querySelector(".transcript-list");
+  if (!video || !select) return;
+
+  let activeCues = [];
+  let captionsEnabled = false;
+  let transcriptCues = [];
+  let activeIndex = -1;
+
+  function renderTranscriptList(cues, filterText = "") {
+    if (!listEl) return;
+    const q = filterText.trim().toLowerCase();
+    const filtered = cues
+      .map((c, idx) => ({ ...c, idx }))
+      .filter((c) => !q || c.text.toLowerCase().includes(q));
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<p class="transcript-empty">No matching transcript lines.</p>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const cue of filtered) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "transcript-cue" + (cue.idx === activeIndex ? " active" : "");
+      btn.dataset.idx = String(cue.idx);
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "cue-time";
+      timeSpan.textContent = formatCueTime(cue.start);
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = cue.text;
+
+      btn.appendChild(timeSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", () => {
+        video.currentTime = cue.start + 0.01;
+        video.play();
+      });
+      frag.appendChild(btn);
+    }
+    listEl.innerHTML = "";
+    listEl.appendChild(frag);
+  }
+
+  async function selectTrack(url) {
+    if (!url) {
+      captionsEnabled = false;
+      activeCues = [];
+      if (overlay) {
+        overlay.textContent = "";
+        overlay.hidden = true;
+      }
+      // Keep default transcript loaded from first available option if panel is opened
+      const firstTrack = Array.from(select.options).find((o) => o.value);
+      if (firstTrack && transcriptCues.length === 0) {
+        transcriptCues = await loadVttCues(firstTrack.value);
+        renderTranscriptList(transcriptCues, searchInput ? searchInput.value : "");
+      }
+      return;
+    }
+
+    captionsEnabled = true;
+    const cues = await loadVttCues(url);
+    activeCues = cues;
+    transcriptCues = cues;
+    renderTranscriptList(transcriptCues, searchInput ? searchInput.value : "");
+    syncPlaybackCue();
+  }
+
+  function syncPlaybackCue() {
+    const t = video.currentTime;
+    const cuesToSearch = captionsEnabled ? activeCues : transcriptCues;
+    const idx = cuesToSearch.findIndex((c) => t >= c.start && t <= c.end);
+
+    if (overlay) {
+      if (captionsEnabled && idx !== -1) {
+        overlay.textContent = cuesToSearch[idx].text;
+        overlay.hidden = false;
+      } else {
+        overlay.textContent = "";
+        overlay.hidden = true;
+      }
+    }
+
+    if (idx !== activeIndex) {
+      activeIndex = idx;
+      if (listEl) {
+        listEl.querySelectorAll(".transcript-cue.active").forEach((el) => el.classList.remove("active"));
+        if (idx !== -1) {
+          const activeBtn = listEl.querySelector(`.transcript-cue[data-idx="${idx}"]`);
+          if (activeBtn) {
+            activeBtn.classList.add("active");
+            if (panel && !panel.hidden) {
+              activeBtn.scrollIntoView({ block: "nearest" });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  select.addEventListener("change", () => {
+    selectTrack(select.value);
+  });
+
+  if (toggleBtn && panel) {
+    toggleBtn.addEventListener("click", async () => {
+      const opening = panel.hidden;
+      panel.hidden = !opening;
+      toggleBtn.classList.toggle("active", opening);
+      if (opening && transcriptCues.length === 0) {
+        const trackUrl = select.value || (Array.from(select.options).find((o) => o.value) || {}).value;
+        if (trackUrl) {
+          transcriptCues = await loadVttCues(trackUrl);
+          renderTranscriptList(transcriptCues, searchInput ? searchInput.value : "");
+          syncPlaybackCue();
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      renderTranscriptList(transcriptCues, searchInput.value);
+    });
+  }
+
+  video.addEventListener("timeupdate", syncPlaybackCue);
+  video.addEventListener("seeked", syncPlaybackCue);
+
+  // Initialize transcript immediately if panel starts visible (e.g., on /watch page)
+  if (panel && !panel.hidden) {
+    const trackUrl = select.value || (Array.from(select.options).find((o) => o.value) || {}).value;
+    if (trackUrl) {
+      loadVttCues(trackUrl).then((cues) => {
+        transcriptCues = cues;
+        renderTranscriptList(transcriptCues);
+      });
+    }
+  }
+});
+
 function updateReactionButtons(id, likes, unlikes, liked, disliked) {
   document.querySelectorAll(".likes-count-" + id).forEach((el) => {
     el.innerText = likes;

@@ -1,0 +1,4818 @@
+WEBVTT
+
+. --> .
+A lunch stall needs one
+number before the first
+
+. --> .
+customer arrives. How many
+meals should it prepare?
+
+. --> .
+Two shopkeepers have the same average.
+
+. --> .
+One can still lose far
+more sales than the other.
+
+. --> .
+A city wakes up. Two shopkeepers have
+to decide how many lunches to make.
+
+. --> .
+Both expect ten orders. Should they
+prepare exactly the same amount?
+
+. --> .
+Watch how much the daily demand moves
+around ten. That will change the decision.
+
+. --> .
+Before opening, Mira and Dev each pack
+ten lunches. Who will run out first?
+
+. --> .
+On a busy day Mira needs eleven
+lunches. Dev might need eighteen.
+
+. --> .
+One extra lunch covers Mira’s peak. Dev
+would still be seven short with eleven.
+
+. --> .
+Imagine two shops with
+the same average sales.
+
+. --> .
+One sells nearly the same amount each week,
+
+. --> .
+the other swings from
+quiet weeks to huge spikes.
+
+. --> .
+Same average, very different businesses.
+Descriptive statistics turns raw numbers
+
+. --> .
+into visual and numerical stories.
+Our job is to analyse data honestly,
+
+. --> .
+not manipulate it.
+
+. --> .
+At the first shop, nine to
+eleven orders come in each day.
+
+. --> .
+At the second, demand jumps from two
+lunches to eighteen. Both average ten.
+
+. --> .
+Flexible stock helps the
+second shop respond to
+
+. --> .
+busy days without wasting
+as much on slow ones.
+
+. --> .
+Statistics can mean a numerical fact,
+such as an average or percentage,
+
+. --> .
+or the process of collecting, analysing,
+presenting and interpreting data.
+
+. --> .
+It is a science because principles
+matter, and an art because the
+
+. --> .
+analyst chooses how to communicate.
+Finance tracks performance,
+
+. --> .
+economics informs policy. Marketing
+and production improve sales, cost and
+
+. --> .
+efficiency. Information
+systems monitor reliability.
+
+. --> .
+Methods of organising, summarising and
+presenting data in an informative way.
+
+. --> .
+Start with a question. A statistic only
+helps if it answers that question.
+
+. --> .
+Data are facts and figures. A
+dataset is the full collection for
+
+. --> .
+a study. In Manjula Nayak’s Bengaluru
+household survey, each household is an
+
+. --> .
+element. Family size, location, ownership,
+annual incomes, monthly housing payments,
+
+. --> .
+utilities, other debt and
+satisfaction are variables.
+
+. --> .
+All measurements for one
+household form an observation.
+
+. --> .
+Household one's first
+income is seventeen lakhs,
+
+. --> .
+that cell alone is not
+the full observation.
+
+. --> .
+A variable is a characteristic of
+interest. An observation records its value
+
+. --> .
+for one element. A row can hold several
+measurements for the same person or order.
+
+. --> .
+A receipt records a single
+order. Its columns describe
+
+. --> .
+that order, including a
+code, time and amount.
+
+. --> .
+A code like 104 identifies something.
+
+. --> .
+Doubling the code tells us
+nothing about the order.
+
+. --> .
+Keep each row intact.
+Sorting just the amount
+
+. --> .
+column could attach a
+price to the wrong shop.
+
+. --> .
+Mira hands over receipt 104. Which
+number should go into the sales total?
+
+. --> .
+The receipt number identifies the order.
+The clock records when it happened.
+
+. --> .
+Only the ₹120 payment belongs in
+revenue. One order becomes one row.
+
+. --> .
+A receipt has several fields. Track its
+time and amount onto one set of axes.
+
+. --> .
+The first point records ₹120 at 09:30.
+Watch the two guides follow the next sale.
+
+. --> .
+These extra orders are illustrative. A dot
+represents a payment, not a running total.
+
+. --> .
+Here is the Tumkur rent example.
+Seven rows and ten columns display
+
+. --> .
+seventy monthly rents. Are there ten
+variables and seven observations?
+
+. --> .
+No! Every cell is one
+household’s monthly rent.
+
+. --> .
+There are seventy elements, seventy
+observations and just one variable.
+
+. --> .
+Always ask what each value represents
+instead of relying on spreadsheet layout.
+
+. --> .
+A population is the group of all items of
+interest to a statistics practitioner. A
+
+. --> .
+sample is a subset of that group. State
+the place and time. A survey of shoppers
+
+. --> .
+today cannot speak for every year.
+
+. --> .
+We use data from a sample to draw
+conclusions about the population it came
+
+. --> .
+from. The statistic can vary from sample
+to sample. The parameter is fixed for this
+
+. --> .
+population.
+
+. --> .
+Imagine a street with a hundred shops.
+
+. --> .
+We want the average sales of all one
+hundred.
+
+. --> .
+That fixed, usually unknown number is a
+population parameter.
+
+. --> .
+We survey ten shops. Their average, twelve
+thousand rupees, is a
+
+. --> .
+sample statistic. Choose ten different
+shops, and
+
+. --> .
+the estimate may change.
+
+. --> .
+Qualitative data classify attributes.
+Their labels can be words or numeric
+
+. --> .
+codes, and can be nominal or ordinal.
+
+. --> .
+Quantitative data measure numerical
+magnitudes. They are interval or ratio.
+
+. --> .
+The scale guides which charts
+and computations make sense.
+
+. --> .
+A number printed in a table is
+not automatically quantitative.
+
+. --> .
+Categories identify kinds of things.
+Quantitative values measure amounts or
+
+. --> .
+count items. A numeric identifier is still
+a label. Averaging postal codes has no
+
+. --> .
+useful meaning.
+
+. --> .
+Eight and nine gigabytes are measured
+capacities.
+
+. --> .
+The extra gigabyte is a real difference.
+
+. --> .
+Sixteen gigabytes is twice eight.
+
+. --> .
+Capacity is quantitative, on a ratio
+scale.
+
+. --> .
+If a survey records only basic, standard
+and premium tiers, the
+
+. --> .
+categories are ordinal. Brand names have
+no ranking,
+
+. --> .
+so they are nominal.
+
+. --> .
+Customer type is a label. A satisfaction
+rating adds an order to those labels.
+
+. --> .
+A daily order count
+changes by whole numbers.
+
+. --> .
+An elapsed time can take
+any value in a range.
+
+. --> .
+Rounding the timer to the
+nearest minute changes precision.
+
+. --> .
+The underlying duration
+is still continuous.
+
+. --> .
+For Manjula’s survey, southwest,
+northwest, northeast and southeast may be
+
+. --> .
+coded one, two, three and four. These
+are equivalent labels, not ranks.
+
+. --> .
+Ownership is also nominal, with
+zero for renting and one for owning.
+
+. --> .
+We cannot say one neighbourhood is
+four times another, or ownership is
+
+. --> .
+inherently better because its code is one.
+
+. --> .
+Satisfaction is different. Extremely
+dissatisfied, dissatisfied, neutral,
+
+. --> .
+satisfied and extremely
+satisfied have a natural order.
+
+. --> .
+The same levels can be
+coded from one through five.
+
+. --> .
+Both forms are qualitative ordinal.
+Five is higher than one, but it
+
+. --> .
+need not represent five
+times as much satisfaction.
+
+. --> .
+Nominal categories have no inherent order.
+Ordinal categories can be ranked, but the
+
+. --> .
+gaps need not be equal. For ranks, compare
+positions. A rating of four need not be
+
+. --> .
+twice as positive as two.
+
+. --> .
+On an interval scale, differences are
+meaningful but the zero is arbitrary.
+
+. --> .
+Two AM to four AM is two hours,
+
+. --> .
+four AM is not twice two AM.
+
+. --> .
+Thirty Celsius is twenty degrees
+above ten Celsius, not three times as
+
+. --> .
+hot. On a ratio scale, zero has
+meaning and ratios make sense:
+
+. --> .
+two lakh profit is twice one lakh,
+zero profit is break-even, and
+
+. --> .
+forty years is twice twenty.
+
+. --> .
+Both scales rank values,
+and equal steps represent
+
+. --> .
+equal changes. Celsius can go below zero.
+
+. --> .
+Zero Celsius is a reference point.
+
+. --> .
+Twenty degrees Celsius is
+ten degrees warmer than ten.
+
+. --> .
+An empty jug has zero litres.
+Four litres is twice two.
+
+. --> .
+Ratios of volume have a physical meaning.
+
+. --> .
+Both have equal units. An interval scale
+has an arbitrary origin. A ratio scale has
+
+. --> .
+a meaningful zero. Zero Celsius is a
+reference temperature. Zero litres means
+
+. --> .
+no volume.
+
+. --> .
+At zero degrees Celsius, pure water
+freezes at ordinary pressure.
+
+. --> .
+The thermometer still measures
+temperature.
+
+. --> .
+Shift to Fahrenheit and the same point
+reads thirty two.
+
+. --> .
+An empty measuring jug holds zero litres
+of water.
+
+. --> .
+Now pour two litres, then double that
+amount to four.
+
+. --> .
+Twice as much has a physical meaning here.
+
+. --> .
+On an interval scale, subtract readings.
+
+. --> .
+Twenty degrees Celsius is ten degrees
+warmer than ten.
+
+. --> .
+It does not mean twice as hot.
+
+. --> .
+On a ratio scale, both differences and
+ratios make sense.
+
+. --> .
+Four litres is two litres more than two,
+and exactly twice the volume.
+
+. --> .
+Our first case begins at the Indian
+Institute of Information
+
+. --> .
+Technology in Dharwad, Karnataka.
+
+. --> .
+Picture the graduating class leaving
+campus.
+
+. --> .
+Which starting salary is typical?
+
+. --> .
+Which students report greater
+satisfaction?
+
+. --> .
+For each graduate, keep pay and
+satisfaction together in one row.
+
+. --> .
+Jyothi Hegde surveys over one hundred
+alumni to study starting salary and
+
+. --> .
+satisfaction. Gender is text
+nominal. Domicile is numeric nominal.
+
+. --> .
+Ratings are numeric ordinal,
+satisfaction labels text ordinal.
+
+. --> .
+Age, work experience and salary are ratio.
+
+. --> .
+The course treats overall
+zero-to-one-hundred test score as ratio
+
+. --> .
+here, while adjusted core and
+elective GPA from two to ten are
+
+. --> .
+interval. Check the meaning of
+the score, not merely its minimum.
+
+. --> .
+On our illustrated street, the bank
+records one customer per row.
+
+. --> .
+It wants to understand monthly card
+spending.
+
+. --> .
+Across the road, a sweet shop tracks sales
+by store and week.
+
+. --> .
+The unit has changed. Counting customers
+and counting store weeks
+
+. --> .
+answer different questions.
+
+. --> .
+Hanumanthappa has fifty-five customers in
+Mangaluru. Annual income in lakhs, number
+
+. --> .
+of people in a household, and
+monthly card charges in rupees are
+
+. --> .
+all numeric quantitative ratio variables:
+zero is meaningful and comparing multiples
+
+. --> .
+is sensible. This lets the analyst
+describe spending and later study
+
+. --> .
+relationships.
+
+. --> .
+A bank checks 300 past loans. A
+score of 650 is the proposed cutoff.
+
+. --> .
+Of those borrowers, 220 repaid and 80
+defaulted. Is that enough to test the rule?
+
+. --> .
+We also need their scores. Count defaults
+above the cutoff and repayments below it.
+
+. --> .
+The score is the predictor. Repayment or
+default is the observed
+
+. --> .
+outcome. Suppose the rule accepts scores
+of six fifty or higher.
+
+. --> .
+An accepted borrower can still default.
+
+. --> .
+A borrower below the cutoff might have
+repaid.
+
+. --> .
+We need the four joint counts to measure
+both errors.
+
+. --> .
+The totals, two hundred twenty and eighty,
+cannot
+
+. --> .
+tell us those counts.
+
+. --> .
+Basavaraja collects thirty-six
+shopping responses in Ballari.
+
+. --> .
+Brand and operating system
+are nominal text labels,
+
+. --> .
+a later Windows version
+is not necessarily better.
+
+. --> .
+Price and the zero-to-one-hundred
+satisfaction score are treated as ratio in
+
+. --> .
+the course. RAM and disk capacity
+are treated here as ordered product
+
+. --> .
+tiers, hence numeric ordinal. Actual
+storage quantity measured numerically is
+
+. --> .
+ratio.
+
+. --> .
+A specification sheet records actual
+gigabytes.
+
+. --> .
+A customer survey may turn those numbers
+into product tiers.
+
+. --> .
+Check how the variable was recorded.
+
+. --> .
+Capacity in gigabytes is quantitative and
+ratio.
+
+. --> .
+A rank is ordinal. A model number used
+only
+
+. --> .
+for identification is nominal.
+
+. --> .
+Umesh Kamath studies weekly Nandini
+sweet sales at South Indian stores.
+
+. --> .
+Date is interval. Units sold
+and retail price are ratio,
+
+. --> .
+store name is text nominal. Coupons,
+special displays and in-store sampling are
+
+. --> .
+numeric nominal zero-one codes,
+indicating whether a promotion was used.
+
+. --> .
+The aim is to learn which strategy
+is associated with stronger sales.
+
+. --> .
+Vijay Gowda analyses thirty apartments
+in Jayalakshmipuram, Mysuru.
+
+. --> .
+Bathrooms, bedrooms, square footage
+and selling price are ratio variables.
+
+. --> .
+Premium locality near schools or
+transport, gated complex and amenities
+
+. --> .
+such as parks or backup power
+are numeric nominal yes-no flags.
+
+. --> .
+These variables may help
+compare similar properties.
+
+. --> .
+Cross-sectional data are collected
+at approximately one point in time:
+
+. --> .
+for example, Karnataka districts’
+housing permits in November.
+
+. --> .
+Time-series data follow measurements
+through time, such as permits each month
+
+. --> .
+for thirty-six months. The Bengaluru
+households, alumni even if they graduated
+
+. --> .
+in different years, credit-card customers,
+Croma respondents and Mysuru apartments
+
+. --> .
+are cross-sectional. Nandini’s repeated
+weekly store records are time-series data.
+
+. --> .
+A comparison across five outlets
+in March gives a cross section.
+
+. --> .
+Follow one outlet month by month instead.
+
+. --> .
+Now the order of the
+dates carries information.
+
+. --> .
+Following every outlet through each month
+
+. --> .
+creates panel data.
+Preserve both identifiers.
+
+. --> .
+A cross section compares units at one
+point in time. A time series follows a
+
+. --> .
+quantity across ordered dates. Sorting by
+sales would destroy the pattern over time.
+
+. --> .
+Keep the dates attached.
+
+. --> .
+Freeze the clock and check three shops.
+
+. --> .
+Each shop contributes one
+observation to a cross section.
+
+. --> .
+Now keep one shop in view
+and return over three days.
+
+. --> .
+Those observations form a time series.
+
+. --> .
+A basket costs one thousand dollars in the
+
+. --> .
+base period. Set the index to one hundred.
+
+. --> .
+The same basket now costs one
+thousand ten, then one thousand fifty.
+
+. --> .
+The indices are one hundred
+one and one hundred five.
+
+. --> .
+That last rise is four index
+points. Divide by the earlier
+
+. --> .
+index to find the percentage
+rise, about three point nine six.
+
+. --> .
+Keep the goods and quantities fixed.
+
+. --> .
+The base basket costs a thousand dollars.
+
+. --> .
+Divide each new cost by that base and
+multiply by one hundred.
+
+. --> .
+January gives one hundred one.
+
+. --> .
+February gives one hundred five.
+
+. --> .
+Now compare February with January.
+
+. --> .
+Four index points, divided by January's
+one hundred one, gives about
+
+. --> .
+three point nine six percent.
+
+. --> .
+From the original base, the increase was
+five percent.
+
+. --> .
+Tara prices the same basket each year.
+The first bill is exactly $1,000.
+
+. --> .
+Next it costs $1,010, then $1,050. Divide
+by the base price and multiply by 100.
+
+. --> .
+The index rose four points from 101. The
+percentage change uses 101 as its base.
+
+. --> .
+First use existing sources, such as
+company operating, personnel and finance
+
+. --> .
+records, census data or specialised
+providers like Bloomberg and Nielsen.
+
+. --> .
+If the required data are missing, an
+observational study records naturally
+
+. --> .
+occurring events, like store
+choices or staff attrition.
+
+. --> .
+An experiment controls conditions and
+predefined measurements, as in a clinical
+
+. --> .
+trial. Controlled assignment helps
+investigate cause and effect,
+
+. --> .
+observation alone cannot establish it.
+
+. --> .
+Interviewing people who
+walk past the first shop
+
+. --> .
+is convenient. It leaves
+some customers out.
+
+. --> .
+Choose from the full
+customer list at random.
+
+. --> .
+Contact selected people at different times.
+
+. --> .
+Suppose we ask only customers
+who visit before noon.
+
+. --> .
+The afternoon crowd has
+no chance to respond.
+
+. --> .
+Randomly sample within each shift.
+
+. --> .
+Use each shift’s share of all
+visits when combining results.
+
+. --> .
+Coverage, nonresponse and how a question
+is worded can all distort the estimate.
+
+. --> .
+An observational study records what
+happens. In an experiment the investigator
+
+. --> .
+assigns treatments. Random selection helps
+representation. Random assignment helps
+
+. --> .
+compare treatments.
+
+. --> .
+Dev interviews morning customers about
+a later closing time. Who is missing?
+
+. --> .
+Sixty people came in the morning and forty
+later. Sample one in ten from each shift.
+
+. --> .
+Choose six and four at random. Even a long
+morning survey would miss the later crowd.
+
+. --> .
+Now visualise Jyothi’s satisfaction
+ratings for one hundred and three
+
+. --> .
+respondents: seventy-two men and
+thirty-one women. Five non-overlapping
+
+. --> .
+categories make a frequency distribution.
+Men, from very satisfied to not at
+
+. --> .
+all satisfied, count seventeen,
+twenty-two, twenty-two, nine, two.
+
+. --> .
+Women count nine, four, six, seven, five.
+
+. --> .
+The combined counts are twenty-six,
+twenty-six, twenty-eight, sixteen and
+
+. --> .
+seven.
+
+. --> .
+A frequency distribution lists the
+categories or classes and the number of
+
+. --> .
+observations in each. Use categories that
+cover the data without overlap. Each case
+
+. --> .
+should enter exactly once.
+
+. --> .
+For one rating, seventeen
+of seventy-two men
+
+. --> .
+and nine of thirty-one
+women say very satisfied.
+
+. --> .
+The counts favour men.
+Within each group the shares
+
+. --> .
+are about twenty-four
+and twenty-nine percent.
+
+. --> .
+Multiply each share by
+one hundred. Each group's
+
+. --> .
+percentages add to one
+hundred before rounding.
+
+. --> .
+A class’s share of all observations in the
+chosen group is its relative frequency. In
+
+. --> .
+a two-way table specify the denominator. A
+row percentage and a column percentage can
+
+. --> .
+differ.
+
+. --> .
+Place the five satisfaction categories
+on the horizontal axis, and the number
+
+. --> .
+of respondents vertically. Each rectangle
+grows in proportion to its count.
+
+. --> .
+Neutral has the largest
+pooled count, twenty-eight,
+
+. --> .
+not at all satisfied
+has the smallest, seven.
+
+. --> .
+We can also make separate
+charts for men and women.
+
+. --> .
+The gaps between bars show that
+these are discrete categories.
+
+. --> .
+Counts alone can mislead when
+groups have different sizes.
+
+. --> .
+Divide the class count by
+the total for that group.
+
+. --> .
+For very satisfied men, seventeen
+divided by seventy-two is zero point two
+
+. --> .
+three six, about twenty-four percent.
+For women, nine divided by thirty-one is
+
+. --> .
+zero point two nine zero,
+about twenty-nine percent.
+
+. --> .
+Multiply relative frequency by one
+hundred to get percent frequency.
+
+. --> .
+Each complete distribution totals
+one, or one hundred percent.
+
+. --> .
+A full circle is three
+hundred and sixty degrees.
+
+. --> .
+The very satisfied men's rounded
+twenty-four percent corresponds to about
+
+. --> .
+eighty-six point four degrees. Using the
+unrounded seventeen over seventy-two gives
+
+. --> .
+eighty-five degrees. Each other
+sector is proportional to its count.
+
+. --> .
+Pie labels can show counts, proportions
+or percentages, but bars usually make
+
+. --> .
+comparisons easier. Use clear,
+restrained colours and legends.
+
+. --> .
+Two categories have counts
+twenty-six and twenty-eight.
+
+. --> .
+Try to see that difference
+in these sectors.
+
+. --> .
+Keep the numbers fixed
+and straighten the sectors
+
+. --> .
+into bars. Their tops
+are now easy to compare.
+
+. --> .
+Use a pie for a simple
+breakdown of one whole.
+
+. --> .
+Prefer bars for a close
+comparison or a ranking.
+
+. --> .
+Now compare gender and satisfaction
+together. A side-by-side bar chart groups
+
+. --> .
+two bars by satisfaction level. We
+can reverse the grouping and place
+
+. --> .
+men and women on the horizontal
+axis with five bars each.
+
+. --> .
+Neither is universally better: choose
+based on whether you want to compare
+
+. --> .
+genders within each category, or
+satisfaction within each gender.
+
+. --> .
+Place the five ratings side by side.
+
+. --> .
+Within each pair, compare
+counts for men and women.
+
+. --> .
+Now stack the colours by
+group. The heights show
+
+. --> .
+different totals,
+seventy-two and thirty-one.
+
+. --> .
+Rescale each stack to one
+hundred percent. Compare the mix
+
+. --> .
+when size is secondary. Keep
+both sample sizes visible.
+
+. --> .
+Each cell counts the observations with a
+particular combination of two categorical
+
+. --> .
+values. Use counts for volume and
+equal-height stacks for the composition of
+
+. --> .
+unequal groups.
+
+. --> .
+Each column counts responses
+in one satisfaction
+
+. --> .
+category. Turn the table
+to see both groups.
+
+. --> .
+The largest counts need context. There
+are 72 men and 31 women in the survey.
+
+. --> .
+Compare the lowest rating as shares.
+Five out of 31 exceeds two out of 72.
+
+. --> .
+For salaries, define non-overlapping
+bands of equal width, usually five to ten
+
+. --> .
+classes. The course used seven bands
+beginning at fifteen, twenty, twenty-five,
+
+. --> .
+thirty, thirty-five, forty and forty-five
+lakhs, with the final boundary including
+
+. --> .
+fifty. Each observation
+belongs to precisely one band.
+
+. --> .
+Frequency, relative and percent
+frequency use the same rules.
+
+. --> .
+Unlike categorical bars, histogram
+rectangles touch. The illustrative counts
+
+. --> .
+here show why a histogram
+reveals shape and skewness.
+
+. --> .
+The smallest wait is two minutes
+and the largest is twenty-nine.
+
+. --> .
+For six classes, divide
+twenty-seven by six.
+
+. --> .
+Round four and a half
+up to five minutes for
+
+. --> .
+convenience. Start the first class at zero.
+
+. --> .
+Include the left endpoint
+and exclude the right.
+
+. --> .
+A wait of ten minutes enters the
+ten to fifteen class exactly once.
+
+. --> .
+A customer waited exactly ten minutes.
+
+. --> .
+If both classes include ten, one customer
+gets counted twice.
+
+. --> .
+Include the lower endpoint and exclude the
+upper one.
+
+. --> .
+Ten belongs in the second bar.
+
+. --> .
+Every wait now has one home.
+
+. --> .
+The smallest phone bill
+is zero and the largest
+
+. --> .
+is $119.63. Suppose we
+want eight equal classes.
+
+. --> .
+Round the suggested width up to $15. Choose
+one consistent rule for the endpoints.
+
+. --> .
+A bill for exactly $15
+goes in the second class.
+
+. --> .
+Recount to make sure
+every bill appears once.
+
+. --> .
+Class width is the distance between
+consecutive lower class boundaries. Choose
+
+. --> .
+enough classes to show the pattern. Round
+to a practical width. Extend the last
+
+. --> .
+boundary if necessary to include the
+maximum.
+
+. --> .
+A tail is the thin stretch of observations
+beyond the main cluster.
+
+. --> .
+A few very long waits stretch the right
+side.
+
+. --> .
+That is positive skew.
+
+. --> .
+Reverse the pattern. A few unusually short
+waits extend the left tail.
+
+. --> .
+That is negative skew. Look toward the
+sparse values
+
+. --> .
+when naming the direction.
+
+. --> .
+A symmetric histogram has matching sides.
+
+. --> .
+Here the single peak sits near the centre.
+
+. --> .
+A few long waits stretch the right tail.
+
+. --> .
+Those large values usually
+pull the mean above the median.
+
+. --> .
+Reverse the pattern. A
+few very low scores give a
+
+. --> .
+long left tail and typically
+pull the mean down.
+
+. --> .
+Skewness describes asymmetry. A
+distribution with a longer tail toward
+
+. --> .
+large values is positively skewed. Name
+the direction by the tail. The tallest bar
+
+. --> .
+can be on the opposite side.
+
+. --> .
+The distribution begins symmetrically.
+Mean and median sit together at the centre.
+
+. --> .
+A small group drifts right. Watch the mean
+respond more than the middle observation.
+
+. --> .
+The tail points right. The median
+moves less because it depends on ranks.
+
+. --> .
+One main peak is unimodal. Two distinct
+peaks are bimodal.
+
+. --> .
+Three or more are also described as
+multimodal.
+
+. --> .
+Morning and evening queues might create
+separate peaks.
+
+. --> .
+Change the bin width and check the groups
+before concluding that the
+
+. --> .
+pattern is real.
+
+. --> .
+A flat distribution has similar frequencies
+
+. --> .
+throughout. This is the uniform pattern.
+
+. --> .
+Two clear peaks can
+appear when two different
+
+. --> .
+shifts are combined. We call this bimodal.
+
+. --> .
+Several peaks make a
+distribution multimodal.
+
+. --> .
+Check the bin width before
+treating a bump as a new group.
+
+. --> .
+A modal class has the highest frequency
+among equal-width classes. Local peaks
+
+. --> .
+help reveal subgroups. Change the bin
+width and the starting boundary. Does the
+
+. --> .
+second peak survive?
+
+. --> .
+Two classes each contain ten people,
+but one class is twice as wide.
+
+. --> .
+With unequal bins, plot
+frequency per unit on the
+
+. --> .
+vertical axis. Divide ten
+by five, then ten by ten.
+
+. --> .
+The second bar is twice
+as wide and half as tall.
+
+. --> .
+Equal areas now mean equal counts.
+
+. --> .
+A histogram groups numerical values into
+intervals. With unequal widths, use
+
+. --> .
+density so that area represents frequency.
+A wide bar can contain many observations
+
+. --> .
+even when its height is modest.
+
+. --> .
+A histogram hides individual
+values. A stem and leaf display
+
+. --> .
+keeps them. Split each two-digit
+mark into tens and ones.
+
+. --> .
+Place each final digit beside
+its stem. Sort the leaves
+
+. --> .
+within each row. Repeated
+marks keep repeated leaves.
+
+. --> .
+Read the row for seven. The four
+marks in the seventies include
+
+. --> .
+seventy-four twice. The gap in the
+sixties is worth investigating.
+
+. --> .
+A scatter plot represents two
+quantitative variables at once.
+
+. --> .
+On the horizontal axis place age
+and vertically salary in lakhs,
+
+. --> .
+one dot represents one respondent,
+with colour for gender if needed.
+
+. --> .
+A fitted trend line can suggest a
+relationship, not demonstrate causation.
+
+. --> .
+The original individual data are
+unavailable here, so the plotted points
+
+. --> .
+are illustrative, not Jyothi’s
+actual survey records.
+
+. --> .
+Each point represents one pair of
+quantitative observations on the same
+
+. --> .
+unit. Inspect direction, form, strength
+and unusual points. Preserve the original
+
+. --> .
+pairs.
+
+. --> .
+Follow the points from left
+to right. Sales usually
+
+. --> .
+rise as footfall rises.
+The direction is positive.
+
+. --> .
+A descending cloud has negative
+direction. Tight clustering
+
+. --> .
+around a line suggests a
+strong linear relationship.
+
+. --> .
+This curved pattern is predictable too,
+
+. --> .
+yet its correlation is zero. A
+straight line misses the bend.
+
+. --> .
+A rising cloud shows a positive association.
+A falling cloud shows a negative one.
+
+. --> .
+Now the points form a curve. For every
+negative x there is a matching positive x.
+
+. --> .
+The linear correlation is zero here,
+even though x predicts y exactly.
+
+. --> .
+Correlation describes how two variables
+vary together.
+
+. --> .
+Imagine plotting one dot for each day,
+with visitors along
+
+. --> .
+the horizontal axis, and sales up the
+vertical axis.
+
+. --> .
+Linear correlation asks a narrower
+question. How closely
+
+. --> .
+do those dots follow a straight line?
+Pearson's r measures
+
+. --> .
+that pattern, from minus one to plus
+one.
+
+. --> .
+A rising line gives positive
+correlation. A falling line
+
+. --> .
+gives negative correlation. Now watch
+the dots bend into a
+
+. --> .
+U. The straight line goes flat, even
+though the pattern is
+
+. --> .
+clear.
+
+. --> .
+Correlation measures the direction and
+strength of a linear pattern.
+
+. --> .
+Close to plus one, the points rise
+together.
+
+. --> .
+Near minus one, they slope down together.
+
+. --> .
+Here the points form a symmetric U.
+
+. --> .
+The linear correlation is zero even though
+the pattern is exact.
+
+. --> .
+Always inspect the scatter plot.
+
+. --> .
+A scatter plot keeps each
+day's rainfall and café
+
+. --> .
+sales together. Here the
+usual association is negative.
+
+. --> .
+An outdoor festival brought in
+customers despite heavy rain.
+
+. --> .
+One unusual day changes the fitted slope.
+
+. --> .
+Check the record and compare
+both fits. Association
+
+. --> .
+alone cannot establish that
+rain caused the difference.
+
+. --> .
+Use bar or pie charts to show category
+distribution, histograms to show
+
+. --> .
+numerical distributions, grouped or
+stacked bars to compare categorical
+
+. --> .
+variables, and scatter plots to
+inspect quantitative relationships.
+
+. --> .
+A dashboard assembles displays to monitor
+business performance and support quick
+
+. --> .
+decisions. In Excel, the Insert tab offers
+recommended charts, bars, pies, histograms
+
+. --> .
+and scatter plots. Focus on
+interpretation, not decoration.
+
+. --> .
+Mira puts two cups on a poster. Her
+second shop sold twice as much coffee.
+
+. --> .
+Doubling both dimensions makes four times
+the area. That exaggerates the difference.
+
+. --> .
+Keep the symbols the same size. Two cups
+versus one now says exactly twice as much.
+
+. --> .
+Ten drinks become twenty. Two identical
+cup symbols communicate this exactly.
+
+. --> .
+Double both the width and
+height of a single cup.
+
+. --> .
+Its area becomes four times as large.
+
+. --> .
+A pictogram needs a fixed key. Repeating
+
+. --> .
+the same symbol keeps
+the comparison honest.
+
+. --> .
+Sort forty complaints by
+type, from most to least
+
+. --> .
+frequent. Late delivery
+accounts for twenty.
+
+. --> .
+Add the twelve damaged
+orders. These first two
+
+. --> .
+causes account for thirty-two
+of forty complaints.
+
+. --> .
+A cumulative percentage reaches
+eighty percent. Investigate
+
+. --> .
+these causes first, then check
+cost and severity before deciding.
+
+. --> .
+Forty complaints arrive. Twenty concern
+delivery and twelve concern
+
+. --> .
+damage. The cumulative frequency after two
+categories is thirty two.
+
+. --> .
+Divide that running count by all forty
+complaints.
+
+. --> .
+The cumulative share is point eight, or
+eighty percent.
+
+. --> .
+Addressing these two causes could reach
+most complaints.
+
+. --> .
+Bars are ordered from the most frequent
+category to the least. The line tracks the
+
+. --> .
+cumulative share. An 80 percent pattern is
+a finding to check. It is not a law of
+
+. --> .
+every dataset.
+
+. --> .
+Numerical summaries describe location
+and spread. The mean is the sum divided
+
+. --> .
+by the number of observations.
+For a sample call it x-bar,
+
+. --> .
+for a population call it mu.
+The sample mean is a point
+
+. --> .
+estimate of the population mean.
+In one, one, two, two and four,
+
+. --> .
+the sum is ten, and dividing by
+five gives two. Excel: AVERAGE.
+
+. --> .
+The mean is computed by summing the
+observations and dividing by the number of
+
+. --> .
+observations. Every value contributes. One
+unusually high bill can pull the mean
+
+. --> .
+above most bills.
+
+. --> .
+Imagine three equal weights at two, four
+and nine.
+
+. --> .
+For balance, the distances to the left
+must equal those to the right.
+
+. --> .
+The gaps from five are minus three, minus
+one and plus four.
+
+. --> .
+Their sum is zero. In general, the total
+equals the number of values
+
+. --> .
+times the mean.
+
+. --> .
+Think of each bill as a weight. The mean is
+
+. --> .
+the point where the
+signed distances cancel.
+
+. --> .
+Move just the largest bill from 20 to
+80. The balance point has to follow it.
+
+. --> .
+The total rose by 60 across five bills.
+That pulls the mean up by twelve.
+
+. --> .
+A shop buys two bags at
+forty rupees each and
+
+. --> .
+eight at seventy. Which
+price carries more weight?
+
+. --> .
+Multiply each price by
+its quantity. Eighty plus
+
+. --> .
+five hundred sixty gives
+six hundred forty rupees.
+
+. --> .
+Divide by ten bags. The
+average is sixty-four rupees.
+
+. --> .
+Fifty-five would give equal
+weight to unequal purchases.
+
+. --> .
+Multiply each value by its weight. Divide
+the sum of those products by the total
+
+. --> .
+weight. A combined class mean must account
+for the number of students in each class.
+
+. --> .
+Mira sells one ticket for ₹100 and three
+at ₹60 each. What is the average price?
+
+. --> .
+Four people paid ₹280 in all. Giving each
+price the same weight would suggest ₹80.
+
+. --> .
+Each customer counts once. The
+realised price is ₹70 per ticket.
+
+. --> .
+A driver covers sixty kilometres at thirty
+
+. --> .
+kilometres per hour. That takes two hours.
+
+. --> .
+The next sixty kilometres
+take just one hour at sixty.
+
+. --> .
+Add the distances and the hours separately.
+
+. --> .
+One hundred twenty divided
+by three gives forty.
+
+. --> .
+For equal distances this is the
+harmonic mean of the speeds.
+
+. --> .
+On each leg the distance is sixty
+kilometres.
+
+. --> .
+The slow leg takes two hours and the fast
+leg takes one.
+
+. --> .
+The whole trip averages forty kilometres
+per hour.
+
+. --> .
+Write the common distance as D.
+
+. --> .
+Total time is D over the first speed plus
+D over the second.
+
+. --> .
+Cancel D from distance over time.
+
+. --> .
+That gives the harmonic mean.
+
+. --> .
+A rate compares two quantities. To combine
+rates, divide the total amount by its
+
+. --> .
+total exposure. Equal distances call for
+the harmonic mean of positive speeds.
+
+. --> .
+Equal times give the arithmetic mean.
+
+. --> .
+Take two equal trips of sixty kilometres.
+
+. --> .
+The slower leg lasts two
+hours, the faster leg just one.
+
+. --> .
+Add distances and times before dividing.
+The slower rate gets twice the time weight.
+
+. --> .
+For two equal distances, the same
+calculation produces the harmonic mean.
+
+. --> .
+A hundred rupees gains
+twenty percent in year one.
+
+. --> .
+The new balance is one hundred twenty.
+
+. --> .
+Losing twenty percent
+of that larger balance
+
+. --> .
+costs twenty-four rupees.
+Only ninety-six remain.
+
+. --> .
+The arithmetic mean return is
+zero. The constant compound
+
+. --> .
+rate is the square root of
+point nine six minus one.
+
+. --> .
+Compounding means each change applies to
+the latest amount.
+
+. --> .
+A gain of twenty percent multiplies by one
+point two.
+
+. --> .
+A loss of twenty percent multiplies by
+point eight.
+
+. --> .
+Together the factors give point nine six.
+
+. --> .
+To find one repeated yearly factor, take
+the square root.
+
+. --> .
+Subtract one. The equivalent rate is about
+minus two point zero two
+
+. --> .
+percent per year.
+
+. --> .
+The compound average is the constant rate
+that produces the same final value over
+
+. --> .
+the same number of periods. Use growth
+factors and comparable periods. A twenty
+
+. --> .
+percent loss after a twenty percent gain
+leaves a loss.
+
+. --> .
+The geometric mean replaces several
+multipliers with one multiplier
+
+. --> .
+that has the same combined effect.
+
+. --> .
+Multiply the factors, then take the root
+for the number of periods.
+
+. --> .
+Two years at the same factor must end at
+ninety six.
+
+. --> .
+Two years of zero growth would end at one
+hundred.
+
+. --> .
+That is why the arithmetic average misses
+the loss.
+
+. --> .
+Dev’s investment doubles in year one,
+then loses half of its value in year two.
+
+. --> .
+On $1,000 the gain is $1,000. On
+$2,000 the loss is also $1,000.
+
+. --> .
+A simple average gives 25 percent.
+The compounded annual return is zero.
+
+. --> .
+The median is the middle sorted value.
+
+. --> .
+With an odd count, use
+the central observation,
+
+. --> .
+with an even count, average
+the two middle ones.
+
+. --> .
+In our five-number dataset
+the mean and median are two.
+
+. --> .
+Change only four to three
+hundred and ninety-four:
+
+. --> .
+the mean becomes eighty,
+while the median remains two.
+
+. --> .
+Median is often more representative
+for skewed income or property prices.
+
+. --> .
+Excel: MEDIAN.
+
+. --> .
+The observation that falls in the middle
+is the median. For an even number of
+
+. --> .
+numerical observations, average the middle
+pair. Arrange values in ascending order
+
+. --> .
+first. The middle of the unsorted list is
+unreliable.
+
+. --> .
+The mode is the most frequent value.
+
+. --> .
+Both datasets, one, one, two,
+two, four and one, one, two, two,
+
+. --> .
+three hundred and ninety-four,
+have modes one and two:
+
+. --> .
+bimodal. One mode is unimodal. Three
+or more is multimodal, often less
+
+. --> .
+informative. With no repeats,
+Excel returns no mode.
+
+. --> .
+MODE.SNGL gives one mode and
+MODE.MULT reports all tied modes.
+
+. --> .
+The mode is defined as the observation (or
+observations) that occurs with the
+
+. --> .
+greatest frequency. The mode works even
+for names. Ties can produce more than one
+
+. --> .
+mode.
+
+. --> .
+Two customers both waited four minutes.
+
+. --> .
+They are tied on waiting time.
+
+. --> .
+Sorting does not make one of those waits
+larger.
+
+. --> .
+Four and eight each appear twice.
+
+. --> .
+They tie for the highest frequency, so
+both are modes.
+
+. --> .
+The median is still four.
+
+. --> .
+For five bills, first
+put the amounts in order.
+
+. --> .
+Ten occurs most often. It is the mode.
+
+. --> .
+The central bill is
+twelve. With an even count,
+
+. --> .
+average the two central numeric values.
+
+. --> .
+One large bill pulls the
+mean up to twenty-six.
+
+. --> .
+Use the median for a typical
+bill and the mean for budgeting.
+
+. --> .
+Tara reads five bills in the order
+they arrived. The third bill is ₹80.
+
+. --> .
+Sort the amounts before finding a
+median. The ₹80 bill moves to the right.
+
+. --> .
+Now ₹12 sits in the middle. Keep whole
+rows together if you reorder a spreadsheet.
+
+. --> .
+A score of six hundred and
+fifty has little context alone.
+
+. --> .
+If it is the eightieth percentile,
+about eighty percent scored at or
+
+. --> .
+below it. The course uses
+L sub p equals p over one
+
+. --> .
+hundred times n plus one. For two
+hundred observations, L eighty is
+
+. --> .
+one hundred sixty point eight.
+Interpolate eight tenths of the way from
+
+. --> .
+the one hundred sixtieth to the
+one hundred sixty-first value.
+
+. --> .
+Excel: PERCENTILE.EXC, with
+fraction p over one hundred.
+
+. --> .
+A percentile gives the value at a
+specified position in the ordered
+
+. --> .
+distribution. Ties can affect the exact
+percentage below it. Use the exclusive
+
+. --> .
+convention here. A rank outside 1 through
+n cannot be interpolated from this sample.
+
+. --> .
+An inclusive percentile lets the endpoints
+represent zero and one
+
+. --> .
+hundred percent. With seven ordered waits
+there are six gaps.
+
+. --> .
+Move forty percent across those gaps from
+rank one.
+
+. --> .
+That gives rank three point four.
+
+. --> .
+The exclusive rule gives three point two.
+
+. --> .
+Between six and eleven minutes, the two
+answers are eight and seven
+
+. --> .
+minutes. State your convention.
+
+. --> .
+Sort seven waiting times. A
+percentile locates a value in an
+
+. --> .
+ordered distribution. Ties can
+affect the exact share below it.
+
+. --> .
+For the fortieth percentile, eight times
+point four gives position three point two.
+
+. --> .
+Start at the third value,
+six. Move a fifth of
+
+. --> .
+the gap to eleven. The
+answer is seven minutes.
+
+. --> .
+Order seven waits. The first quartile falls
+at rank two and the third at rank six.
+
+. --> .
+For the fortieth percentile the position
+is 3.2. Look at ranks three and four.
+
+. --> .
+Move one fifth of the
+way from six to eleven.
+
+. --> .
+The estimated percentile is seven minutes.
+
+. --> .
+Quartiles are special percentiles. The
+first quartile is P twenty-five, the
+
+. --> .
+second is P fifty or median,
+and the third is P seventy-five.
+
+. --> .
+They divide sorted observations into
+roughly four equal-count groups, not
+
+. --> .
+necessarily equal-width intervals. The
+middle half lies between Q one and Q
+
+. --> .
+three. The same percentile method
+in Excel gives these quartiles.
+
+. --> .
+The first, second and third quartiles mark
+the 25th, 50th and 75th percentiles. Four
+
+. --> .
+groups of similar size need not span equal
+distances on the measurement scale.
+
+. --> .
+The mean shares the total equally.
+
+. --> .
+A percentile locates a position after
+sorting.
+
+. --> .
+Quartiles are the twenty fifth, fiftieth
+
+. --> .
+and seventy fifth percentiles.
+
+. --> .
+The second quartile is the median.
+
+. --> .
+The first and third enclose the middle
+half.
+
+. --> .
+Ties can change the exact fraction
+strictly below a cutoff.
+
+. --> .
+Using the exclusive rule
+on seven values puts
+
+. --> .
+the quartiles at ranks two, four and six.
+
+. --> .
+The values are four, eleven and sixteen.
+The middle half spans twelve minutes.
+
+. --> .
+State the convention. Inclusive
+software uses one plus n minus one
+
+. --> .
+times the probability. Small
+samples can give different answers.
+
+. --> .
+Jyothi records one starting salary per
+graduate.
+
+. --> .
+With a hundred and three graduates, what
+does a typical offer look
+
+. --> .
+like, and how wide is the middle half?
+
+. --> .
+The median is twenty five lakh.
+
+. --> .
+The central half spans three lakh.
+
+. --> .
+Look beyond that interval for unusual
+offers
+
+. --> .
+before describing the whole class.
+
+. --> .
+Jyothi’s one hundred and three salaries
+average twenty-five point nine two lakh,
+
+. --> .
+with median and mode twenty-five. Q
+one equals twenty-four and Q three
+
+. --> .
+equals twenty-seven, P eighty is
+twenty-seven and P ninety is twenty-nine.
+
+. --> .
+The numbers show a tight central cluster.
+
+. --> .
+Similar mean and median do not
+prove absence of outliers, as our
+
+. --> .
+later box plot will show.
+
+. --> .
+At the bank, each row holds a customer's
+monthly card charges.
+
+. --> .
+Which amount is typical, and what range
+should
+
+. --> .
+the analyst expect around it?
+
+. --> .
+The median is three thousand eight hundred
+sixty four rupees.
+
+. --> .
+The central half spans one thousand six
+hundred forty one rupees.
+
+. --> .
+This describes spending, not
+creditworthiness.
+
+. --> .
+Canara Bank’s fifty-five monthly credit
+card amounts have mean rupees three
+
+. --> .
+thousand eight hundred fifty-two, median
+three thousand eight hundred sixty-four,
+
+. --> .
+and mode three thousand
+six hundred fifty-seven.
+
+. --> .
+The first and third quartiles are
+two thousand eight hundred ninety and
+
+. --> .
+four thousand five hundred thirty-one. The
+middle fifty percent lies between those
+
+. --> .
+values. Mean and median are close,
+but the most common value differs.
+
+. --> .
+Thirty six shoppers rate their experience
+on a hundred point scale.
+
+. --> .
+The store wants a typical score and the
+spread
+
+. --> .
+of the central responses.
+
+. --> .
+The median is fifty nine. The middle half
+spans eight point seven five
+
+. --> .
+points. Check the individual comments
+before diagnosing a cause.
+
+. --> .
+Basavaraja has thirty-six responses
+on a zero-to-one-hundred score.
+
+. --> .
+Mean is fifty-seven point three
+one and median fifty-nine.
+
+. --> .
+The first quartile is fifty-three and
+the third is sixty-one point seven
+
+. --> .
+five. Half the observations
+lie between those quartiles.
+
+. --> .
+The store can assess typical satisfaction.
+The mean is a little below the median.
+
+. --> .
+Umesh compares weekly unit sales across
+stores.
+
+. --> .
+Should he base an ordinary week's stock on
+the average
+
+. --> .
+or the middle week?
+
+. --> .
+The median is a hundred and five, well
+below the mean of nearly a
+
+. --> .
+hundred and thirty six. Check unusually
+busy weeks
+
+. --> .
+and promotion dates separately.
+
+. --> .
+Umesh’s one hundred thirty-two weekly
+sales observations have mean one hundred
+
+. --> .
+thirty-five point nine eight, median
+one hundred five, mode ninety-one, first
+
+. --> .
+quartile eighty-two point two five and
+third quartile one hundred thirty-six
+
+. --> .
+point five. Notice that the
+mean is well above the median.
+
+. --> .
+A few high sales weeks may pull it upward,
+
+. --> .
+promotions could be a hypothesis
+to investigate, not proof.
+
+. --> .
+Vijay studies thirty apartments in Mysuru.
+
+. --> .
+What is a typical price, and how far apart
+are prices
+
+. --> .
+in the middle half?
+
+. --> .
+The median is one hundred ninety five
+lakh.
+
+. --> .
+The central span exceeds ninety four lakh.
+
+. --> .
+Compare floor area, locality and amenities
+before pricing one home.
+
+. --> .
+Vijay’s apartment prices average two
+hundred two point five seven lakh, but
+
+. --> .
+the median is one hundred ninety-five lakh.
+
+. --> .
+First quartile is one hundred forty-nine
+point five, third is two hundred
+
+. --> .
+forty-three point seven five. High-priced
+properties may pull up the average.
+
+. --> .
+The quartiles show substantial central
+spread. Compare like-for-like amenities
+
+. --> .
+and locality before setting market rates.
+
+. --> .
+Now quantify variability. Consider
+identical means but different spreads.
+
+. --> .
+Range equals maximum minus minimum
+and depends only on two values, so
+
+. --> .
+extreme observations can inflate
+it. Excel: MAX minus MIN.
+
+. --> .
+Interquartile range, IQR, equals Q
+three minus Q one, covering the middle
+
+. --> .
+fifty percent and resisting isolated
+extremes. For salaries, twenty-seven minus
+
+. --> .
+twenty-four gives three lakh.
+
+. --> .
+The range spans both extremes. The
+interquartile range measures the spread of
+
+. --> .
+the middle 50% of the observations. A
+single extreme value can change the range
+
+. --> .
+dramatically while leaving the IQR
+unchanged.
+
+. --> .
+Imagine the alumni offers again.
+
+. --> .
+From twenty four to twenty seven lakh, the
+middle half fits inside a
+
+. --> .
+three lakh band. That width is the
+interquartile range.
+
+. --> .
+An exceptionally high top offer can move
+the mean and the full range
+
+. --> .
+while leaving this band unchanged.
+
+. --> .
+The band describes central spread.
+
+. --> .
+The seven waits run from
+two to twenty minutes.
+
+. --> .
+The range is eighteen and the
+interquartile range is twelve.
+
+. --> .
+Now the longest wait changes
+from twenty to fifty.
+
+. --> .
+Watch the endpoint move while
+both quartiles stay put.
+
+. --> .
+The range jumps to forty-eight.
+Report extremes for
+
+. --> .
+capacity planning and the
+IQR for the middle half.
+
+. --> .
+The first six waits are fixed. Stretch the
+seventh wait from twenty to fifty minutes.
+
+. --> .
+Once the last value passes 34, it becomes a
+
+. --> .
+separate point. Look
+where the whisker ends.
+
+. --> .
+The range grows from 18 to 48. The
+middle half still spans twelve minutes.
+
+. --> .
+Variance uses every observation. For
+one, one, two, two, four, the mean
+
+. --> .
+is two. The five deviations are
+minus one, minus one, zero, zero,
+
+. --> .
+plus two. Adding them gives zero,
+as deviations from any sample mean
+
+. --> .
+always do. Squaring removes the
+sign: one, one, zero, zero, four.
+
+. --> .
+Their sum is six. Divide by
+n minus one, four, to get
+
+. --> .
+sample variance one point five. The n
+minus one correction estimates population
+
+. --> .
+variance without bias under usual
+random sampling assumptions.
+
+. --> .
+Both stalls average ten lunches.
+
+. --> .
+The first misses ten by at most one.
+
+. --> .
+The second can miss by eight.
+
+. --> .
+Their averages hide very different stock
+risks.
+
+. --> .
+Square each distance so opposite signs
+cannot cancel.
+
+. --> .
+The wider set has sixty four times the
+population variance and eight
+
+. --> .
+times the standard deviation.
+
+. --> .
+The population variance is the arithmetic
+mean of the squared deviations from the
+
+. --> .
+population mean. Variance cannot be
+negative. If every observation is
+
+. --> .
+identical, each deviation is zero.
+
+. --> .
+Two, four and six balance at four.
+Subtract the mean from each value.
+
+. --> .
+The signed gaps cancel. A zero
+sum can hide real variation.
+
+. --> .
+Squaring gives four, zero
+and four. Divide their
+
+. --> .
+sum by two for a sample variance of four.
+
+. --> .
+Six students report how
+many jobs they applied for.
+
+. --> .
+The total is eighty-four,
+so the mean is fourteen.
+
+. --> .
+Subtract fourteen from each observation.
+
+. --> .
+The positive and negative
+differences add to zero.
+
+. --> .
+Square the differences and
+add. The total is one hundred
+
+. --> .
+sixty-six. The largest gap
+contributes eighty-one.
+
+. --> .
+Six students count their
+applications before a
+
+. --> .
+summer job offer. How
+similar were their searches?
+
+. --> .
+Share the 84 applications equally. The
+balance point is fourteen per student.
+
+. --> .
+Seven and twenty-three sit far from fourteen.
+Their two squared gaps alone add to 130.
+
+. --> .
+Variance measures spread through
+squared distances from the mean.
+
+. --> .
+If these six are everyone
+of interest, divide by six.
+
+. --> .
+If they are a random sample, estimating the
+
+. --> .
+mean leaves only five
+freely varying deviations.
+
+. --> .
+Divide by five to estimate population
+variance without bias under
+
+. --> .
+independent sampling. Square root
+returns to the original unit.
+
+. --> .
+Suppose three values have mean ten.
+
+. --> .
+Their total must be thirty. Choose eight
+and nine.
+
+. --> .
+The last value must be thirteen.
+
+. --> .
+Only two gaps are free.
+
+. --> .
+For a complete population divide by its
+size.
+
+. --> .
+For independent sample observations,
+estimating the mean makes squared
+
+. --> .
+gaps too small on average. Dividing by n
+minus one
+
+. --> .
+corrects that bias in variance.
+
+. --> .
+The usual sample variance divides the sum
+of squared deviations from the sample mean
+
+. --> .
+by one less than the sample size. Use at
+least two observations. For independent
+
+. --> .
+draws from the same population this
+estimates variance without bias.
+
+. --> .
+The sample mean is fourteen. Subtract it
+from each of the six application counts.
+
+. --> .
+The deviations sum to zero. Once
+five are known the sixth is fixed.
+
+. --> .
+For independent draws from one population,
+dividing by five corrects the downward bias.
+
+. --> .
+First square each of
+the six values and add.
+
+. --> .
+The sum of squares is one
+thousand three hundred forty-two.
+
+. --> .
+Now square their total,
+eighty-four. Divide that square by
+
+. --> .
+six and subtract. This gives
+one hundred sixty-six again.
+
+. --> .
+Divide by five for the sample
+variance. Keep precision.
+
+. --> .
+Subtracting nearly equal large
+numbers can lose accuracy.
+
+. --> .
+Expand each square. The same mean
+appears in every term of the sum.
+
+. --> .
+Use the fact that the sum of all observations
+equals the sample size times the mean.
+
+. --> .
+The middle and last terms combine. Divide
+by n minus one to obtain sample variance.
+
+. --> .
+For the job search, subtract 1,176 from
+1,342. The result divided by five is 33.2.
+
+. --> .
+The standard deviation is the nonnegative
+square root of the variance. It expresses
+
+. --> .
+dispersion in the original units. For time
+in minutes, variance is in squared
+
+. --> .
+minutes. A standard deviation is in
+minutes.
+
+. --> .
+Variance averages squared deviations in a
+population.
+
+. --> .
+If sales are measured in lunches, squared
+lunches are hard to picture.
+
+. --> .
+Take the square root. Standard deviation
+returns to lunches.
+
+. --> .
+In our two stalls the spreads are about
+point eight two and six point
+
+. --> .
+five three lunches.
+
+. --> .
+Variance has squared units. Standard
+deviation is its square root, so for
+
+. --> .
+our example it is square root
+of one point five, roughly one
+
+. --> .
+point two two, measured in original units.
+
+. --> .
+Excel uses VAR.S and STDEV.S. Coefficient
+of variation divides sample standard
+
+. --> .
+deviation by mean, then
+multiplies by one hundred.
+
+. --> .
+It compares relative spread for a
+meaningful positive mean and compatible
+
+. --> .
+ratio scales. Sample measures
+estimate population quantities.
+
+. --> .
+The coefficient of variation of a set of
+observations is the standard deviation of
+
+. --> .
+the observations divided by their mean.
+Multiply by 100 to report a percent. Use
+
+. --> .
+positive ratio-scale means well away from
+zero.
+
+. --> .
+Two packing lines have a
+standard deviation of ten grams.
+
+. --> .
+Their means are fifty
+and two hundred grams.
+
+. --> .
+Relative to fifty, ten is twenty percent.
+
+. --> .
+Relative to two hundred,
+ten is only five percent.
+
+. --> .
+Compare positive ratio-scale
+quantities. Near a zero mean,
+
+. --> .
+the coefficient of variation becomes
+unstable. At zero it is undefined.
+
+. --> .
+Look at the five datasets. Salaries
+have standard deviation three point six
+
+. --> .
+six lakh, CV fourteen
+percent and IQR three lakh.
+
+. --> .
+Card spend: one thousand four hundred
+fifty-four rupees, thirty-eight percent
+
+. --> .
+and IQR one thousand six hundred forty-one.
+
+. --> .
+Satisfaction: min forty-two, max
+sixty-six, standard deviation six point
+
+. --> .
+three eight, CV eleven percent
+and IQR eight point seven five.
+
+. --> .
+Relative spread, not the raw standard
+deviation, lets us compare these cases.
+
+. --> .
+Weekly sweets sales range from
+thirty-four to four hundred thirty-two:
+
+. --> .
+range three hundred ninety-eight. Standard
+deviation eighty-eight point three six, CV
+
+. --> .
+sixty-five percent, IQR
+fifty-four point two five.
+
+. --> .
+Property prices run from fifty-five to
+four hundred eleven lakh, range three
+
+. --> .
+hundred fifty-six, SD ninety-three, CV
+forty-six percent, IQR ninety-four point
+
+. --> .
+two five. Variation may reflect
+real differences or unusual cases,
+
+. --> .
+investigate before dismissing it.
+
+. --> .
+Series B had the higher average return,
+
+. --> .
+twelve point seven six percent
+against ten point nine five.
+
+. --> .
+Compare standard deviations in
+percentage points. B also varied more.
+
+. --> .
+A smaller standard deviation
+means less historical dispersion.
+
+. --> .
+The average alone hides
+this trade-off. These are
+
+. --> .
+observed results. They do not
+guarantee any future return.
+
+. --> .
+Tara compares two return histories,
+each covering fifty periods.
+
+. --> .
+The second series has the larger
+mean, but its returns also vary more.
+
+. --> .
+Compare the spread with
+the mean. The second
+
+. --> .
+series still has more relative variability.
+
+. --> .
+For nominal payment methods,
+labels can be rearranged.
+
+. --> .
+A variance of arbitrary codes
+would change if we renamed them.
+
+. --> .
+Report the shares and the
+most common label. A split of
+
+. --> .
+ninety to ten is more
+concentrated than fifty to fifty.
+
+. --> .
+For ordered responses, report
+median and quartile categories.
+
+. --> .
+Differences between ranks
+need not be equal distances.
+
+. --> .
+For any distribution with finite
+positive variance, the share within
+
+. --> .
+k standard deviations is at least
+one minus one over k squared.
+
+. --> .
+At two deviations that
+guarantees seventy-five percent.
+
+. --> .
+At three it guarantees eight
+ninths, about eighty-nine percent.
+
+. --> .
+A roughly normal distribution gives
+stronger approximations of sixty-eight,
+
+. --> .
+ninety-five and ninety-nine point seven
+percent. Choose the rule by shape.
+
+. --> .
+For a roughly normal distribution, about
+68%, 95% and 99.7% of values lie within
+
+. --> .
+one, two and three standard deviations of
+the mean. These are approximations. Check
+
+. --> .
+the shape before applying this rule to
+business data.
+
+. --> .
+The curve represents a normal population.
+
+. --> .
+One standard deviation
+covers about 68 percent.
+
+. --> .
+Move the boundaries to two deviations.
+
+. --> .
+Only about five percent
+remains in both tails together.
+
+. --> .
+At three deviations the coverage is about
+99.7 percent. The far tails still exist.
+
+. --> .
+The proportion of observations in any
+sample or population that lie within k
+
+. --> .
+standard deviations of the mean is at
+least one minus one divided by k squared,
+
+. --> .
+for k greater than one.
+
+. --> .
+Take a population with
+positive standard deviation.
+
+. --> .
+Count m observations at
+least k deviations away.
+
+. --> .
+Each contributes at least k squared times
+the variance to the sum of squared distances.
+
+. --> .
+Divide by the total. At most one
+over k squared can be that far away.
+
+. --> .
+Take the complement. At k equal to two,
+at least three quarters are inside.
+
+. --> .
+With positive sample
+spread, the total squared
+
+. --> .
+distance is n minus one
+times the sample variance.
+
+. --> .
+The same argument puts an even smaller
+upper bound on the share outside.
+
+. --> .
+At k equal to three, at least eight ninths
+lie within the band, whatever the shape.
+
+. --> .
+A z-score tells how far a
+value is from the mean in
+
+. --> .
+standard-deviation units.
+Subtract x-bar, then divide by s.
+
+. --> .
+Above the mean is positive.
+Below is negative.
+
+. --> .
+A standardised dataset has mean zero
+and sample standard deviation one, if
+
+. --> .
+the original sample has nonzero spread.
+Z-scores are dimensionless, so unlike raw
+
+. --> .
+household size and price, relative
+positions can be compared.
+
+. --> .
+Excel: STANDARDIZE value,
+mean, standard deviation.
+
+. --> .
+A score of seventy is twenty points above
+fifty.
+
+. --> .
+Divide by the standard deviation of ten.
+
+. --> .
+The z score is plus two.
+
+. --> .
+A score of forty sits one step below the
+mean.
+
+. --> .
+Its z score is minus one. Standard scores
+compare relative positions
+
+. --> .
+across scales when spread is positive.
+
+. --> .
+A delivery takes thirty-six
+minutes. The population
+
+. --> .
+mean is thirty with a
+standard deviation of three.
+
+. --> .
+Six minutes above average
+is two standard deviations.
+
+. --> .
+A negative score would indicate
+a value below the mean.
+
+. --> .
+Using a sample mean of
+thirty-two and a sample standard
+
+. --> .
+deviation of four, the same
+delivery scores plus one.
+
+. --> .
+A z-score is the signed distance from the
+mean measured in standard deviations. A
+
+. --> .
+negative z means below average. A zero
+standard deviation makes the calculation
+
+. --> .
+undefined.
+
+. --> .
+Return to Jyothi: mean twenty-five
+point nine two lakh and SD three
+
+. --> .
+point six six. The minimum eighteen
+lakh gives z about minus two
+
+. --> .
+point one seven. Fifty lakh
+gives plus six point five eight.
+
+. --> .
+Using the common rule absolute z greater
+than three, only salaries thirty-eight
+
+. --> .
+and fifty lakh are flagged, with
+z about three point three and
+
+. --> .
+six point five eight. This is a
+screening rule, not certainty of error.
+
+. --> .
+A five-number summary gives minimum,
+Q one, median, Q three and maximum.
+
+. --> .
+Draw a box from twenty-four to
+twenty-seven with a median line at
+
+. --> .
+twenty-five. The salary IQR is three.
+The lower fence is twenty-four minus
+
+. --> .
+one point five times
+three, nineteen point five.
+
+. --> .
+The upper fence is twenty-seven plus
+four point five, thirty-one point five.
+
+. --> .
+A whisker ends at the nearest
+actual extreme within the fence, not
+
+. --> .
+at the fence itself.
+
+. --> .
+The box spans the quartiles and a line
+marks the median. In a modified box plot
+
+. --> .
+the whiskers reach the most extreme
+observations inside the fences. The
+
+. --> .
+five-number summary also contains the
+minimum and maximum. These may fall beyond
+
+. --> .
+the whiskers.
+
+. --> .
+For the salary data, whiskers reach actual
+values twenty-one and thirty-one lakh.
+
+. --> .
+Plot eighteen, thirty-two, thirty-five,
+thirty-eight and fifty individually
+
+. --> .
+because they fall outside the fences.
+Mark mean twenty-five point nine two
+
+. --> .
+with a cross. The z method flags
+only thirty-eight and fifty,
+
+. --> .
+the box plot flags five values. Different
+rules measure unusualness differently.
+
+. --> .
+Excel has a box-and-whisker
+option in its chart tools.
+
+. --> .
+The box starts at four and
+ends at sixteen. The line at
+
+. --> .
+eleven marks the median. Its
+position need not be central.
+
+. --> .
+One and a half times the
+interquartile range is eighteen.
+
+. --> .
+Subtract from Q one and add to Q three.
+
+. --> .
+The fences are minus
+fourteen and thirty-four.
+
+. --> .
+The whiskers end at two and sixteen.
+Fifty is plotted separately.
+
+. --> .
+Return to salaries. With
+quartiles of twenty-four
+
+. --> .
+and twenty-seven lakh, the IQR is three.
+
+. --> .
+The cutoffs are nineteen
+point five and thirty-one
+
+. --> .
+point five. Values exactly
+on a fence are inside.
+
+. --> .
+Whiskers end at twenty-one
+and thirty-one. Check the five
+
+. --> .
+flagged observations before
+deciding whether to keep them.
+
+. --> .
+Flag a value strictly below the lower
+fence or strictly above the upper fence. A
+
+. --> .
+value on a fence is inside. A flagged
+value is a reason to investigate, not
+
+. --> .
+proof of a mistake.
+
+. --> .
+A customer reports waiting fifty minutes.
+Should Dev remove that observation?
+
+. --> .
+For these seven waits, the
+upper quartile is sixteen.
+
+. --> .
+Add eighteen to reach the upper fence.
+
+. --> .
+Fifty is beyond
+thirty-four. Check the clock
+
+. --> .
+and the original record
+before excluding it.
+
+. --> .
+Excel’s individual functions
+compute one statistic at a time.
+
+. --> .
+To enable the Analysis ToolPak, go to
+File, Options, Add-ins, Manage Excel
+
+. --> .
+Add-ins, Go, tick Analysis
+ToolPak and confirm.
+
+. --> .
+Then open Data, Data Analysis,
+and Descriptive Statistics.
+
+. --> .
+Select the data range, in the
+course example C one through I
+
+. --> .
+one hundred four, and request summary
+statistics and an output location.
+
+. --> .
+The output contains mean, median, mode,
+sample variance, standard deviation,
+
+. --> .
+minimum, maximum, range, count, skewness
+and kurtosis, among other values.
+
+. --> .
+Here are the salary
+figures already computed.
+
+. --> .
+Skewness hints at asymmetry.
+Kurtosis concerns tail weight.
+
+. --> .
+Check whether the input
+range and labels are correct.
+
+. --> .
+Use charts to see actual shape and the
+numerical summaries to quantify it.
+
+. --> .
+Check the units, missing entries
+and duplicate identifiers.
+
+. --> .
+Zero sales and a missing
+record have different meanings.
+
+. --> .
+Sort complete rows for positional
+measures. Keep a date-ordered
+
+. --> .
+copy for trends and keep every
+pair together for correlation.
+
+. --> .
+Choose sample or population
+functions deliberately.
+
+. --> .
+Keep unrounded values for
+calculations. Round only for display.
+
+. --> .
+Try these nine numbers.
+Pause here and calculate
+
+. --> .
+the mean before looking at the distances.
+
+. --> .
+The total is one hundred
+sixty. The corrected sum of
+
+. --> .
+squares is about four hundred
+thirty-three point five six.
+
+. --> .
+Use eight degrees of freedom. The
+variance is about fifty-four point
+
+. --> .
+one nine. The standard deviation
+is about seven point three six.
+
+. --> .
+The first part of the course ends
+as it transitions into probability.
+
+. --> .
+The course notes continue with
+probability, a number from zero to one:
+
+. --> .
+impossible to certain. A random
+experiment has possible outcomes,
+
+. --> .
+their set is the sample space S.
+
+. --> .
+An event is a subset. The probabilities
+of all mutually exclusive sample
+
+. --> .
+points sum to one. Probability prepares
+us to reason beyond observed data.
+
+. --> .
+The sample space contains every possible
+outcome of a random experiment. An event
+
+. --> .
+is a subset of those outcomes. When you
+count favourable outcomes over all
+
+. --> .
+outcomes, the outcomes must be equally
+likely.
+
+. --> .
+Roll two fair, independent dice. The
+floor shows every ordered pair of faces.
+
+. --> .
+The six gold tiles have a sum of seven.
+Only one tile gives a sum of two.
+
+. --> .
+Collect equal sums. The height now counts
+the ways to make each sum out of 36.
+
+. --> .
+Watch a simulated pair of dice. One
+trial is a fresh roll of both dice.
+
+. --> .
+Early shares jump as each roll arrives. A
+large sample makes a single roll matter less.
+
+. --> .
+The long-run target is one sixth. A sample
+can finish on either side of that line.
+
+. --> .
+Sanchita at PVR considers reruns
+of KGF Chapter Two and Kantara.
+
+. --> .
+KGF revenue can be three,
+four, five or six lakh,
+
+. --> .
+Kantara four, five or six lakh.
+Together twelve outcomes are possible.
+
+. --> .
+Define a hit as at least five lakh.
+
+. --> .
+Event A is a KGF hit.
+Event B is a Kantara hit.
+
+. --> .
+From the course’s historical
+probabilities, P of A is point three four
+
+. --> .
+and P of B is point six zero.
+
+. --> .
+Outcomes are not assumed equally likely.
+
+. --> .
+The complement of A contains
+all outcomes not in A:
+
+. --> .
+one minus point three four, point six six.
+
+. --> .
+The complement of B is point four zero.
+
+. --> .
+Union means A or B or both,
+while intersection means both.
+
+. --> .
+Here joint probability is point one eight.
+
+. --> .
+Add point three four and point
+six zero, then subtract point one
+
+. --> .
+eight to avoid double-counting,
+giving point seven six.
+
+. --> .
+Mutually exclusive events have no
+intersection, like heads and tails on one
+
+. --> .
+toss.
+
+. --> .
+An intersection requires both events. A
+union includes outcomes in either event or
+
+. --> .
+both. Subtract the overlap once. The
+complement has probability 1 − P(A).
+
+. --> .
+Arrange the movie probabilities
+in a two by two table.
+
+. --> .
+Both hits point one eight.
+Only KGF point one six,
+
+. --> .
+only Kantara point four
+two. Neither point two four.
+
+. --> .
+Marginal totals are point
+three four and point six zero.
+
+. --> .
+If Kantara is already a hit,
+restrict attention to its column:
+
+. --> .
+point one eight divided by point
+six zero equals point three zero.
+
+. --> .
+If KGF is a hit, point one
+eight divided by point three
+
+. --> .
+four is about point five three.
+
+. --> .
+The probability of A given B is the share
+of B that also belongs to A, provided B
+
+. --> .
+has positive probability. A joint
+probability describes a cell. A marginal
+
+. --> .
+probability describes a row or column
+total.
+
+. --> .
+One coin is fair. The other has heads on
+both sides.
+
+. --> .
+Choose each coin with probability one
+half, then toss it.
+
+. --> .
+What is the chance we see heads?
+
+. --> .
+Imagine four equally likely face
+selections.
+
+. --> .
+The fair coin contributes one head and one
+tail.
+
+. --> .
+The other contributes two heads.
+
+. --> .
+Three of the four selections show heads.
+
+. --> .
+Tara studies a fund table. Out of every
+hundred managers, forty hold an MBA.
+
+. --> .
+Eleven MBA managers beat the market.
+Six of the other sixty managers did too.
+
+. --> .
+Use a different denominator for each group.
+The gap alone cannot establish cause.
+
+. --> .
+Conditional probability rearranges
+to the multiplication law:
+
+. --> .
+intersection equals P of A given
+B times P of B, equivalently
+
+. --> .
+P of B given A times P of A.
+
+. --> .
+Combining them gives Bayes’ theorem:
+posterior P of A given B equals
+
+. --> .
+likelihood P of B given A,
+times prior P of A, divided
+
+. --> .
+by evidence P of B. Here KGF’s
+prior point three four updates
+
+. --> .
+to point three zero after
+learning Kantara is a hit.
+
+. --> .
+Before the toss, our prior chance of
+choosing the double headed coin
+
+. --> .
+was one half. Now we see heads.
+
+. --> .
+Eliminate the tail. Three equally likely
+faces remain.
+
+. --> .
+Two of those heads belong to the double
+headed coin.
+
+. --> .
+Our updated chance, the posterior, is two
+thirds.
+
+. --> .
+Bayes divides the joint chance by the
+total chance of the evidence.
+
+. --> .
+Bayes’ theorem updates the probability of
+a possible cause when evidence becomes
+
+. --> .
+available. A prior probability is the
+starting belief. A posterior probability
+
+. --> .
+is the result after observing the
+evidence.
+
+. --> .
+Call the double headed coin D and heads H.
+
+. --> .
+The joint probability equals the prior
+times the likelihood.
+
+. --> .
+Here that is one half times one.
+
+. --> .
+The same joint probability is also the
+posterior times the chance of
+
+. --> .
+heads. Divide by three quarters to obtain
+two thirds.
+
+. --> .
+The condition determines the denominator.
+
+. --> .
+Let A mean a high score and B mean taking
+the course. Their intersection is fixed.
+
+. --> .
+Count high scorers first,
+or course users first.
+
+. --> .
+Both routes must give the
+same joint probability.
+
+. --> .
+When the probability of B is positive,
+divide by it to reverse the condition.
+
+. --> .
+Find the denominator by adding the two
+ways a student can be a course user.
+
+. --> .
+Independent events do not change
+each other’s probabilities.
+
+. --> .
+Check whether their
+joint equals the product:
+
+. --> .
+point three four times point
+six zero is point two zero four,
+
+. --> .
+different from point one eight.
+These movie hits are not independent.
+
+. --> .
+Mutually exclusive positive-probability
+events are dependent. Total probability
+
+. --> .
+sums over disjoint exhaustive
+cases: P of A equals P of A
+
+. --> .
+given B times P of B plus P of A given not
+
+. --> .
+B times P of not B. It
+generalises to any partition.
+
+. --> .
+Events are independent when learning that
+one occurred does not change the
+
+. --> .
+probability of the other. Mutually
+exclusive events cannot occur together. If
+
+. --> .
+both have positive probability, they
+cannot be independent.
+
+. --> .
+Jyothi’s hundred and three respondents
+split by experience at most two years
+
+. --> .
+or more than two, and salary at
+most twenty-five lakh or more.
+
+. --> .
+The four counts are thirty-four,
+thirteen, twenty-two, thirty-four.
+
+. --> .
+Divide every count by one hundred
+three for joint probabilities.
+
+. --> .
+More than two years is fifty-six
+over one hundred three.
+
+. --> .
+Salary above twenty-five is
+forty-seven over one hundred three.
+
+. --> .
+The joint of low experience and
+high salary is thirteen over one
+
+. --> .
+hundred three. Conditional high experience
+given high salary is thirty-four over
+
+. --> .
+forty-seven, about seventy-two percent.
+Reverse the condition and it is
+
+. --> .
+thirty-four over fifty-six,
+about sixty-one percent.
+
+. --> .
+A campus has fifty thousand students.
+
+. --> .
+We want their mean weekly
+soft-drink consumption.
+
+. --> .
+Survey five hundred. Each illuminated tile
+
+. --> .
+represents another
+hundred students selected.
+
+. --> .
+The sample mean is a statistic. It
+
+. --> .
+estimates the population
+mean, called a parameter.
+
+. --> .
+A new sample may produce a different
+
+. --> .
+estimate. The population
+target stays the same.
+
+. --> .
+Who reads the Post more often? Compare the
+
+. --> .
+blue-collar and professional
+groups in the survey.
+
+. --> .
+Eighteen of a hundred
+and twenty blue-collar
+
+. --> .
+respondents chose it. That
+gives fifteen percent.
+
+. --> .
+Fifty-one of a hundred and
+twenty-six professionals
+
+. --> .
+chose it. That is about forty percent.
+
+. --> .
+The groups differ in size. Use the
+
+. --> .
+share within each occupation
+to compare readership.
+
+. --> .
+A phone company needs a new price plan.
+
+. --> .
+One average bill could hide
+very different customers.
+
+. --> .
+Tara sorts two hundred bills
+into fifteen-dollar bands.
+
+. --> .
+How many are under thirty dollars?
+
+. --> .
+There are 71 in the first
+band and 37 in the next.
+
+. --> .
+A low-use plan deserves a closer look.
+
+. --> .
+Every point is a monthly
+bill in the textbook data.
+
+. --> .
+The horizontal scale measures dollars.
+
+. --> .
+Group adjacent values in fifteen-dollar
+bands. The first two bands contain 108 bills.
+
+. --> .
+Notice a second cluster near $100. A single
+mean of $43.59 would conceal that pattern.
+
+. --> .
+Each dot on this rising curve gives the
+
+. --> .
+running share of bills
+through a class boundary.
+
+. --> .
+Seventy-one bills fall in the first
+band. Add thirty-seven in the next band.
+
+. --> .
+By thirty dollars we have a hundred and
+
+. --> .
+eight of two hundred bills.
+That gives fifty-four percent.
+
+. --> .
+This cumulative curve
+is called an ogive. It
+
+. --> .
+never falls, because earlier
+bills stay in the count.
+
+. --> .
+An ogive plots the cumulative relative
+frequency at successive upper class
+
+. --> .
+boundaries. It can only rise or stay
+level. Read a cutoff across to the curve
+
+. --> .
+and then down to the data axis.
+
+. --> .
+For an ogive, accumulate counts in
+increasing order of the class
+
+. --> .
+boundaries. Divide by the total to find
+
+. --> .
+the cumulative relative frequency.
+
+. --> .
+In a separate example, thirty two of forty
+bills fall at or below a
+
+. --> .
+limit. The curve reaches eighty percent
+there.
+
+. --> .
+Raising the limit cannot reduce the count.
+
+. --> .
+The historical returns
+in this example form a
+
+. --> .
+bell shape. Their mean is ten percent.
+
+. --> .
+Move eight percentage points
+either way. Roughly sixty-eight
+
+. --> .
+percent lie between two
+and eighteen percent.
+
+. --> .
+Widen the band to two
+standard deviations. About
+
+. --> .
+ninety-five percent lie between
+minus six and twenty-six percent.
+
+. --> .
+These proportions are
+approximations for a roughly normal
+
+. --> .
+distribution. Check the
+shape before using them.
+
+. --> .
+In this salary example, a long
+
+. --> .
+right tail makes the normal
+approximation unreliable.
+
+. --> .
+The mean is twenty-eight thousand dollars.
+
+. --> .
+The standard deviation is
+three thousand dollars.
+
+. --> .
+Two standard deviations each way take
+
+. --> .
+us from twenty-two to
+thirty-four thousand dollars.
+
+. --> .
+Chebyshev guarantees at least
+seventy-five percent within this
+
+. --> .
+band. The actual share could be larger.
+
+. --> .
+Mira is considering a bakery. Even with no
+customers, the annual fixed cost is $10,000.
+
+. --> .
+Each loaf sells for $1.20. Ingredients and
+
+. --> .
+other variable costs take
+forty cents per loaf.
+
+. --> .
+Eighty cents remains to cover fixed costs.
+How many loaves must she sell to break even?
+
+. --> .
+The cost line starts at $10,000 and
+rises by forty cents for each loaf.
+
+. --> .
+Revenue starts at zero and rises by $1.20
+per loaf. Watch where the lines meet.
+
+. --> .
+At 12,500 loaves both totals equal $15,000.
+
+. --> .
+Each additional loaf adds
+eighty cents of profit.
+
+. --> .
+Mira keeps eighty cents per loaf after
+variable costs.
+
+. --> .
+Divide the ten thousand dollars of annual
+fixed costs by that
+
+. --> .
+contribution.
+
+. --> .
+Twelve thousand five hundred loaves cover
+the fixed costs exactly.
+
+. --> .
+Selling one more adds eighty cents to
+profit, assuming costs and
+
+. --> .
+prices stay fixed.
+
+. --> .
+Dev notices the bakery lights stay
+on even when nobody is baking.
+
+. --> .
+The ovens, however, consume more power
+when the bakery makes more bread.
+
+. --> .
+This bill mixes a fixed
+part with a variable part.
+
+. --> .
+Record output beside cost to estimate both.
+
+. --> .
+Plot tools produced across
+the page and daily electricity
+
+. --> .
+cost up the page. Each
+dot represents a day.
+
+. --> .
+The fitted line minimizes the sum of the
+
+. --> .
+squared vertical gaps.
+These gaps are residuals.
+
+. --> .
+The slope adds about two dollars
+and twenty-five cents per
+
+. --> .
+extra tool. The intercept
+estimates the cost at zero tools.
+
+. --> .
+At ten tools, the fitted bill is
+
+. --> .
+about thirty-two dollars.
+Individual days still vary.
+
+. --> .
+The least squares line minimises the sum
+of the squared vertical differences
+
+. --> .
+between observed and fitted values. The
+slope is the fitted change in y for one
+
+. --> .
+extra unit of x. Avoid projecting far
+outside the observed range.
+
+. --> .
+Use the workshop’s fitted line. At ten
+tools, the predicted cost is $32.05.
+
+. --> .
+Imagine the meter reads $36 instead.
+
+. --> .
+Trace the vertical gap from
+the line to the reading.
+
+. --> .
+The residual is positive. The model
+underestimated this example by $3.95.
+
+. --> .
+A fitted line predicts y from x. Each
+vertical prediction error is a residual.
+
+. --> .
+Squaring prevents
+cancellations. The fitted line
+
+. --> .
+makes their squared sum
+as small as possible.
+
+. --> .
+With an intercept and
+varying x, the slope divides
+
+. --> .
+sample covariance by the
+sample variance of x.
+
+. --> .
+The line passes through the two
+means. That determines the intercept.
+
+. --> .
+Draw lines through both
+sample means. Each observation
+
+. --> .
+now has a horizontal and
+a vertical deviation.
+
+. --> .
+Upper-right and lower-left
+points contribute positive
+
+. --> .
+products. Opposite signs
+contribute negative products.
+
+. --> .
+Average these products
+using n minus one. Divide
+
+. --> .
+the covariance by both
+sample standard deviations.
+
+. --> .
+The correlation is about
+zero point eight seven.
+
+. --> .
+It describes strong positive linear
+association, without establishing causation.
+
+. --> .
+A positive coefficient means larger values
+tend to go together.
+
+. --> .
+A negative coefficient means one tends to
+fall as the other rises.
+
+. --> .
+Values near either endpoint show a tight
+linear pattern.
+
+. --> .
+Near zero means weak linear association.
+
+. --> .
+A curved relationship can still be strong.
+
+. --> .
+A perfect downward line has correlation
+minus one.
+
+. --> .
+Covariance measures how two variables vary
+together using the products of their
+
+. --> .
+deviations from their means. Its sign
+indicates direction. Its magnitude depends
+
+. --> .
+on the measurement units.
+
+. --> .
+On a day above both means
+the product of deviations
+
+. --> .
+is positive. Below both
+means it is positive too.
+
+. --> .
+Mixed signs make negative
+products. Their sum tells us
+
+. --> .
+which tendency dominates, but
+the units affect its size.
+
+. --> .
+Divide sample covariance by the two
+positive sample standard deviations.
+
+. --> .
+Correlation is unitless and
+runs from minus one to plus one.
+
+. --> .
+The correlation coefficient measures the
+direction and strength of a linear
+
+. --> .
+relationship on a scale from −1 to +1.
+Both standard deviations must be positive.
+
+. --> .
+Zero correlation can coexist with a curved
+relationship.
+
+. --> .
+Subtract each mean. Divide each deviation
+by its own sample standard
+
+. --> .
+deviation. Now both columns use comparable
+units.
+
+. --> .
+Multiply each pair of standard scores.
+
+. --> .
+Sum those products and divide by n minus
+one.
+
+. --> .
+Pull the two standard deviations outside
+the sum.
+
+. --> .
+The remaining numerator is sample
+covariance.
+
+. --> .
+This gives Pearson's correlation.
+
+. --> .
+Take a simplified market
+model with an intercept of
+
+. --> .
+one percentage point and
+a slope of one point five.
+
+. --> .
+When the market return is two
+percent, the fitted return
+
+. --> .
+is four percent. The observed
+return here was five.
+
+. --> .
+The one point difference is the
+residual. The slope describes
+
+. --> .
+sensitivity in this model. An
+individual outcome can differ.
+
+. --> .
+A manager wants to compare
+customers across four
+
+. --> .
+regions. A survey at one
+branch misses three regions.
+
+. --> .
+Use a customer list for each region. Select
+
+. --> .
+people at random within every
+group, called a stratum.
+
+. --> .
+For an overall estimate, weight
+regional means by population
+
+. --> .
+shares. Equal sample counts can
+hide different region sizes.
+
+. --> .
+A larger sample reduces
+random error. It cannot
+
+. --> .
+repair a list that
+leaves out whole regions.
+
+. --> .
+Stratified sampling draws observations
+within every stratum. Cluster sampling
+
+. --> .
+randomly selects groups and surveys all or
+some of their members. Choose strata to
+
+. --> .
+represent subgroups. Clustering can reduce
+travel but similar neighbours may add
+
+. --> .
+little new information.
+
+. --> .
+Sampling error arises from observing a
+subset. Nonsampling errors include
+
+. --> .
+undercoverage, nonresponse and recording
+mistakes. A larger random sample can
+
+. --> .
+reduce sampling variation. More replies
+from the same missing-coverage design
+
+. --> .
+cannot fix it.
+
+. --> .
+Suppose each block of the city is a stratum.
+Draw a few households from every block.
+
+. --> .
+Now randomly choose
+entire blocks and survey
+
+. --> .
+everyone there. This is
+one-stage cluster sampling.
+
+. --> .
+The same number of
+interviews can cover fewer
+
+. --> .
+neighbourhoods and give
+a different estimate.
+
+. --> .
+Three of ten tokens are teal. What
+is the chance of drawing teal twice?
+
+. --> .
+Keep the first teal token out. Only two of
+
+. --> .
+the remaining nine are teal.
+Multiply the two chances.
+
+. --> .
+Return the first token instead. The
+second chance is again three in ten.
+
+. --> .
+Without replacement the
+chance is about six point
+
+. --> .
+seven percent. With replacement
+it rises to nine percent.
+
+. --> .
+A course advert says that
+52 percent of high scorers
+
+. --> .
+took the course. Tara
+wants a different answer.
+
+. --> .
+Out of 1,000 applicants, 100 score
+high. Of these, 52 took the course.
+
+. --> .
+Another 207 course users scored lower.
+The comparison must include all 259 users.
+
+. --> .
+Imagine one thousand applicants.
+One hundred score high.
+
+. --> .
+Fifty-two percent of
+that group took a course.
+
+. --> .
+Of the other nine hundred,
+twenty-three percent took
+
+. --> .
+the course. That adds two
+hundred and seven people.
+
+. --> .
+Among course takers,
+fifty-two of two hundred and
+
+. --> .
+fifty-nine scored high. The
+share is about twenty percent.
+
+. --> .
+That reverses the condition.
+A survey alone cannot
+
+. --> .
+show how much the course
+changed anyone’s score.
+
+. --> .
+In the first group, 100
+out of 1,000 applicants
+
+. --> .
+score high. Watch the
+two paths to the course.
+
+. --> .
+In a second group, 400 score high.
+
+. --> .
+Keep the same course rates
+within each score category.
+
+. --> .
+The share of course users scoring high rises
+to 60.1 percent. The starting mix matters.
+
+. --> .
+Imagine two classrooms with the same
+course participation rates within
+
+. --> .
+each score group. The second classroom
+starts with more high scorers.
+
+. --> .
+Among course users, the high scoring share
+can rise purely because the
+
+. --> .
+group changed. To evaluate a teaching
+effect, we
+
+. --> .
+need a fair comparison.
+
+. --> .
+Assume birthdays are independent
+and equally likely across
+
+. --> .
+three hundred and sixty-five
+days. Ignore leap years.
+
+. --> .
+Calculate the opposite event.
+The second birthday must
+
+. --> .
+avoid one date. The third must avoid two.
+
+. --> .
+Keep multiplying the
+chances of avoiding every
+
+. --> .
+earlier date. Subtract
+that product from one.
+
+. --> .
+At twenty-three people, a match
+is already more likely than
+
+. --> .
+not. There are two hundred and
+fifty-three possible pairs.
+
+. --> .
+A host hides one prize behind three
+doors. Dev chooses the first door.
+
+. --> .
+The host knows the answer and always
+opens an unchosen losing door.
+
+. --> .
+The first choice wins one time in three.
+
+. --> .
+Switching wins whenever
+the first choice was wrong.
+
+. --> .
+Choose a curtain. One hides
+a twenty-thousand-dollar car.
+
+. --> .
+The others hide nothing.
+The trip is still an option.
+
+. --> .
+You choose A. Each location
+began equally likely,
+
+. --> .
+so A has one chance in three
+and the other pair has two.
+
+. --> .
+The host knows the answer and
+always reveals an empty unchosen
+
+. --> .
+curtain. If both are empty he
+chooses fairly. He opens C.
+
+. --> .
+If the car is behind A,
+the host can reveal B or C.
+
+. --> .
+The path to revealing C
+has probability one sixth.
+
+. --> .
+If B hides the car, the host
+must reveal C. This path has
+
+. --> .
+probability one third. If C
+hides it, he cannot reveal C.
+
+. --> .
+Divide by the total probability
+of seeing C, one half.
+
+. --> .
+A now has one third. Switching
+to B wins two thirds of the time.
+
+. --> .
+Staying gives a one-third
+chance of the car. Its expected
+
+. --> .
+prize is about six thousand six
+hundred sixty-seven dollars.
+
+. --> .
+Switching doubles that expected value.
+
+. --> .
+You can still win nothing,
+even with the better odds.
+
+. --> .
+For a risk-neutral player, take the trip if
+
+. --> .
+its personal value
+exceeds thirteen thousand
+
+. --> .
+three hundred thirty-three
+dollars and a third.
+
+. --> .
+Otherwise switching is at least as good.
+
+. --> .
+Suppose the first choice is A. The host must
+open a losing door and breaks ties fairly.
+
+. --> .
+If the prize is behind A, opening C is a
+coin toss. If behind B, the host must open C.
+
+. --> .
+After C opens, the two
+remaining paths weigh
+
+. --> .
+one sixth and one third.
+Divide by their sum.
+
+. --> .
+Switching to B wins two thirds
+of the time under these rules.
+
+. --> .
+Your first door wins only if you picked
+the prize immediately.
+
+. --> .
+That happens one time in three.
+
+. --> .
+In the other two cases the prize starts
+elsewhere.
+
+. --> .
+The host always reveals a losing door.
+
+. --> .
+Switching wins in both initially wrong
+cases.
+
+. --> .
+If the host chose blindly, we would need a
+different calculation.
+
+. --> .
+Start by asking what the observations mean.
+
+. --> .
+Identify the variable and its scale.
+Choose the chart for the question.
+
+. --> .
+Summarise centre with mean,
+median, mode or quartiles,
+
+. --> .
+summarise spread with range, IQR,
+variance, standard deviation or CV.
+
+. --> .
+Use z scores and box plots
+to investigate extremes.
+
+. --> .
+And probability helps reason
+about what may happen next.
+
+. --> .
+The goal is not collecting formulas.
+It is using evidence to make
+
+. --> .
+a sound business decision.
+
+. --> .
+Mira and Dev return to the counter.
+They both expect ten orders tomorrow.
+
+. --> .
+Mira can prepare a small reserve. Dev
+keeps ingredients ready for another batch.
+
+. --> .
+To choose a quantity, compare the cost of
+wasted lunches with the cost of lost sales.
+
+. --> .
+Ask who had a chance to be counted.
+
+. --> .
+A sample can miss a whole
+part of the population.
+
+. --> .
+Check the scale, the units,
+the denominator and the shape.
+
+. --> .
+Then compare a typical value
+with a measure of spread.
+
+. --> .
+Finally ask what action
+would change. A statistic
+
+. --> .
+becomes useful when it
+helps you make that choice.
+
+. --> .
+Tomorrow’s demand is uncertain. A clear graph
+can show the risk that an average hides.
+
+. --> .
+Start with the decision. Keep the unit,
+
+. --> .
+the comparison and the limits
+of the evidence in view.
+
+. --> .
+Back on Market Street, both
+shopkeepers still expect ten orders.
+
+. --> .
+The steadier shop can plan
+close to ten. The second
+
+. --> .
+shop has more reason to
+hold flexible ingredients.
+
+. --> .
+The right stock depends on
+waste, the cost of running
+
+. --> .
+out and demand. Now we
+know what to measure next.

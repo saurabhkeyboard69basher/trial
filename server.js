@@ -7,9 +7,11 @@ const PORT = process.env.PORT || 8085;
 const HOST = process.env.HOST || '0.0.0.0';
 const ROOT_DIR = __dirname;
 const UPLOADS_DIR = path.join(ROOT_DIR, 'uploads');
+const CAPTIONS_DIR = path.join(ROOT_DIR, 'captions');
 const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 const SEED_DATA_DIR = path.join(ROOT_DIR, 'data');
 const DATA_DIR = process.env.DATA_DIR || SEED_DATA_DIR;
+const USER_CAPTIONS_DIR = path.join(DATA_DIR, 'captions');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const SEED_NOTE_FILE = path.join(ROOT_DIR, 'note.txt');
 const NOTE_FILE = process.env.DATA_DIR ? path.join(DATA_DIR, 'note.txt') : SEED_NOTE_FILE;
@@ -28,7 +30,26 @@ function getVideoSrc(video) {
 }
 
 if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+if (!fs.existsSync(CAPTIONS_DIR)) fs.mkdirSync(CAPTIONS_DIR, { recursive: true });
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(USER_CAPTIONS_DIR)) fs.mkdirSync(USER_CAPTIONS_DIR, { recursive: true });
+
+function srtToVtt(raw) {
+  const clean = String(raw || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
+  if (clean.startsWith('WEBVTT')) return clean + '\n';
+  const blocks = clean
+    .split(/\n{2,}/)
+    .map((block) => {
+      const lines = block.split('\n');
+      const timeIdx = lines.findIndex((l) => l.includes('-->'));
+      if (timeIdx === -1) return '';
+      const timing = lines[timeIdx].replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+      const text = lines.slice(timeIdx + 1).join('\n').trim();
+      return text ? `${timing}\n${text}` : '';
+    })
+    .filter(Boolean);
+  return 'WEBVTT\n\n' + blocks.join('\n\n') + '\n';
+}
 const seedDb = path.join(SEED_DATA_DIR, 'db.seed.json');
 if (!fs.existsSync(DB_FILE) && fs.existsSync(seedDb)) {
   fs.copyFileSync(seedDb, DB_FILE);
@@ -49,6 +70,7 @@ function loadDb() {
     try {
       const parsed = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
       let seedDescriptions = {};
+      let seedCaptions = {};
       if (fs.existsSync(seedDb)) {
         try {
           const seedParsed = JSON.parse(fs.readFileSync(seedDb, 'utf8'));
@@ -56,16 +78,26 @@ function loadDb() {
             if (sv.description) {
               seedDescriptions[sv.filename] = sv.description;
             }
+            if (Array.isArray(sv.captions) && sv.captions.length > 0) {
+              seedCaptions[sv.filename] = sv.captions;
+            }
           }
         } catch (_) {}
       }
       let backfilled = false;
       parsed.videos = (parsed.videos || []).map((v) => {
         const desc = v.description || seedDescriptions[v.filename] || '';
-        if (!v.description && desc) backfilled = true;
+        const captions =
+          Array.isArray(v.captions) && v.captions.length > 0
+            ? v.captions
+            : seedCaptions[v.filename] || [];
+        if ((!v.description && desc) || ((!v.captions || v.captions.length === 0) && captions.length > 0)) {
+          backfilled = true;
+        }
         return {
           ...v,
           description: desc,
+          captions,
           likedBy: Array.isArray(v.likedBy) ? v.likedBy : [],
           dislikedBy: Array.isArray(v.dislikedBy) ? v.dislikedBy : [],
           likes: Array.isArray(v.likedBy) ? v.likedBy.length : Number(v.likes || 0),
@@ -374,16 +406,39 @@ function renderVideoCard(v, uid, showWatchLink = true) {
   const likesCount = (v.likedBy || []).length;
   const unlikesCount = (v.dislikedBy || []).length;
   const commentsCount = (v.comments || []).length;
+  const captions = Array.isArray(v.captions) ? v.captions : [];
+  const defaultOpenTranscript = !showWatchLink && captions.length > 0;
 
   return `
     <article class="video-card">
       <div class="video-media-box">
-        <video controls preload="metadata">
+        <video controls preload="metadata" data-video-id="${v.id}">
           <source src="${videoPath}" type="video/mp4">
           Your browser does not support HTML5 video.
         </video>
+        <div class="caption-overlay" data-video-id="${v.id}" hidden></div>
         <span class="hd-badge">HD</span>
       </div>
+      ${
+        captions.length > 0
+          ? `<div class="transcript-toolbar">
+        <select class="caption-select" aria-label="Choose captions or transcript">
+          <option value="">Captions: Off</option>
+          ${captions
+            .map(
+              (c) =>
+                `<option value="/captions/${encodeURIComponent(c.file)}">Captions: ${escapeHtml(c.label)}</option>`
+            )
+            .join('')}
+        </select>
+        <button type="button" class="transcript-toggle-btn ${defaultOpenTranscript ? 'active' : ''}">Transcript</button>
+      </div>
+      <div class="transcript-panel" ${defaultOpenTranscript ? '' : 'hidden'}>
+        <input type="text" class="transcript-search" placeholder="Search spoken transcript...">
+        <div class="transcript-list"><p class="transcript-empty">Loading transcript...</p></div>
+      </div>`
+          : ''
+      }
       <div class="video-meta">
         <div class="video-title-row">
           <a class="video-title" href="/watch?id=${v.id}">${escapeHtml(v.title)}</a>
@@ -750,6 +805,24 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
               <textarea name="description" rows="2" placeholder="Description..." style="margin:0; padding:6px; background:#252525; color:#fff; border:1px solid #363636;">${escapeHtml(row.description || '')}</textarea>
               <button type="submit" name="updateVideo" value="1" style="background:#ff9000; color:#000; border:none; padding:6px 10px; font-weight:bold; cursor:pointer; align-self:flex-start;">Save Details</button>
             </form>
+            <div style="margin-top:10px; padding-top:8px; border-top:1px solid #2c2c2c;">
+              <div style="font-size:11px; color:#94a3b8; margin-bottom:4px;">Captions / Transcripts:</div>
+              ${
+                (row.captions || []).length === 0
+                  ? '<span style="font-size:11px; color:#6b7280;">None yet</span>'
+                  : (row.captions || [])
+                      .map(
+                        (cap) =>
+                          `<span style="display:inline-flex; align-items:center; gap:6px; background:#252525; border:1px solid #363636; padding:2px 6px; margin:2px 4px 2px 0; font-size:11px;">${escapeHtml(cap.label)} <a href="/manage?delCaption=${encodeURIComponent(cap.id)}&videoId=${row.id}" style="color:#f87171; font-weight:bold;">&times;</a></span>`
+                      )
+                      .join('')
+              }
+              <form class="caption-upload-form" data-video-id="${row.id}" style="display:flex; gap:4px; margin-top:6px; flex-wrap:wrap;">
+                <input type="text" name="label" placeholder="Label (e.g. Hindi)" style="flex:1; min-width:90px; margin:0; padding:5px; font-size:11px;" required>
+                <input type="file" name="captionFile" accept=".vtt,.srt,text/vtt" style="flex:1; min-width:120px; margin:0; padding:4px; font-size:11px;" required>
+                <button type="submit" style="padding:5px 8px; font-size:11px; background:#252525; color:#ff9000; border:1px solid #ff9000;">Add .srt/.vtt</button>
+              </form>
+            </div>
           </td>
           <td>${(row.likedBy || []).length}</td>
           <td>${(row.comments || []).length}</td>
@@ -781,6 +854,22 @@ ${renderFooter()}
     } else {
       status.textContent = data.error || 'Upload failed.';
     }
+  });
+  document.querySelectorAll('.caption-upload-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const videoId = form.dataset.videoId;
+      const label = form.querySelector('input[name="label"]').value.trim();
+      const file = form.querySelector('input[name="captionFile"]').files[0];
+      if (!file || !label) return;
+      const res = await fetch('/api/caption-upload?videoId=' + encodeURIComponent(videoId) + '&label=' + encodeURIComponent(label) + '&filename=' + encodeURIComponent(file.name), {
+        method: 'POST',
+        body: file
+      });
+      const data = await res.json();
+      if (data.success) location.reload();
+      else alert(data.error || 'Caption upload failed');
+    });
   });
 </script>
 </body>
@@ -872,6 +961,19 @@ const server = http.createServer(async (req, res) => {
     return fs.createReadStream(target).pipe(res);
   }
 
+  if (pathname.startsWith('/captions/')) {
+    const safeName = path.basename(decodeURIComponent(pathname.replace('/captions/', '')));
+    const userCap = path.join(USER_CAPTIONS_DIR, safeName);
+    const bundledCap = path.join(CAPTIONS_DIR, safeName);
+    const capPath = fs.existsSync(userCap) ? userCap : bundledCap;
+    if (!fs.existsSync(capPath)) {
+      res.writeHead(404);
+      return res.end('Not found');
+    }
+    res.writeHead(200, { 'Content-Type': 'text/vtt; charset=utf-8', 'Cache-Control': 'no-store' });
+    return fs.createReadStream(capPath).pipe(res);
+  }
+
   if (pathname.startsWith('/uploads/')) {
     const rel = decodeURIComponent(pathname.replace('/uploads/', ''));
     const safePath = path.join(UPLOADS_DIR, path.basename(rel));
@@ -954,6 +1056,31 @@ const server = http.createServer(async (req, res) => {
       return res.end(JSON.stringify({ success: true, comment, totalComments: vid.comments.length }));
     }
     return res.end(JSON.stringify({ success: false }));
+  }
+
+  if (pathname === '/api/caption-upload' && req.method === 'POST') {
+    if (!loggedInUser) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Unauthorized' }));
+    }
+    const videoId = parseInt(query.videoId || '0', 10);
+    const label = (query.label || 'Captions').trim().slice(0, 40);
+    const target = db.videos.find((v) => v.id === videoId);
+    if (!target) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false, error: 'Video not found' }));
+    }
+    const rawText = (await readBody(req)).toString('utf8');
+    const vttText = srtToVtt(rawText);
+    const safeSlug = label.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'track';
+    const capId = `${safeSlug}_${Date.now()}`;
+    const outFile = `video_${videoId}_${capId}.vtt`;
+    fs.writeFileSync(path.join(USER_CAPTIONS_DIR, outFile), vttText, 'utf8');
+    target.captions = target.captions || [];
+    target.captions.push({ id: capId, label, lang: safeSlug.slice(0, 8), file: outFile });
+    saveDb();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ success: true }));
   }
 
   if (pathname === '/api/upload' && req.method === 'POST') {
@@ -1128,6 +1255,15 @@ const server = http.createServer(async (req, res) => {
           saveDb();
           msg = 'Video details updated!';
         }
+      }
+    }
+    if (query.delCaption && query.videoId) {
+      const vidId = parseInt(query.videoId, 10);
+      const target = db.videos.find((v) => v.id === vidId);
+      if (target) {
+        target.captions = (target.captions || []).filter((c) => c.id !== query.delCaption);
+        saveDb();
+        msg = 'Caption track removed!';
       }
     }
     if (query.delete) {
