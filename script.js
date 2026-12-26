@@ -448,3 +448,66 @@ document.querySelectorAll(".comment-form").forEach((form) => {
       });
   });
 });
+
+// Festive Christmas & New Year Exit-Intent Popup Controller
+(function () {
+  const modal = document.getElementById("exitHolidayModal");
+  if (!modal) return;
+  const closeBtn = document.getElementById("exitModalClose");
+  const dismissBtn = document.getElementById("exitModalDismiss");
+  const STORAGE_KEY = "cornhub_exit_banner_shown";
+  let armTime = Date.now() + 800;
+  let maxScrollY = 0;
+
+  function showExitBanner() {
+    if (!modal.hidden) return;
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === "1") return;
+      sessionStorage.setItem(STORAGE_KEY, "1");
+    } catch (_) {}
+    modal.hidden = false;
+  }
+
+  function hideExitBanner() {
+    modal.hidden = true;
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", hideExitBanner);
+  if (dismissBtn) dismissBtn.addEventListener("click", hideExitBanner);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) hideExitBanner();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) hideExitBanner();
+  });
+
+  // Desktop exit-intent: pointer moves upward out of top viewport edge
+  document.addEventListener("mouseout", (e) => {
+    if (Date.now() < armTime) return;
+    const related = e.relatedTarget || e.toElement;
+    if (!related && e.clientY <= 16) {
+      showExitBanner();
+    }
+  });
+
+  // Tab switch / minimize exit-intent fallback
+  document.addEventListener("visibilitychange", () => {
+    if (Date.now() < armTime) return;
+    if (document.visibilityState === "hidden") {
+      showExitBanner();
+    }
+  });
+
+  // Mobile upward scroll-to-exit intent fallback (scrolled past 260px then jumps back to top)
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY || 0;
+      if (y > maxScrollY) maxScrollY = y;
+      if (Date.now() >= armTime && maxScrollY > 260 && y <= 15) {
+        showExitBanner();
+      }
+    },
+    { passive: true }
+  );
+})();
