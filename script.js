@@ -481,6 +481,9 @@ document.querySelectorAll(".comment-form").forEach((form) => {
     if (e.key === "Escape" && !modal.hidden) hideExitBanner();
   });
 
+  // Automatically appear 5 seconds after entering the website (once per session)
+  setTimeout(showExitBanner, 5000);
+
   // Desktop exit-intent: pointer moves upward out of top viewport edge
   document.documentElement.addEventListener("mouseleave", (e) => {
     if (Date.now() < armTime) return;
