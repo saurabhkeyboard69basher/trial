@@ -482,10 +482,16 @@ document.querySelectorAll(".comment-form").forEach((form) => {
   });
 
   // Desktop exit-intent: pointer moves upward out of top viewport edge
+  document.documentElement.addEventListener("mouseleave", (e) => {
+    if (Date.now() < armTime) return;
+    if (e.clientY <= 24) {
+      showExitBanner();
+    }
+  });
   document.addEventListener("mouseout", (e) => {
     if (Date.now() < armTime) return;
     const related = e.relatedTarget || e.toElement;
-    if (!related && e.clientY <= 16) {
+    if (!related && e.clientY <= 20) {
       showExitBanner();
     }
   });
