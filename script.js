@@ -1,4 +1,4 @@
-// Match each video box to the exact natural video frame aspect ratio
+// Match each video box to the exact natural video frame aspect ratio & count homepage plays
 document.querySelectorAll(".video-media-box video").forEach((video) => {
   const syncAspectRatio = () => {
     if (video.videoWidth && video.videoHeight && video.parentElement) {
@@ -7,6 +7,22 @@ document.querySelectorAll(".video-media-box video").forEach((video) => {
   };
   video.addEventListener("loadedmetadata", syncAspectRatio);
   if (video.readyState >= 1) syncAspectRatio();
+
+  const card = video.closest(".video-card");
+  if (card && card.querySelector(".watch-btn") && video.dataset.videoId) {
+    video.addEventListener(
+      "play",
+      () => {
+        fetch("/api/view", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: Number(video.dataset.videoId) }),
+          keepalive: true,
+        }).catch(() => {});
+      },
+      { once: true }
+    );
+  }
 });
 
 // WebVTT parser & cache for selectable captions + interactive transcript

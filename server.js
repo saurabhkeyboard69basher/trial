@@ -768,7 +768,7 @@ function renderCommentsBlock(v) {
   `;
 }
 
-function renderVideoCard(v, uid, showWatchLink = true) {
+function renderVideoCard(v, uid, showWatchLink = true, loggedInUser = null) {
   const videoPath = getVideoSrc(v);
   const liked = (v.likedBy || []).includes(uid);
   const disliked = (v.dislikedBy || []).includes(uid);
@@ -829,8 +829,7 @@ function renderVideoCard(v, uid, showWatchLink = true) {
         </div>
         ${v.description ? `<p class="video-desc">${escapeHtml(v.description)}</p>` : ''}
         <div class="stats-line">
-          <span>${v.views || 0} views</span>
-          <span>&bull;</span>
+          ${loggedInUser ? `<span><strong>${v.views || 0}</strong> views</span><span>&bull;</span>` : ''}
           <span><strong class="likes-count-${v.id}">${likesCount}</strong> likes</span>
           <span>&bull;</span>
           <span><strong class="unlikes-count-${v.id}">${unlikesCount}</strong> unlikes</span>
@@ -882,7 +881,7 @@ ${renderHeader('home', search, categoryFilter, categories, loggedInUser)}
       <div class="grid">
         ${
           filtered.length > 0
-            ? filtered.map((v) => renderVideoCard(v, uid, true)).join('')
+            ? filtered.map((v) => renderVideoCard(v, uid, true, loggedInUser)).join('')
             : `<div class="empty-results">
                 <p class="empty-results-msg">No matching videos found.</p>
                 ${
@@ -923,7 +922,7 @@ ${renderHeader('videos', '', '', categories, loggedInUser)}
   <div class="page-shell">
     <div class="watch-container" style="margin:0; padding:0; max-width:none;">
       <p style="margin-bottom:12px;"><a href="/" style="color:#ff9000; font-weight:bold;">&larr; Back to All Videos</a></p>
-      ${renderVideoCard(v, uid, false)}
+      ${renderVideoCard(v, uid, false, loggedInUser)}
     </div>
     ${renderSidebar(loggedInUser)}
   </div>
@@ -1229,7 +1228,7 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
 
   <table>
     <tr>
-      <th>ID</th><th>Video</th><th>Details (Title / Category / Description)</th><th>Likes</th><th>Comments</th><th>Action</th>
+      <th>ID</th><th>Video</th><th>Details (Title / Category / Description)</th><th>Views</th><th>Likes</th><th>Comments</th><th>Action</th>
     </tr>
     ${[...db.videos]
       .sort((a, b) => (a.order ?? a.id) - (b.order ?? b.id))
@@ -1267,6 +1266,7 @@ ${renderHeader('manage', '', '', categories, loggedInUser)}
               </form>
             </div>
           </td>
+          <td>${row.views || 0}</td>
           <td>${(row.likedBy || []).length}</td>
           <td style="text-align:left; max-width:260px;">
             <div style="font-weight:bold; margin-bottom:4px;">${(row.comments || []).length} total</div>
@@ -1481,6 +1481,27 @@ const server = http.createServer(async (req, res) => {
     const rel = decodeURIComponent(pathname.replace('/uploads/', ''));
     const safePath = path.join(UPLOADS_DIR, path.basename(rel));
     return serveStaticVideo(req, res, safePath);
+  }
+
+  if (pathname === '/api/view' && req.method === 'POST') {
+    if (!isSameOriginRequest(req) || !String(req.headers['content-type'] || '').toLowerCase().includes('application/json')) {
+      logSecurityEvent('cross_site_blocked', 'path=/api/view', req);
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false }));
+    }
+    if (!checkRateLimit('view:' + getClientIp(req), 30, 60 * 1000)) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ success: false }));
+    }
+    ensureVisitorId(req, res);
+    const data = await readJsonBody(req);
+    const vid = db.videos.find((v) => v.id === Number(data.id));
+    if (vid) {
+      vid.views = Number(vid.views || 0) + 1;
+      saveDb();
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ success: true }));
   }
 
   if (pathname === '/api/like' && req.method === 'POST') {
