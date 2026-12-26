@@ -136,6 +136,22 @@ function loadDb() {
       if (url) updated.url = url;
       return updated;
     });
+    parsed.visitors =
+      parsed.visitors && typeof parsed.visitors === 'object' && !Array.isArray(parsed.visitors) ? parsed.visitors : {};
+    for (const v of parsed.videos) {
+      for (const uid of [...(v.likedBy || []), ...(v.dislikedBy || [])]) {
+        if (uid && !parsed.visitors[uid]) {
+          parsed.visitors[uid] = {
+            firstSeen: v.uploaded_at || 'Before tracking',
+            lastSeen: v.uploaded_at || 'Before tracking',
+            lastSeenTs: 0,
+            visits: 1,
+            source: 'before',
+          };
+          backfilled = true;
+        }
+      }
+    }
     if (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD && (!parsed.users || parsed.users.length === 0)) {
       parsed.users = [
         {
@@ -195,7 +211,7 @@ function loadDb() {
     uploaded_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
   }));
 
-  const initial = { videos, users: [], nextVideoId: videos.length + 1 };
+  const initial = { videos, users: [], visitors: {}, nextVideoId: videos.length + 1 };
   fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2));
   return initial;
 }
@@ -523,10 +539,34 @@ function parseCookies(req) {
   return cookies;
 }
 
-function ensureVisitorId(req, res) {
+function recordVisitorVisit(uid, deferSave = false) {
+  if (!uid) return;
+  const now = Date.now();
+  const isoNow = new Date(now).toISOString().slice(0, 19).replace('T', ' ');
+  db.visitors = db.visitors && typeof db.visitors === 'object' && !Array.isArray(db.visitors) ? db.visitors : {};
+  const existing = db.visitors[uid];
+  if (!existing) {
+    db.visitors[uid] = {
+      firstSeen: isoNow,
+      lastSeen: isoNow,
+      lastSeenTs: now,
+      visits: 1,
+      source: 'now',
+    };
+    if (!deferSave) saveDb();
+  } else if (!existing.lastSeenTs || now - Number(existing.lastSeenTs) > 5 * 60 * 1000) {
+    existing.visits = Number(existing.visits || 1) + 1;
+    existing.lastSeen = isoNow;
+    existing.lastSeenTs = now;
+    if (!deferSave) saveDb();
+  }
+}
+
+function ensureVisitorId(req, res, opts = {}) {
   const cookies = parseCookies(req);
   const verifiedUid = cookies.cornhub_uid ? verifySignedValue(cookies.cornhub_uid) : null;
   if (verifiedUid) {
+    if (opts.trackVisit) recordVisitorVisit(verifiedUid, Boolean(opts.deferSave));
     return verifiedUid;
   }
   const uid = crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
@@ -536,6 +576,7 @@ function ensureVisitorId(req, res) {
     'Set-Cookie',
     `cornhub_uid=${encodeURIComponent(signedUid)}; HttpOnly; Path=/; Max-Age=31536000; SameSite=Lax${secureFlag}`
   );
+  if (opts.trackVisit) recordVisitorVisit(uid, Boolean(opts.deferSave));
   return uid;
 }
 
@@ -671,7 +712,7 @@ function renderHeader(activeTab, search = '', categoryFilter = '', categories = 
       <div class="header-auth">
         ${
           loggedInUser
-            ? `<span style="color:#94a3b8;">Admin: ${escapeHtml(loggedInUser)}</span><a class="auth-highlight" href="/manage">Manage Videos</a><a href="/logout">Logout</a>`
+            ? `<span style="color:#94a3b8;">Admin: ${escapeHtml(loggedInUser)}</span><a class="auth-highlight" href="/stats">Visitor Stats</a><a class="auth-highlight" href="/manage">Manage Videos</a><a href="/logout">Logout</a>`
             : db.users.length > 0
               ? `<a href="/login">Maalik Ji Ka Login</a><a class="auth-highlight" href="/manage">Manage</a>`
               : `<a href="/login">Maalik Ji Ka Login</a><a href="/register">Admin Setup</a><a class="auth-highlight" href="/manage">Manage</a>`
@@ -1121,6 +1162,157 @@ ${renderFooter()}
 </html>`;
 }
 
+function renderStats(loggedInUser) {
+  const categories = getAllCategories();
+  const visitorsMap = db.visitors && typeof db.visitors === 'object' && !Array.isArray(db.visitors) ? db.visitors : {};
+  const visitorEntries = Object.entries(visitorsMap).map(([uid, info]) => ({
+    uid,
+    firstSeen: info.firstSeen || 'Unknown',
+    lastSeen: info.lastSeen || 'Unknown',
+    lastSeenTs: Number(info.lastSeenTs || 0),
+    visits: Number(info.visits || 1),
+    source: info.source === 'before' ? 'before' : 'now',
+  }));
+
+  const now = Date.now();
+  const totalUnique = visitorEntries.length;
+  const fromBefore = visitorEntries.filter((v) => v.source === 'before').length;
+  const newSinceNow = visitorEntries.filter((v) => v.source === 'now').length;
+  const returningVisitors = visitorEntries.filter((v) => v.visits > 1).length;
+  const active24h = visitorEntries.filter((v) => v.lastSeenTs > 0 && now - v.lastSeenTs <= 24 * 60 * 60 * 1000).length;
+  const active5m = visitorEntries.filter((v) => v.lastSeenTs > 0 && now - v.lastSeenTs <= 5 * 60 * 1000).length;
+  const totalVisits = visitorEntries.reduce((acc, v) => acc + v.visits, 0);
+  const totalViews = db.videos.reduce((acc, v) => acc + Number(v.views || 0), 0);
+  const recentVisitors = [...visitorEntries]
+    .sort((a, b) => b.lastSeenTs - a.lastSeenTs)
+    .slice(0, 50);
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Visitor Stats - CornHub</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .stats-main { max-width: 1200px; margin: 24px auto; padding: 0 16px 40px; }
+    .stats-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .stats-top h1 { font-size: 22px; color: #ffffff; }
+    .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat-card { background: #1b1b1b; border: 1px solid #2c2c2c; border-top: 3px solid #ff9000; padding: 16px; }
+    .stat-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .stat-value { font-size: 28px; font-weight: 900; color: #ffffff; }
+    .stat-value.accent { color: #ff9000; }
+    .stat-note { font-size: 11px; color: #6b7280; margin-top: 4px; }
+    .panel { background: #1b1b1b; border: 1px solid #2c2c2c; border-top: 3px solid #ff9000; padding: 20px; margin-bottom: 22px; overflow-x: auto; }
+    .panel h2 { color: #ffffff; margin-bottom: 12px; font-size: 17px; }
+    table { width: 100%; border-collapse: collapse; background: #1b1b1b; border: 1px solid #2c2c2c; }
+    th, td { padding: 9px 10px; border: 1px solid #2c2c2c; text-align: center; font-size: 12px; }
+    th { background: #252525; color: #ff9000; }
+    .badge-before { background: #3f2e12; color: #fbbf24; padding: 2px 6px; font-size: 11px; font-weight: bold; }
+    .badge-now { background: #143322; color: #4ade80; padding: 2px 6px; font-size: 11px; font-weight: bold; }
+    .uid-cell { font-family: Consolas, monospace; font-size: 11px; color: #cbd5e1; text-align: left; }
+    .stats-btn { background: #ff9000; color: #000000; padding: 8px 14px; font-weight: bold; display: inline-block; }
+    .stats-btn.secondary { background: #252525; color: #ff9000; border: 1px solid #ff9000; }
+  </style>
+</head>
+<body>
+${renderHeader('stats', '', '', categories, loggedInUser)}
+<main class="stats-main">
+  <div class="stats-top">
+    <h1>Private Owner Stats &mdash; Unique Visitors</h1>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="/stats" class="stats-btn">Refresh Stats</a>
+      <a href="/manage" class="stats-btn secondary">&larr; Studio Manager</a>
+    </div>
+  </div>
+
+  <div class="stats-cards">
+    <div class="stat-card">
+      <div class="stat-label">Total Unique Visitors</div>
+      <div class="stat-value accent">${totalUnique}</div>
+      <div class="stat-note">Unique IDs tracked (Before + Now)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Before (Historical IDs)</div>
+      <div class="stat-value">${fromBefore}</div>
+      <div class="stat-note">Captured prior via reactions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Now (Tracked Site IDs)</div>
+      <div class="stat-value">${newSinceNow}</div>
+      <div class="stat-note">Unique IDs since full tracking</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Active Last 24h / 5m</div>
+      <div class="stat-value">${active24h} <span style="font-size:15px; color:#94a3b8;">/ ${active5m}</span></div>
+      <div class="stat-note">24h active / online now (5m)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Returning Visitors</div>
+      <div class="stat-value">${returningVisitors}</div>
+      <div class="stat-note">${totalVisits} total visit sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Video Views</div>
+      <div class="stat-value">${totalViews}</div>
+      <div class="stat-note">Across ${db.videos.length} video${db.videos.length === 1 ? '' : 's'}</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Per-Video Views &amp; Engagement (Owner Only)</h2>
+    <table>
+      <tr><th>ID</th><th>Title</th><th>Category</th><th>Views</th><th>Likes</th><th>Unlikes</th><th>Comments</th></tr>
+      ${[...db.videos]
+        .sort((a, b) => (a.order ?? a.id) - (b.order ?? b.id))
+        .map(
+          (v) =>
+            `<tr>
+              <td>${v.id}</td>
+              <td style="text-align:left;"><strong>${escapeHtml(v.title)}</strong></td>
+              <td>${escapeHtml(v.category)}</td>
+              <td style="color:#ff9000; font-weight:bold;">${v.views || 0}</td>
+              <td>${(v.likedBy || []).length}</td>
+              <td>${(v.dislikedBy || []).length}</td>
+              <td>${(v.comments || []).length}</td>
+            </tr>`
+        )
+        .join('')}
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Unique Visitor IDs (Latest ${recentVisitors.length} of ${totalUnique})</h2>
+    ${
+      recentVisitors.length === 0
+        ? '<p style="color:#94a3b8;">No unique visitors recorded yet.</p>'
+        : `<table>
+            <tr><th>#</th><th>Unique Visitor ID</th><th>Origin</th><th>Visits</th><th>First Seen (UTC)</th><th>Last Seen (UTC)</th></tr>
+            ${recentVisitors
+              .map(
+                (v, idx) =>
+                  `<tr>
+                    <td>${idx + 1}</td>
+                    <td class="uid-cell">${escapeHtml(v.uid)}</td>
+                    <td>${v.source === 'before' ? '<span class="badge-before">Before</span>' : '<span class="badge-now">Now</span>'}</td>
+                    <td><strong>${v.visits}</strong></td>
+                    <td>${escapeHtml(v.firstSeen)}</td>
+                    <td>${escapeHtml(v.lastSeen)}</td>
+                  </tr>`
+              )
+              .join('')}
+          </table>`
+    }
+  </div>
+</main>
+${renderFooter()}
+</body>
+</html>`;
+}
+
 function renderManage(loggedInUser, message = '', csrfToken = '', isError = false, pendingConfirm = null) {
   const categories = getAllCategories();
   const noteText = readNote();
@@ -1157,6 +1349,10 @@ function renderManage(loggedInUser, message = '', csrfToken = '', isError = fals
 <body>
 ${renderHeader('manage', '', '', categories, loggedInUser)}
 <main class="manage-main">
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+    <strong style="color:#ffffff; font-size:16px;">Studio Manager</strong>
+    <a href="/stats" style="background:#252525; color:#ff9000; border:1px solid #ff9000; padding:8px 14px; font-weight:bold; font-size:12px;">Owner Visitor Stats &rarr;</a>
+  </div>
   ${message ? `<p class="message${isError ? ' error' : ''}">${escapeHtml(message)}</p>` : ''}
   ${
     pendingConfirm
@@ -1368,12 +1564,12 @@ const server = http.createServer(async (req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname;
   const query = Object.fromEntries(parsedUrl.searchParams.entries());
-  const isAdminPath = pathname === '/manage' || pathname === '/api/upload' || pathname === '/api/caption-upload';
+  const isAdminPath = pathname === '/manage' || pathname === '/stats' || pathname === '/api/upload' || pathname === '/api/caption-upload';
   const sessionData = getSessionData(req, isAdminPath);
   const loggedInUser = sessionData ? sessionData.username : null;
 
   if (pathname === '/' || pathname === '/index.html') {
-    const uid = ensureVisitorId(req, res);
+    const uid = ensureVisitorId(req, res, { trackVisit: true });
     return sendCompressedResponse(
       req,
       res,
@@ -1384,7 +1580,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/watch') {
-    const uid = ensureVisitorId(req, res);
+    const uid = ensureVisitorId(req, res, { trackVisit: true, deferSave: true });
     const id = parseInt(query.id || '0', 10);
     const video = db.videos.find((v) => v.id === id);
     if (!video) {
@@ -1403,13 +1599,31 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/license') {
-    ensureVisitorId(req, res);
+    ensureVisitorId(req, res, { trackVisit: true });
     return sendCompressedResponse(
       req,
       res,
       200,
       { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' },
       renderLicensePage(loggedInUser)
+    );
+  }
+
+  if (pathname === '/stats') {
+    if (!sessionData) {
+      res.writeHead(302, { Location: '/login' });
+      return res.end();
+    }
+    return sendCompressedResponse(
+      req,
+      res,
+      200,
+      {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Set-Cookie': buildSidCookieHeader(sessionData.refreshedToken, req),
+      },
+      renderStats(sessionData.username)
     );
   }
 
@@ -1493,7 +1707,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(429, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ success: false }));
     }
-    ensureVisitorId(req, res);
+    ensureVisitorId(req, res, { trackVisit: true, deferSave: true });
     const data = await readJsonBody(req);
     const vid = db.videos.find((v) => v.id === Number(data.id));
     if (vid) {
