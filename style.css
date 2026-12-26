@@ -798,6 +798,30 @@ footer {
   color: #9ca3af;
 }
 
+.empty-results {
+  grid-column: 1 / -1;
+  background: #121212;
+  border: 1px solid #242424;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.empty-results-msg {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.epstein-tease {
+  margin-top: 14px;
+  font-family: "Copperplate", "Trebuchet MS", "Arial Black", Impact, sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #ff9000;
+  text-shadow: 0 2px 12px rgba(255, 144, 0, 0.25);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .page-shell {

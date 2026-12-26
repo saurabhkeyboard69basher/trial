@@ -883,7 +883,14 @@ ${renderHeader('home', search, categoryFilter, categories, loggedInUser)}
         ${
           filtered.length > 0
             ? filtered.map((v) => renderVideoCard(v, uid, true)).join('')
-            : '<p style="color:#94a3b8;">No matching videos found.</p>'
+            : `<div class="empty-results">
+                <p class="empty-results-msg">No matching videos found.</p>
+                ${
+                  categoryFilter === 'Epstein Files' || search.toLowerCase().includes('epstein')
+                    ? '<p class="epstein-tease">LOGIN KRLIJIYE AUR DEKHLIJIYE</p>'
+                    : ''
+                }
+              </div>`
         }
       </div>
     </section>
