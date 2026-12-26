@@ -1006,82 +1006,6 @@ function renderVideoCard(v, uid, showWatchLink = true, loggedInUser = null) {
   `;
 }
 
-function renderExitPopupBanner() {
-  return `
-  <div id="exitHolidayModal" class="exit-overlay" role="dialog" aria-modal="true" aria-labelledby="exitHolidayHeading" hidden>
-    <div class="exit-banner-modal">
-      <svg class="exit-garland-svg" viewBox="0 0 680 54" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0 Q170 42 340 16 Q510 42 680 0 L680 0 L0 0 Z" fill="#0f3d24"/>
-        <path d="M0 4 Q170 46 340 18 Q510 46 680 4" fill="none" stroke="#166534" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="95" cy="24" r="4" fill="#ef4444"/><circle cx="104" cy="27" r="3.5" fill="#dc2626"/>
-        <circle cx="240" cy="28" r="4" fill="#ef4444"/><circle cx="249" cy="24" r="3.5" fill="#fde047"/>
-        <circle cx="430" cy="26" r="4" fill="#ef4444"/><circle cx="439" cy="29" r="3.5" fill="#fde047"/>
-        <circle cx="578" cy="24" r="4" fill="#ef4444"/><circle cx="587" cy="21" r="3.5" fill="#dc2626"/>
-      </svg>
-      <div class="exit-lights-bar" aria-hidden="true">
-        <div class="exit-lights-wire"></div>
-        <span class="exit-bulb gold"></span><span class="exit-bulb red"></span><span class="exit-bulb green"></span>
-        <span class="exit-bulb white"></span><span class="exit-bulb red"></span><span class="exit-bulb gold"></span>
-        <span class="exit-bulb green"></span><span class="exit-bulb red"></span><span class="exit-bulb white"></span>
-        <span class="exit-bulb gold"></span><span class="exit-bulb green"></span><span class="exit-bulb gold"></span>
-      </div>
-      <button type="button" id="exitModalClose" class="exit-close-x" aria-label="Close popup">&times;</button>
-
-      <span class="exit-sparkle" style="top:42px; left:20px; font-size:18px;" aria-hidden="true">&#10022;</span>
-      <span class="exit-snowflake" style="top:84px; left:24px; font-size:16px;" aria-hidden="true">&#10052;</span>
-      <span class="exit-sparkle" style="top:52px; right:40px; font-size:17px;" aria-hidden="true">&#10022;</span>
-      <span class="exit-snowflake" style="top:98px; right:22px; font-size:18px;" aria-hidden="true">&#10052;</span>
-      <span class="exit-sparkle" style="bottom:86px; left:20px; font-size:15px;" aria-hidden="true">&#10022;</span>
-      <span class="exit-snowflake" style="bottom:44px; left:42px; font-size:16px;" aria-hidden="true">&#10052;</span>
-      <span class="exit-sparkle" style="bottom:74px; right:24px; font-size:18px;" aria-hidden="true">&#10022;</span>
-      <span class="exit-snowflake" style="bottom:34px; right:48px; font-size:15px;" aria-hidden="true">&#10052;</span>
-
-      <div class="exit-holiday-header">
-        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-          <defs>
-            <linearGradient id="exitBellGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#fffbeb"/><stop offset="45%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/>
-            </linearGradient>
-          </defs>
-          <path d="M22 14 C16 6 24 4 32 12 C40 4 48 6 42 14 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
-          <circle cx="32" cy="13" r="4" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>
-          <path d="M18 38 C16 24 23 16 32 16 C41 16 48 24 46 38 L52 46 H12 Z" fill="url(#exitBellGold)" stroke="#fef08a" stroke-width="2"/>
-          <circle cx="32" cy="50" r="5" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
-        </svg>
-        <span class="exit-ribbon-pill">Merry Christmas &amp; Happy New Year 2027</span>
-        <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M22 14 C16 6 24 4 32 12 C40 4 48 6 42 14 Z" fill="#dc2626" stroke="#fde047" stroke-width="2"/>
-          <circle cx="32" cy="13" r="4" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>
-          <path d="M18 38 C16 24 23 16 32 16 C41 16 48 24 46 38 L52 46 H12 Z" fill="url(#exitBellGold)" stroke="#fef08a" stroke-width="2"/>
-          <circle cx="32" cy="50" r="5" fill="#d97706" stroke="#fef08a" stroke-width="1.5"/>
-        </svg>
-      </div>
-
-      <div id="exitHolidayHeading" class="exit-holiday-title">&#x1F514; WAIT! BEFORE YOU LEAVE CORNHUB &#x2728;</div>
-
-      <div class="exit-photo-frame">
-        <img src="/assets/exit-banner.jpg" alt="Andar toh aagaye.. baahar kaise jaoge?" loading="lazy">
-      </div>
-
-      <div class="exit-banner-copy">
-        <p class="exit-lead">Let me know what you think (cuz then only we will bring more otherwise...)</p>
-        <p class="exit-private-note">
-          If you want to keep it private between you and <span class="exit-underline">Corn Ji</span>, u can drop a text on WhatsApp <span class="exit-underline">(we accept cuss words also)</span>
-        </p>
-      </div>
-
-      <a class="exit-wa-cta" href="https://wa.me/919262506391?s=t" target="_blank" rel="noopener noreferrer">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true">
-          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.6 66.4 14 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
-        </svg>
-        <span>Chat with Corn Ji on WhatsApp</span>
-      </a>
-
-      <button type="button" id="exitModalDismiss" class="exit-dismiss-btn">No thanks, continue leaving</button>
-    </div>
-  </div>`;
-}
-
 function renderIndex(search, categoryFilter, uid, loggedInUser) {
   const categories = getAllCategories();
   const filtered = db.videos
@@ -1129,7 +1053,6 @@ ${renderHeader('home', search, categoryFilter, categories, loggedInUser)}
   </div>
 </main>
 ${renderFooter()}
-${renderExitPopupBanner()}
 <script src="/script.js" defer></script>
 </body>
 </html>`;
@@ -1161,7 +1084,6 @@ ${renderHeader('videos', '', '', categories, loggedInUser)}
   </div>
 </main>
 ${renderFooter()}
-${renderExitPopupBanner()}
 <script src="/script.js" defer></script>
 </body>
 </html>`;
@@ -1922,8 +1844,8 @@ const server = http.createServer(async (req, res) => {
     return fs.createReadStream(iconPath).pipe(res);
   }
 
-  if (pathname === '/assets/denied.jpg' || pathname === '/assets/exit-banner.jpg') {
-    const imgPath = path.join(ASSETS_DIR, path.basename(pathname));
+  if (pathname === '/assets/denied.jpg') {
+    const imgPath = path.join(ASSETS_DIR, 'denied.jpg');
     if (!fs.existsSync(imgPath)) {
       res.writeHead(404);
       return res.end('Not found');
