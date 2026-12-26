@@ -539,34 +539,149 @@ function parseCookies(req) {
   return cookies;
 }
 
-function recordVisitorVisit(uid, deferSave = false) {
+function formatIstTime(tsOrStr) {
+  const num = Number(tsOrStr);
+  if (Number.isFinite(num) && num > 0) {
+    return new Date(num).toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    }) + ' IST';
+  }
+  if (typeof tsOrStr === 'string' && tsOrStr && tsOrStr !== 'Before tracking' && tsOrStr !== 'Unknown') {
+    const parsed = Date.parse(tsOrStr.replace(' ', 'T') + 'Z');
+    if (Number.isFinite(parsed)) {
+      return new Date(parsed).toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }) + ' IST';
+    }
+    return tsOrStr;
+  }
+  return tsOrStr || 'Prior';
+}
+
+function parseDeviceSummary(uaRaw) {
+  const ua = String(uaRaw || '');
+  if (!ua) return 'Unknown Device';
+  if (/bot|crawler|spider|curl|wget|python|node|headless/i.test(ua)) {
+    const m = ua.match(/(Googlebot|bingbot|curl|python-requests|node|Wget)/i);
+    return `Script/Bot (${m ? m[1] : 'Automated'})`;
+  }
+  const type = /ipad|tablet/i.test(ua) ? 'Tablet' : /mobi|android|iphone/i.test(ua) ? 'Mobile' : 'Desktop';
+  let os = 'Other OS';
+  if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
+  else if (/android/i.test(ua)) os = 'Android';
+  else if (/windows/i.test(ua)) os = 'Windows';
+  else if (/mac os x|macintosh/i.test(ua)) os = 'macOS';
+  else if (/linux/i.test(ua)) os = 'Linux';
+
+  let browser = 'Browser';
+  if (/edg\//i.test(ua)) browser = 'Edge';
+  else if (/samsungbrowser/i.test(ua)) browser = 'Samsung Internet';
+  else if (/opr\/|opera/i.test(ua)) browser = 'Opera';
+  else if (/chrome|crios/i.test(ua)) browser = 'Chrome';
+  else if (/firefox|fxios/i.test(ua)) browser = 'Firefox';
+  else if (/safari/i.test(ua)) browser = 'Safari';
+
+  return `${type} • ${browser} (${os})`;
+}
+
+function extractReferrerSource(req) {
+  const ref = String(req.headers.referer || '').trim();
+  if (!ref) return 'Direct';
+  try {
+    const u = new URL(ref);
+    const reqHost = String(req.headers.host || '').toLowerCase();
+    if (u.host.toLowerCase() === reqHost) return 'Internal';
+    return cleanText(u.hostname, 60) || 'External';
+  } catch (_) {
+    return 'Direct';
+  }
+}
+
+function recordVisitorVisit(uid, req, opts = {}) {
   if (!uid) return;
   const now = Date.now();
   const isoNow = new Date(now).toISOString().slice(0, 19).replace('T', ' ');
+  const ip = req ? getClientIp(req) : 'unknown';
+  const device = req ? parseDeviceSummary(req.headers['user-agent']) : 'Unknown';
+  const refSource = req ? extractReferrerSource(req) : 'Direct';
+  const country = req ? cleanText(req.headers['cf-ipcountry'] || req.headers['x-country-code'] || '', 8) : '';
+  const page = opts.page ? cleanText(opts.page, 40) : '';
+
   db.visitors = db.visitors && typeof db.visitors === 'object' && !Array.isArray(db.visitors) ? db.visitors : {};
   const existing = db.visitors[uid];
+  let dirty = false;
+
   if (!existing) {
     db.visitors[uid] = {
       firstSeen: isoNow,
+      firstSeenTs: now,
       lastSeen: isoNow,
       lastSeenTs: now,
       visits: 1,
       source: 'now',
+      ip,
+      ips: ip ? [ip] : [],
+      device,
+      referrer: refSource,
+      ...(country ? { country } : {}),
+      pages: page ? [page] : [],
     };
-    if (!deferSave) saveDb();
-  } else if (!existing.lastSeenTs || now - Number(existing.lastSeenTs) > 5 * 60 * 1000) {
-    existing.visits = Number(existing.visits || 1) + 1;
-    existing.lastSeen = isoNow;
-    existing.lastSeenTs = now;
-    if (!deferSave) saveDb();
+    dirty = true;
+  } else {
+    if (!existing.ip && ip) {
+      existing.ip = ip;
+      dirty = true;
+    } else if (ip && ip !== existing.ip) {
+      existing.ip = ip;
+      dirty = true;
+    }
+    existing.ips = Array.isArray(existing.ips) ? existing.ips : existing.ip ? [existing.ip] : [];
+    if (ip && !existing.ips.includes(ip) && existing.ips.length < 10) {
+      existing.ips.push(ip);
+      dirty = true;
+    }
+    if (device && device !== 'Unknown Device' && existing.device !== device) {
+      existing.device = device;
+      dirty = true;
+    }
+    if (!existing.referrer || (existing.referrer === 'Direct' && refSource !== 'Direct' && refSource !== 'Internal')) {
+      existing.referrer = refSource === 'Internal' ? 'Direct' : refSource;
+      dirty = true;
+    }
+    if (country && !existing.country) {
+      existing.country = country;
+      dirty = true;
+    }
+    existing.pages = Array.isArray(existing.pages) ? existing.pages : [];
+    if (page && !existing.pages.includes(page) && existing.pages.length < 12) {
+      existing.pages.push(page);
+      dirty = true;
+    }
+    if (!existing.lastSeenTs || now - Number(existing.lastSeenTs) > 5 * 60 * 1000) {
+      existing.visits = Number(existing.visits || 1) + 1;
+      existing.lastSeen = isoNow;
+      existing.lastSeenTs = now;
+      dirty = true;
+    }
   }
+  if (dirty && !opts.deferSave) saveDb();
 }
 
 function ensureVisitorId(req, res, opts = {}) {
   const cookies = parseCookies(req);
   const verifiedUid = cookies.cornhub_uid ? verifySignedValue(cookies.cornhub_uid) : null;
   if (verifiedUid) {
-    if (opts.trackVisit) recordVisitorVisit(verifiedUid, Boolean(opts.deferSave));
+    if (opts.trackVisit) recordVisitorVisit(verifiedUid, req, opts);
     return verifiedUid;
   }
   const uid = crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
@@ -576,7 +691,7 @@ function ensureVisitorId(req, res, opts = {}) {
     'Set-Cookie',
     `cornhub_uid=${encodeURIComponent(signedUid)}; HttpOnly; Path=/; Max-Age=31536000; SameSite=Lax${secureFlag}`
   );
-  if (opts.trackVisit) recordVisitorVisit(uid, Boolean(opts.deferSave));
+  if (opts.trackVisit) recordVisitorVisit(uid, req, opts);
   return uid;
 }
 
@@ -1163,19 +1278,62 @@ ${renderFooter()}
 }
 
 function renderStats(loggedInUser) {
+  if (!loggedInUser) return renderLogin('Owner authentication required.');
   const categories = getAllCategories();
   const visitorsMap = db.visitors && typeof db.visitors === 'object' && !Array.isArray(db.visitors) ? db.visitors : {};
   const visitorEntries = Object.entries(visitorsMap).map(([uid, info]) => ({
     uid,
-    firstSeen: info.firstSeen || 'Unknown',
-    lastSeen: info.lastSeen || 'Unknown',
+    firstSeen: info.firstSeen || 'Prior',
+    firstSeenTs: Number(info.firstSeenTs || 0),
+    lastSeen: info.lastSeen || 'Prior',
     lastSeenTs: Number(info.lastSeenTs || 0),
     visits: Number(info.visits || 1),
     source: info.source === 'before' ? 'before' : 'now',
+    ip: info.ip || '',
+    ips: Array.isArray(info.ips) ? info.ips : info.ip ? [info.ip] : [],
+    device: info.device || (info.source === 'before' ? 'Prior reaction' : 'Unknown'),
+    referrer: info.referrer || 'Direct',
+    country: info.country || '',
+    pages: Array.isArray(info.pages) ? info.pages : [],
   }));
+
+  const ipGroups = new Map();
+  for (const v of visitorEntries) {
+    if (!v.ip) continue;
+    let grp = ipGroups.get(v.ip);
+    if (!grp) {
+      grp = {
+        ip: v.ip,
+        uids: new Set(),
+        totalVisits: 0,
+        devices: new Set(),
+        pages: new Set(),
+        country: v.country || '',
+        firstSeen: v.firstSeen,
+        firstSeenTs: v.firstSeenTs || v.lastSeenTs || 0,
+        lastSeen: v.lastSeen,
+        lastSeenTs: v.lastSeenTs || 0,
+      };
+      ipGroups.set(v.ip, grp);
+    }
+    grp.uids.add(v.uid);
+    grp.totalVisits += v.visits;
+    if (v.device) grp.devices.add(v.device);
+    for (const p of v.pages) grp.pages.add(p);
+    if (!grp.country && v.country) grp.country = v.country;
+    if (v.firstSeenTs && (!grp.firstSeenTs || v.firstSeenTs < grp.firstSeenTs)) {
+      grp.firstSeenTs = v.firstSeenTs;
+      grp.firstSeen = v.firstSeen;
+    }
+    if (v.lastSeenTs >= grp.lastSeenTs) {
+      grp.lastSeenTs = v.lastSeenTs;
+      grp.lastSeen = v.lastSeen;
+    }
+  }
 
   const now = Date.now();
   const totalUnique = visitorEntries.length;
+  const totalUniqueIps = ipGroups.size;
   const fromBefore = visitorEntries.filter((v) => v.source === 'before').length;
   const newSinceNow = visitorEntries.filter((v) => v.source === 'now').length;
   const returningVisitors = visitorEntries.filter((v) => v.visits > 1).length;
@@ -1183,37 +1341,39 @@ function renderStats(loggedInUser) {
   const active5m = visitorEntries.filter((v) => v.lastSeenTs > 0 && now - v.lastSeenTs <= 5 * 60 * 1000).length;
   const totalVisits = visitorEntries.reduce((acc, v) => acc + v.visits, 0);
   const totalViews = db.videos.reduce((acc, v) => acc + Number(v.views || 0), 0);
-  const recentVisitors = [...visitorEntries]
-    .sort((a, b) => b.lastSeenTs - a.lastSeenTs)
-    .slice(0, 50);
+  const recentVisitors = [...visitorEntries].sort((a, b) => b.lastSeenTs - a.lastSeenTs).slice(0, 60);
+  const recentIps = [...ipGroups.values()].sort((a, b) => b.lastSeenTs - a.lastSeenTs).slice(0, 50);
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Owner Visitor Stats - CornHub</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
   <link rel="stylesheet" href="/style.css">
   <style>
-    .stats-main { max-width: 1200px; margin: 24px auto; padding: 0 16px 40px; }
-    .stats-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .stats-main { max-width: 1240px; margin: 24px auto; padding: 0 16px 40px; }
+    .stats-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
     .stats-top h1 { font-size: 22px; color: #ffffff; }
-    .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stats-guide { background: #141414; border: 1px solid #2c2c2c; border-left: 3px solid #ff9000; padding: 12px 14px; margin-bottom: 18px; color: #cbd5e1; font-size: 12px; line-height: 1.55; }
+    .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 24px; }
     .stat-card { background: #1b1b1b; border: 1px solid #2c2c2c; border-top: 3px solid #ff9000; padding: 16px; }
     .stat-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-    .stat-value { font-size: 28px; font-weight: 900; color: #ffffff; }
+    .stat-value { font-size: 26px; font-weight: 900; color: #ffffff; }
     .stat-value.accent { color: #ff9000; }
     .stat-note { font-size: 11px; color: #6b7280; margin-top: 4px; }
     .panel { background: #1b1b1b; border: 1px solid #2c2c2c; border-top: 3px solid #ff9000; padding: 20px; margin-bottom: 22px; overflow-x: auto; }
     .panel h2 { color: #ffffff; margin-bottom: 12px; font-size: 17px; }
     table { width: 100%; border-collapse: collapse; background: #1b1b1b; border: 1px solid #2c2c2c; }
-    th, td { padding: 9px 10px; border: 1px solid #2c2c2c; text-align: center; font-size: 12px; }
-    th { background: #252525; color: #ff9000; }
+    th, td { padding: 8px 10px; border: 1px solid #2c2c2c; text-align: center; font-size: 12px; }
+    th { background: #252525; color: #ff9000; white-space: nowrap; }
     .badge-before { background: #3f2e12; color: #fbbf24; padding: 2px 6px; font-size: 11px; font-weight: bold; }
     .badge-now { background: #143322; color: #4ade80; padding: 2px 6px; font-size: 11px; font-weight: bold; }
-    .uid-cell { font-family: Consolas, monospace; font-size: 11px; color: #cbd5e1; text-align: left; }
+    .badge-shared { background: #3f1d1d; color: #fca5a5; padding: 2px 6px; font-size: 10px; font-weight: bold; margin-left: 4px; }
+    .mono-cell { font-family: Consolas, monospace; font-size: 11px; color: #cbd5e1; text-align: left; }
     .stats-btn { background: #ff9000; color: #000000; padding: 8px 14px; font-weight: bold; display: inline-block; }
     .stats-btn.secondary { background: #252525; color: #ff9000; border: 1px solid #ff9000; }
   </style>
@@ -1222,44 +1382,76 @@ function renderStats(loggedInUser) {
 ${renderHeader('stats', '', '', categories, loggedInUser)}
 <main class="stats-main">
   <div class="stats-top">
-    <h1>Private Owner Stats &mdash; Unique Visitors</h1>
+    <h1>Private Owner Stats &mdash; Visitors &amp; IP Addresses</h1>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <a href="/stats" class="stats-btn">Refresh Stats</a>
       <a href="/manage" class="stats-btn secondary">&larr; Studio Manager</a>
     </div>
   </div>
 
+  <div class="stats-guide">
+    <strong style="color:#ff9000;">How Unique Tracking Works:</strong>
+    Reopening the site in the <strong>same browser</strong> keeps the same signed Visitor ID (<strong>not</strong> counted as a second person; increments Visits after 5 min idle).
+    If someone opens Incognito/another browser on the same Wi-Fi/mobile network, it gets a separate Visitor ID, <strong>but matches the same IP Address</strong> below so you can spot repeat access.
+  </div>
+
   <div class="stats-cards">
     <div class="stat-card">
-      <div class="stat-label">Total Unique Visitors</div>
+      <div class="stat-label">Unique Cookie IDs</div>
       <div class="stat-value accent">${totalUnique}</div>
-      <div class="stat-note">Unique IDs tracked (Before + Now)</div>
+      <div class="stat-note">Total unique browser IDs (Before + Now)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Before (Historical IDs)</div>
+      <div class="stat-label">Unique IP Addresses</div>
+      <div class="stat-value accent">${totalUniqueIps}</div>
+      <div class="stat-note">Distinct IPs tracked (Now)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Before (Prior Reactions)</div>
       <div class="stat-value">${fromBefore}</div>
-      <div class="stat-note">Captured prior via reactions</div>
+      <div class="stat-note">Saved before IP/visit logging</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Now (Tracked Site IDs)</div>
+      <div class="stat-label">Now (Tracked Visitors)</div>
       <div class="stat-value">${newSinceNow}</div>
-      <div class="stat-note">Unique IDs since full tracking</div>
+      <div class="stat-note">Full ID + IP + Device tracked</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Active Last 24h / 5m</div>
+      <div class="stat-label">Active 24h / Online (5m)</div>
       <div class="stat-value">${active24h} <span style="font-size:15px; color:#94a3b8;">/ ${active5m}</span></div>
-      <div class="stat-note">24h active / online now (5m)</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Returning Visitors</div>
-      <div class="stat-value">${returningVisitors}</div>
-      <div class="stat-note">${totalVisits} total visit sessions</div>
+      <div class="stat-note">${returningVisitors} returning &bull; ${totalVisits} total sessions</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Total Video Views</div>
       <div class="stat-value">${totalViews}</div>
       <div class="stat-note">Across ${db.videos.length} video${db.videos.length === 1 ? '' : 's'}</div>
     </div>
+  </div>
+
+  <div class="panel">
+    <h2>Visitors Grouped by IP Address (Latest ${recentIps.length} of ${totalUniqueIps})</h2>
+    ${
+      recentIps.length === 0
+        ? '<p style="color:#94a3b8;">No IP addresses captured yet (IP logging starts from visits after this update).</p>'
+        : `<table>
+            <tr><th>#</th><th>IP Address</th><th>Unique IDs</th><th>Total Visits</th><th>Devices / Browsers</th><th>Pages Visited</th><th>First Seen (IST)</th><th>Last Seen (IST)</th></tr>
+            ${recentIps
+              .map(
+                (g, idx) =>
+                  `<tr>
+                    <td>${idx + 1}</td>
+                    <td class="mono-cell"><strong>${escapeHtml(g.ip)}</strong>${g.country ? ` (${escapeHtml(g.country)})` : ''}</td>
+                    <td><strong>${g.uids.size}</strong>${g.uids.size > 1 ? '<span class="badge-shared">Same IP</span>' : ''}</td>
+                    <td>${g.totalVisits}</td>
+                    <td style="text-align:left; font-size:11px;">${escapeHtml([...g.devices].join(' | '))}</td>
+                    <td class="mono-cell">${escapeHtml([...g.pages].join(', ') || '/')}</td>
+                    <td style="white-space:nowrap; font-size:11px;">${escapeHtml(formatIstTime(g.firstSeenTs || g.firstSeen))}</td>
+                    <td style="white-space:nowrap; font-size:11px;">${escapeHtml(formatIstTime(g.lastSeenTs || g.lastSeen))}</td>
+                  </tr>`
+              )
+              .join('')}
+          </table>`
+    }
   </div>
 
   <div class="panel">
@@ -1285,24 +1477,28 @@ ${renderHeader('stats', '', '', categories, loggedInUser)}
   </div>
 
   <div class="panel">
-    <h2>Recent Unique Visitor IDs (Latest ${recentVisitors.length} of ${totalUnique})</h2>
+    <h2>Detailed Unique Visitor Log (Latest ${recentVisitors.length} of ${totalUnique})</h2>
     ${
       recentVisitors.length === 0
         ? '<p style="color:#94a3b8;">No unique visitors recorded yet.</p>'
         : `<table>
-            <tr><th>#</th><th>Unique Visitor ID</th><th>Origin</th><th>Visits</th><th>First Seen (UTC)</th><th>Last Seen (UTC)</th></tr>
+            <tr><th>#</th><th>Unique Visitor ID</th><th>Origin</th><th>IP Address</th><th>Device &amp; Browser</th><th>Referrer</th><th>Visits</th><th>Pages</th><th>First Seen (IST)</th><th>Last Seen (IST)</th></tr>
             ${recentVisitors
-              .map(
-                (v, idx) =>
-                  `<tr>
+              .map((v, idx) => {
+                const ipShareCount = v.ip && ipGroups.has(v.ip) ? ipGroups.get(v.ip).uids.size : 0;
+                return `<tr>
                     <td>${idx + 1}</td>
-                    <td class="uid-cell">${escapeHtml(v.uid)}</td>
+                    <td class="mono-cell">${escapeHtml(v.uid)}</td>
                     <td>${v.source === 'before' ? '<span class="badge-before">Before</span>' : '<span class="badge-now">Now</span>'}</td>
+                    <td class="mono-cell">${v.ip ? escapeHtml(v.ip) : '<span style="color:#6b7280;">Not captured</span>'}${ipShareCount > 1 ? `<span class="badge-shared">&times;${ipShareCount}</span>` : ''}</td>
+                    <td style="text-align:left; font-size:11px;">${escapeHtml(v.device)}</td>
+                    <td style="font-size:11px;">${escapeHtml(v.referrer)}</td>
                     <td><strong>${v.visits}</strong></td>
-                    <td>${escapeHtml(v.firstSeen)}</td>
-                    <td>${escapeHtml(v.lastSeen)}</td>
-                  </tr>`
-              )
+                    <td class="mono-cell">${escapeHtml(v.pages.join(', ') || '-')}</td>
+                    <td style="white-space:nowrap; font-size:11px;">${escapeHtml(formatIstTime(v.firstSeenTs || v.firstSeen))}</td>
+                    <td style="white-space:nowrap; font-size:11px;">${escapeHtml(formatIstTime(v.lastSeenTs || v.lastSeen))}</td>
+                  </tr>`;
+              })
               .join('')}
           </table>`
     }
@@ -1569,7 +1765,7 @@ const server = http.createServer(async (req, res) => {
   const loggedInUser = sessionData ? sessionData.username : null;
 
   if (pathname === '/' || pathname === '/index.html') {
-    const uid = ensureVisitorId(req, res, { trackVisit: true });
+    const uid = ensureVisitorId(req, res, { trackVisit: true, page: '/' });
     return sendCompressedResponse(
       req,
       res,
@@ -1580,8 +1776,8 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/watch') {
-    const uid = ensureVisitorId(req, res, { trackVisit: true, deferSave: true });
     const id = parseInt(query.id || '0', 10);
+    const uid = ensureVisitorId(req, res, { trackVisit: true, deferSave: true, page: `/watch?id=${id}` });
     const video = db.videos.find((v) => v.id === id);
     if (!video) {
       res.writeHead(404);
@@ -1599,7 +1795,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/license') {
-    ensureVisitorId(req, res, { trackVisit: true });
+    ensureVisitorId(req, res, { trackVisit: true, page: '/license' });
     return sendCompressedResponse(
       req,
       res,
@@ -1620,7 +1816,8 @@ const server = http.createServer(async (req, res) => {
       200,
       {
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'no-store',
+        'Cache-Control': 'no-store, private',
+        'X-Robots-Tag': 'noindex, nofollow',
         'Set-Cookie': buildSidCookieHeader(sessionData.refreshedToken, req),
       },
       renderStats(sessionData.username)
